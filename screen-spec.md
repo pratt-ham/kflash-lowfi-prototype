@@ -1,6 +1,6 @@
 # Kflash screen spec — v2
 
-139 screens/states. Every screen deep-links with #ID (e.g. index.html#D6).
+140 screens/states. Every screen deep-links with #ID (e.g. index.html#D6).
 
 
 ## A. Launch & onboarding
@@ -408,7 +408,7 @@
 - Purpose: Entry to the stack. Cards are the product: a fanned deck you flip through one at a time (owner v2: tinder-like, playful, never Anki-sterile).
 - Components: Mini stack graphic, counts, primary CTA, mode list.
 - Data: queue{new[],review[],repeat[]}, pileCounts.
-- Leads to: D2, D18, D16, B1, C1, D1, E1, F1
+- Leads to: D2, D0, D18, D16, B1, C1, D1, E1, F1
 
 ### D2 — Stack: new card, Korean → English
 - Purpose: First encounter with a card (owner spec): emoji + Korean shown, user TYPES the English. Typing, not tapping, is what makes it stick.
@@ -504,7 +504,7 @@
 - Purpose: Configure a stack.
 - Components: Sheet: category (21 new categories), count, direction incl. mixed.
 - Data: session{category,count,direction: ko2en|en2ko|mixed}
-- Leads to: D2, D18, D16, B1, C1, D1, E1, F1
+- Leads to: D2, D0, D18, D16, B1, C1, D1, E1, F1
 
 ### D17 — Card display options
 - Purpose: Per-stack display toggles.
@@ -517,6 +517,12 @@
 - Components: Filter chips over stack.
 - Data: pile filter joins queue.
 - Leads to: D10, D17
+
+### D0 — Playable demo deck (8 real cards)
+- Purpose: WORKING end-to-end session over 8 real sample words (먹다, 사랑, 고양이, 학교, 바다, 꽃, 우유, 비): type the answer, escalating hints on misses (3 tries), reveal + auto-Repeat, swipe or tap to grade, next card slides up, summary at the end. Runtime-rendered, not a static mock. Everything lives inside the card.
+- Components: Full session loop in one screen.
+- Data: Words from words.sample.js (public sample). Grades in memory only.
+- Leads to: —
 
 
 ## E. Progress

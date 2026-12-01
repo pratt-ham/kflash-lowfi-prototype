@@ -131,7 +131,7 @@ S('C23', C, 'Report sent', 'deck', page('deck', detail(w3)), { p: 'Confirmation 
 
 /* ========== D  PRACTICE (v2: tinder-style stack + typed input + 3-way grading) ========== */
 const D = 'D. Practice';
-S('D1', D, 'Practice home', 'practice', page('practice', nb('Practice', { large: 1 }) + `<div class="card center" ${go('D2')} style="cursor:pointer"><div class="ministack"><i></i><i></i><i></i></div><div class="sp8"></div><b>Today’s stack: 28 cards</b><div class="mut sm">12 new · 16 review · about 7 minutes</div><div class="sp8"></div>${btn('Start the stack', { go: 'D2' })}</div>${grp(row('Review pile only', { i: '↻', sub: '16 cards marked Review or Repeat', chev: 1, go: 'D18' }), row('Custom session', { i: '⚙︎', sub: 'Category, size, direction', chev: 1, go: 'D16' }), row('Favorites only', { i: '☆', chev: 1, go: 'D16' }))}`), { p: 'Entry to the stack. Cards are the product: a fanned deck you flip through one at a time (owner v2: tinder-like, playful, never Anki-sterile).', c: 'Mini stack graphic, counts, primary CTA, mode list.', d: 'queue{new[],review[],repeat[]}, pileCounts.' });
+S('D1', D, 'Practice home', 'practice', page('practice', nb('Practice', { large: 1 }) + `<div class="card center" ${go('D2')} style="cursor:pointer"><div class="ministack"><i></i><i></i><i></i></div><div class="sp8"></div><b>Today’s stack: 28 cards</b><div class="mut sm">12 new · 16 review · about 7 minutes</div><div class="sp8"></div>${btn('Start the stack', { go: 'D2' })}</div><div class="card center" ${go('D0')} style="cursor:pointer"><b>▶ Playable demo deck</b><div class="mut sm">8 real cards · type, hint, swipe, grade — fully working</div></div>${grp(row('Review pile only', { i: '↻', sub: '16 cards marked Review or Repeat', chev: 1, go: 'D18' }), row('Custom session', { i: '⚙︎', sub: 'Category, size, direction', chev: 1, go: 'D16' }), row('Favorites only', { i: '☆', chev: 1, go: 'D16' }))}`), { p: 'Entry to the stack. Cards are the product: a fanned deck you flip through one at a time (owner v2: tinder-like, playful, never Anki-sterile).', c: 'Mini stack graphic, counts, primary CTA, mode list.', d: 'queue{new[],review[],repeat[]}, pileCounts.' });
 S('D2', D, 'Stack: new card, Korean → English', null, sb() + sessBar(15, '3 / 20') + stack(qface(w2, 'ko') + inpLive('eat', 'D6', 'D4'), { n: '17 left' }) + `<div class="center" style="padding:4px"><span class="btn sm sec2" ${go('D3')}>Type “eat” →</span><span class="btn sm sec2" ${go('D4')}>Type wrong →</span></div>`, { p: 'First encounter with a card (owner spec): emoji + Korean shown, user TYPES the English. Typing, not tapping, is what makes it stick.', c: 'Session chrome (progress, close, display options), stack with count badge, focused input. No tab bar in sessions.', d: 'answer check: lowercase, trim, accept any listed sense; typo tolerance 1 edit (tunable).' });
 S('D3', D, 'Stack: typing', null, sb() + sessBar(15, '3 / 20') + stack(qface(w2, 'ko') + inp('f', 'ea|'), { n: '17 left' }) + `<div class="center" style="padding:4px"><span class="btn sm sec2" ${go('D6')}>Submit correct →</span><span class="btn sm sec2" ${go('D4')}>Submit wrong →</span></div>`, { p: 'Mid-typing. Submit on Return key or button.', c: 'Live input.', d: 'Autocomplete never suggests the answer.' });
 S('D4', D, 'Stack: wrong → hint', null, sb() + sessBar(15, '3 / 20') + stack(qface(w2, 'ko') + inp('bad', 'drink ✕') + hint('Hint: starts with “e” · 3 letters · meok-da'), { n: '17 left' }) + `<div class="center" style="padding:4px"><span class="btn sm sec2" ${go('D3')}>Try again →</span><span class="btn sm sec2" ${go('D4b')}>Wrong again →</span></div>`, { p: 'First miss: shake + hint ladder (owner spec: present a hint). Card stays up.', c: 'Dashed-red input (grayscale: dashed border), hint bubble.', d: 'attempts=1 of 3 (owner-approved Dec 1). Hint ladder: 1) first letter+length 2) romanization 3) first syllable.' });
@@ -221,6 +221,52 @@ S('H10', H, 'Grammar detail: word order (SOV)', 'deck', page('deck', nb('Word or
 S('H11', H, 'Grammar detail: politeness levels', 'deck', page('deck', nb('Politeness', { back: 'Grammar' }) + `<div class="card"><b>Three you’ll hear daily</b><p><b>반말</b> — casual. 사랑<b>해</b>. Friends, kids, drama fights.<br><b>해요체</b> — polite. 사랑<b>해요</b>. Default adult speech.<br><b>합니다체</b> — formal. 감사<b>합니다</b>. News, speeches, first meetings.</p></div><div class="card"><b>Why it matters</b><p class="mut">Korean bakes hierarchy into verbs. Same word, wrong level = rude. Watch any drama argument: dropping to 반말 is a power move.</p></div>${btn('Mark read', { go: 'H8' })}`), { p: 'Politeness levels with drama framing.', c: '', d: '' });
 S('H12', H, 'Grammar: practice a topic', null, sb() + nb('Particles drill', { left: '✕', leftGo: 'H8' }) + stack(qface(W[8], 'ko') + inp('f'), { n: '8 left' }) + `<div class="center" style="padding:4px"><span class="btn sm sec2" ${go('D3')}>Type answer →</span></div>`, { p: 'Grammar topics drill real deck words through the same stack UI (particles are words 1–70 in the dataset).', c: 'Same stack component.', d: 'queue filtered pos in (p.case, p.sub., e., ...).' });
 
+/* ---------- v2.2 playable demo deck: full loop over 8 real sample words ---------- */
+const DEMO_WORDS = ['먹다', '사랑', '고양이', '학교', '바다', '꽃', '우유', '비'].map(byHg);
+let demo = null;
+const demoAns = w => w.en.split(/[;,]/).map(x => x.trim().toLowerCase()).filter(x => x && /^[a-z '()-]+$/.test(x));
+const normA = v => String(v || '').trim().toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+const demoHint = (w, tries) => { const a = demoAns(w)[0] || w.en; return tries <= 1 ? `Hint: starts with “${a[0]}” · ${a.replace(/\s/g, '').length} letters` : `Hint: romanized “${w.rom}” · ${w.pos}`; };
+const demoGradeRow = () => `<div class="gr">${['Learned|I know it · →', 'Review|again later · ↓', 'Repeat|missed it · ←'].map((x, k) => { const [b, sm] = x.split('|'); return `<div class="g g${k + 1}" data-dgrade="${k}"><b>${b}</b><small>${sm}</small></div>`; }).join('')}</div><div class="mut sm" style="text-align:center">Green = Learned · Yellow = Review · Red = Repeat (colors in final build)</div>`;
+function demoDraw() {
+  const root = document.getElementById('demo-root'); if (!root || !demo) return;
+  if (demo.state === 'done') {
+    const g = demo.grades; const c = n => g.filter(x => x === n).length;
+    root.innerHTML = `<div class="center" style="flex:1;justify-content:center;min-height:480px"><div class="big">🃏</div><h2>Demo deck complete</h2><p>${g.length} cards: ${c('learned')} Learned · ${c('review')} Review · ${c('repeat')} Repeat</p><div class="sp8"></div>${btn('See plans', { go: 'A14' })}${btn('Run it again', { c: 'sec2' })}${btn('Back to Today', { c: 'txt', go: 'B1' })}</div>`;
+    root.querySelectorAll('.btn')[1].onclick = () => { demo = null; demoStart(); };
+    return;
+  }
+  const w = demo.order[demo.i], left = demo.order.length - demo.i;
+  let card;
+  if (demo.state === 'missed') {
+    card = qmini(w) + stamp('REPEAT') + `<div class="exbox" style="text-align:center;margin-top:auto"><b>${esc(w.hangul)} = ${esc(demoAns(w)[0] || w.en)}</b><div class="mut sm">3 misses, so this card goes to your Repeat pile.</div></div><div class="btn" id="demo-next">Next card</div>`;
+  } else if (demo.state === 'reveal') {
+    card = rface(w) + `<div class="hint" style="background:none;padding:2px">✓ Correct — swipe the card or tap a grade</div>` + demoGradeRow();
+  } else {
+    card = qface(w, 'ko') + `<input class="inp" id="demo-inp" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" spellcheck="false">` + (demo.state === 'hint' ? hint(demoHint(w, demo.tries)) : '');
+  }
+  root.innerHTML = sessBar(Math.round(demo.i / demo.order.length * 100), `${Math.min(demo.i + 1, demo.order.length)} / ${demo.order.length}`) + stack(card, { n: left + ' left' });
+  const inpEl = document.getElementById('demo-inp');
+  if (inpEl) { inpEl.focus(); inpEl.addEventListener('keydown', e => { if (e.key !== 'Enter') return; demoAnswer(inpEl.value); }); }
+  const nx = document.getElementById('demo-next');
+  if (nx) nx.onclick = () => { demo.grades.push('repeat'); demoNext(); };
+  root.querySelectorAll('[data-dgrade]').forEach(el => el.onclick = e => { e.stopPropagation(); demoFly(['learned', 'review', 'repeat'][+el.dataset.dgrade]); });
+  if (demo.state === 'reveal') {
+    const top = root.querySelector('.crd.top');
+    top.classList.add('dragok');
+    const st = document.createElement('div'); st.className = 'stamp'; st.style.opacity = '0'; top.appendChild(st);
+    let sx, sy, dx = 0, dy = 0, drag = false;
+    top.addEventListener('pointerdown', e => { if (e.target.closest('[data-dgrade],input,.btn')) return; drag = true; sx = e.clientX; sy = e.clientY; try { top.setPointerCapture(e.pointerId); } catch (_) {} top.style.transition = 'none'; });
+    top.addEventListener('pointermove', e => { if (!drag) return; dx = e.clientX - sx; dy = e.clientY - sy; top.style.transform = `translate(${dx}px,${dy}px) rotate(${dx / 12}deg)`; let lbl = '', op = 0; if (Math.abs(dx) >= Math.abs(dy)) { if (dx > 30) { lbl = 'LEARNED'; op = Math.min(1, (dx - 30) / 70); } else if (dx < -30) { lbl = 'REPEAT'; op = Math.min(1, (-dx - 30) / 70); } } else if (dy > 30) { lbl = 'REVIEW'; op = Math.min(1, (dy - 30) / 70); } st.textContent = lbl; st.style.opacity = String(op); });
+    const end = () => { if (!drag) return; drag = false; if (Math.abs(dx) > 110 || dy > 110) { const g = Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 'learned' : 'repeat') : 'review'; demoFly(g, dx, dy); } else { top.style.transition = 'transform .25s'; top.style.transform = ''; st.style.opacity = '0'; } dx = dy = 0; };
+    top.addEventListener('pointerup', end); top.addEventListener('pointercancel', end);
+  }
+}
+function demoAnswer(v) { const w = demo.order[demo.i]; const ok = demoAns(w).some(a => normA(a) === normA(v)); if (ok) { demo.state = 'reveal'; } else { demo.tries++; demo.state = demo.tries >= 3 ? 'missed' : 'hint'; } demoDraw(); }
+function demoFly(g, dx = 0, dy = 0) { demo.grades.push(g); const top = document.querySelector('#demo-root .crd.top'); if (top) { const fx = g === 'learned' ? 700 : g === 'repeat' ? -700 : dx * 2, fy = g === 'review' ? 700 : dy * 2 - 40; top.style.transition = 'transform .35s ease, opacity .35s'; top.style.transform = `translate(${fx}px,${fy}px) rotate(${(fx || 40) / 24}deg)`; top.style.opacity = '0'; } setTimeout(demoNext, 280); }
+function demoNext() { demo.i++; demo.tries = 0; demo.state = demo.i >= demo.order.length ? 'done' : 'ask'; demoDraw(); }
+function demoStart() { demo = { i: 0, tries: 0, state: 'ask', grades: [], order: DEMO_WORDS.slice() }; demoDraw(); }
+
 /* ---------- v2.1 interactive card: typed answers + drag-to-grade ---------- */
 function wireCard() {
   const s = byId[cur];
@@ -236,6 +282,8 @@ function wireCard() {
   const end = () => { if (!drag) return; drag = false; const fling = Math.abs(dx) > 110 || dy > 110; if (fling) { const fx = Math.abs(dx) >= Math.abs(dy) ? Math.sign(dx) * 700 : dx * 2, fy = Math.abs(dy) > Math.abs(dx) ? 700 : dy * 2; top.style.transition = 'transform .35s ease, opacity .35s'; top.style.transform = `translate(${fx}px,${fy}px) rotate(${dx / 6}deg)`; top.style.opacity = '0'; setTimeout(() => nav(s.note.swipe), 280); } else { top.style.transition = 'transform .25s'; top.style.transform = ''; st.style.opacity = '0'; } dx = dy = 0; };
   top.addEventListener('pointerup', end); top.addEventListener('pointercancel', end);
 }
+
+S('D0', D, 'Playable demo deck (8 real cards)', null, sb() + `<div id="demo-root" style="display:contents"></div>`, { p: 'WORKING end-to-end session over 8 real sample words (먹다, 사랑, 고양이, 학교, 바다, 꽃, 우유, 비): type the answer, escalating hints on misses (3 tries), reveal + auto-Repeat, swipe or tap to grade, next card slides up, summary at the end. Runtime-rendered, not a static mock. Everything lives inside the card.', c: 'Full session loop in one screen.', d: 'Words from words.sample.js (public sample). Grades in memory only.' });
 
 /* ---------- app shell ---------- */
 const byId = Object.fromEntries(SCREENS.map(s => [s.id, s]));
@@ -261,9 +309,10 @@ function draw() {
   document.getElementById('notes').querySelectorAll('a[data-id2]').forEach(a => a.onclick = e => { e.preventDefault(); nav(a.dataset.id2); });
   document.title = `${s.id} ${s.t} · Kflash low-fi`;
   history.replaceState(null, '', '#' + cur);
+  if (cur === 'D0') { if (!demo) demoStart(); else demoDraw(); }
   wireCard();
 }
-function nav(id, push = true) { if (!byId[id]) return; if (push && id !== cur) hist.push(cur); cur = id; draw(); document.body.classList.remove('showNav'); }
+function nav(id, push = true) { if (!byId[id]) return; if (id === 'D0' && cur !== 'D0') demo = null; if (push && id !== cur) hist.push(cur); cur = id; draw(); document.body.classList.remove('showNav'); }
 function init() {
   const nv = document.getElementById('nav'); let h = `<h1>Kflash · low-fi prototype</h1><div class="sub">${SCREENS.length} screens/states. Grayscale, no branding. Data: real rows from the 5,000-word sheet.</div><input id="q" placeholder="Filter screens (e.g. offline, paywall)">`;
   for (const g in G) { h += `<h4>${g}</h4>` + SCREENS.filter(s => s.g === g).map(s => `<a data-id="${s.id}" data-t="${s.id} ${s.t}"><small>${s.id}</small>${s.t}</a>`).join(''); }
