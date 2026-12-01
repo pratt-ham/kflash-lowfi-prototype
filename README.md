@@ -38,7 +38,7 @@ Audience note: teen girls into kdramas. Design is the moat — keep it playful.
 
 The complete v2 dataset lives in `data/`:
 - `data/Kflash Dataset v2.xlsx` — original Excel column format
-- `data/kflash-words.json` — Orange-ready JSON (array of word objects)
+- `data/kflash-words.json` — Orange-ready JSON: `{ meta, words[] }`, 4,983 word objects
 - `data/kflash-words.csv` — same content as CSV
 
 4,983 rows · 21 categories (zero Undefined) · word emojis corrected · IPA regenerated (broad Seoul).
