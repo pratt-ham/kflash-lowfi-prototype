@@ -1,4 +1,6 @@
 # Kflash dataset — schema & v2 fixes
+> The full dataset ships in this repo: `data/kflash-words.json` (4,983 rows), plus `.csv` and the original `.xlsx`. The sample `words.sample.js` is a 94-row subset for the prototype UI only.
+
 
 Source: `KFlash Databse.xlsx` (5,000 rows, Nov 30). Fixed version delivered as
 `Kflash Dataset v2.xlsx` (original columns) + `kflash-words.json` / `.csv`

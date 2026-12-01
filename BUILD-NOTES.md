@@ -16,7 +16,7 @@ checklist of everything incomplete or placeholder. Nothing here is implicit.
 - **Payments**: A14/A17/A22 are visual. Needs StoreKit 2 products kflash.monthly ($13), kflash.yearly ($99), purchase/restore, entitlement gating, trial-card gating.
 - **Auth**: A10–A12 mock Apple/email sign-in. Needs real auth + sync.
 - **SRS/scheduling**: grades are in-memory. Needs the real spaced-repetition engine, per-grade intervals, persistence.
-- **Dataset**: prototype runs on a 94-word public sample (words.sample.js). Final wires the full 4,983-row dataset (kflash-words.json, Orange-ready, delivered separately).
+- **Dataset**: the full 4,983-row dataset is IN THIS REPO at `data/` (JSON/CSV/xlsx). The prototype UI deliberately runs on the 94-word sample (`words.sample.js`) for load speed; the app must wire `data/kflash-words.json` as the deck source.
 - **Colors**: grade buttons/stamps are grayscale; final colors are green = Learned, yellow = Review, red = Repeat.
 - **Stroke data**: H4 step text and stroke counts are approximate; H5 checks stroke COUNT only. Final needs per-stroke SVG path data, shape matching, animated stroke guide.
 - **Romanization**: syllable builder romanization is approximate.

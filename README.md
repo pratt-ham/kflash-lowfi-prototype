@@ -33,3 +33,13 @@ titles, sheets, system alerts). Built as the handoff spec for the real app.
 Audience note: teen girls into kdramas. Design is the moat — keep it playful.
 
 - BUILD-NOTES.md — per-screen build notes explained + the global incomplete-items checklist (start here before building)
+
+## Dataset (full, 4,983 words)
+
+The complete v2 dataset lives in `data/`:
+- `data/Kflash Dataset v2.xlsx` — original Excel column format
+- `data/kflash-words.json` — Orange-ready JSON (array of word objects)
+- `data/kflash-words.csv` — same content as CSV
+
+4,983 rows · 21 categories (zero Undefined) · word emojis corrected · IPA regenerated (broad Seoul).
+The prototype UI runs on the 94-word public sample (`words.sample.js`) for speed; the demo deck (D0), deck counts and category stats mirror the full dataset's shape. Wire `data/kflash-words.json` as the app's deck source — field spec in `data-schema.md` and `schema.json`.
