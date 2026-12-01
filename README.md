@@ -31,3 +31,5 @@ titles, sheets, system alerts). Built as the handoff spec for the real app.
    The repo keeps a 94-row sample only.
 
 Audience note: teen girls into kdramas. Design is the moat — keep it playful.
+
+- BUILD-NOTES.md — per-screen build notes explained + the global incomplete-items checklist (start here before building)

@@ -139,3 +139,10 @@ body.showNav #nav{display:block;position:fixed;inset:0;z-index:999;background:#f
 .crd .btn{margin-top:8px}
 .crd .qemoji{margin-top:14px}
 input.inp.real{font-family:inherit;outline:none}
+
+/* Hangul live guide + tracing */
+.hc{cursor:pointer}
+.hc.on{outline:2px solid var(--fg);outline-offset:-2px}
+.hc.done::after{content:'✓';position:absolute;top:6px;right:8px;font-size:12px;font-weight:700}
+.hc{position:relative}
+#trace-cv{position:absolute;inset:0;touch-action:none;cursor:crosshair}

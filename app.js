@@ -207,13 +207,68 @@ S('G8', Gg, 'Home Screen widget (optional)', null, sb() + `<div class="center"><
 /* ========== H  LEARN: Hangul guide & grammar tips (v2) ========== */
 const H = 'H. Learn: Hangul & grammar';
 const hcell = (ch, s, g) => `<div class="hc" ${g ? go(g) : ''}><b>${ch}</b><small>${s}</small></div>`;
-S('H1', H, 'Learn home', 'deck', page('deck', nb('Learn', { large: 1, act: '' }) + `<div class="card" ${go('H2')} style="cursor:pointer"><div class="flex"><div style="font-size:34px">ㄱ</div><div style="flex:1"><b>Hangul guide</b><div class="mut sm">40 letters · stroke order · sounds</div></div><span class="chev">›</span></div>${bar(30)}<div class="mut sm">12 / 40 letters seen</div></div><div class="card" ${go('H8')} style="cursor:pointer"><div class="flex"><div style="font-size:34px">§</div><div style="flex:1"><b>Grammar tips</b><div class="mut sm">Particles, politeness, word order</div></div><span class="chev">›</span></div>${bar(12)}<div class="mut sm">2 / 10 topics read</div></div><div class="banner"><span>✍️</span><span style="flex:1">In the final app, the Hangul guide is a “Write It! Korean”-style tracing canvas — see H5.</span></div>`), { p: 'Learn hub. The owner wants the Hangul guide and grammar tips comprehensive for Orange; the guide becomes a Write It! Korean-like tracing interface in the real build.', c: 'Two progress cards + note.', d: 'learnProgress{lettersSeen[], topicsRead[]}.' });
-S('H2', H, 'Hangul: consonants chart', 'deck', page('deck', nb('Hangul', { back: 'Learn', act: '' }) + seg(['Consonants', 'Vowels', 'Batchim', 'Blocks'], 0) + `<div class="sec">Basic — tap a letter</div><div class="hgrid">${[['ㄱ', 'k/g'], ['ㄴ', 'n'], ['ㄷ', 't/d'], ['ㄹ', 'r/l'], ['ㅁ', 'm'], ['ㅂ', 'p/b'], ['ㅅ', 's'], ['ㅇ', 'ng/–'], ['ㅈ', 'j'], ['ㅊ', 'ch'], ['ㅋ', 'kh'], ['ㅌ', 'th'], ['ㅍ', 'ph'], ['ㅎ', 'h']].map(x => hcell(x[0], x[1], 'H4')).join('')}</div><div class="sec">Tense (double)</div><div class="hgrid">${[['ㄲ', 'kk'], ['ㄸ', 'tt'], ['ㅃ', 'pp'], ['ㅆ', 'ss'], ['ㅉ', 'jj']].map(x => hcell(x[0], x[1], 'H4')).join('')}</div>`), { p: 'All 19 consonants with plain-language sounds. Tap → letter detail.', c: 'Segmented tabs, letter grid.', d: 'Static content; full table in learn-content.md.' });
-S('H3', H, 'Hangul: vowels chart', 'deck', page('deck', nb('Hangul', { back: 'Learn', act: '' }) + seg(['Consonants', 'Vowels', 'Batchim', 'Blocks'], 1) + `<div class="sec">Basic</div><div class="hgrid">${[['ㅏ', 'a'], ['ㅑ', 'ya'], ['ㅓ', 'eo'], ['ㅕ', 'yeo'], ['ㅗ', 'o'], ['ㅛ', 'yo'], ['ㅜ', 'u'], ['ㅠ', 'yu'], ['ㅡ', 'eu'], ['ㅣ', 'i']].map(x => hcell(x[0], x[1], 'H4')).join('')}</div><div class="sec">Compound</div><div class="hgrid">${[['ㅐ', 'ae'], ['ㅒ', 'yae'], ['ㅔ', 'e'], ['ㅖ', 'ye'], ['ㅘ', 'wa'], ['ㅙ', 'wae'], ['ㅚ', 'oe'], ['ㅝ', 'wo'], ['ㅞ', 'we'], ['ㅟ', 'wi'], ['ㅢ', 'ui']].map(x => hcell(x[0], x[1], 'H4')).join('')}</div>`), { p: 'All 21 vowels.', c: 'Letter grid.', d: 'Static; learn-content.md.' });
-S('H4', H, 'Hangul: letter detail (ㄱ)', 'deck', page('deck', nb('ㄱ', { back: 'Hangul', act: '▶' }) + `<div class="card center" style="padding:22px"><div style="font-size:88px;font-weight:700">ㄱ</div><div class="rom">Sounds like “k” in “skate”</div><div class="mut sm">At the start of a word it’s a soft k; between vowels it softens toward g.</div><div class="sp8"></div><div class="stroke"><div class="done">1</div><div>⌐</div></div><div class="mut sm">One stroke: top-left, across then down</div></div><div class="sec">Words that use ㄱ</div>` + grp(...[byHg('가다'), byHg('고양이'), byHg('한국')].map(w => wrow(w))) + `${btn('Trace it yourself', { go: 'H5' })}`), { p: 'Letter deep-dive: sound, mouth hint, stroke order, real words from the dataset.', c: 'Big letter, stroke steps, word rows, trace CTA, audio button in nav.', d: 'Words pulled live from deck containing the letter.' });
-S('H5', H, 'Hangul: tracing canvas (Write It! style)', 'deck', page('deck', nb('Trace ㄱ', { back: 'ㄱ', act: '↻' }) + `<div class="trace"><div style="font-size:160px;color:var(--fg3)">ㄱ</div><span class="tag" style="position:absolute;top:14px;left:14px">1 stroke</span><span class="tag" style="position:absolute;bottom:14px;right:14px">Guide: ON</span></div><div class="stroke"><div class="done">✓</div><div>2</div><div>3</div></div><div class="mut sm" style="text-align:center">Follow the ghost letter. Mistakes fade red, good strokes pop.</div>` + `<div class="banner"><span>✍️</span><span style="flex:1">FINAL BUILD: this screen is a “Write It! Korean”-like interface — animated stroke guide, finger/Apple Pencil tracing, per-stroke grading. Prototype shows layout only.</span></div>${btn('Next letter', { go: 'H4' })}`), { p: 'Tracing placeholder. Owner: the Hangul guide eventually becomes a “Write It! Korean” (existing app) style interface; Orange builds the real canvas.', c: 'Ghost letter canvas, stroke pills, guide toggle, replay.', d: 'Stroke data per letter in learn-content.md (stroke count + direction).' });
-S('H6', H, 'Hangul: batchim (final consonants)', 'deck', page('deck', nb('Hangul', { back: 'Learn', act: '' }) + seg(['Consonants', 'Vowels', 'Batchim', 'Blocks'], 2) + `<div class="card"><b>Only 7 sounds end a syllable</b><p class="mut sm">Any consonant can sit at the bottom, but it collapses to one of these:</p></div>` + grp(...[['ㄱ (k̚)', '읽, 부엌, 밖'], ['ㄴ (n)', '눈, 문, 손'], ['ㄷ (t̚)', '듣, 밑, 겉'], ['ㄹ (l)', '물, 발, 솔'], ['ㅁ (m)', '밤, 힘, 봄'], ['ㅂ (p̚)', '밥, 집, 숲'], ['ㅇ (ng)', '방, 공, 사랑']].map(x => row(x[0], { sub: 'e.g. ' + x[1] }))) + foot('Rules like liaison and nasalization are covered in Grammar tips › Sound changes.')), { p: 'Batchim explainer with the 7 final sounds.', c: 'Card + grouped list.', d: 'Static; learn-content.md.' });
-S('H7', H, 'Hangul: syllable builder', 'deck', page('deck', nb('Hangul', { back: 'Learn', act: '' }) + seg(['Consonants', 'Vowels', 'Batchim', 'Blocks'], 3) + `<div class="card center" style="padding:24px"><div style="font-size:40px">ㅂ + ㅏ + ㄹ</div><div style="font-size:24px;color:var(--fg2)">▼ ▼ ▼</div><div style="font-size:80px;font-weight:700">발</div><div class="rom">bal = foot</div></div><div class="sec">Try another</div><div class="hgrid">${[['ㄱ', ''], ['ㅂ', ''], ['ㅅ', ''], ['ㅈ', '']].map(x => hcell(x[0], x[1])).join('')}</div><div class="hgrid">${[['ㅏ', ''], ['ㅓ', ''], ['ㅗ', ''], ['ㅜ', '']].map(x => hcell(x[0], x[1])).join('')}</div>`), { p: 'How letters stack into blocks: pick a consonant + vowel (+ final) and the block assembles.', c: 'Builder card, picker grids.', d: 'Assembly logic: initial + medial + optional final.' });
+/* ---------- Hangul guide: letter data + live renderers ---------- */
+const segL = on => `<div class="seg">${['Consonants|H2', 'Vowels|H3', 'Batchim|H6', 'Blocks|H7'].map((x, i) => { const [t, g] = x.split('|'); return `<div class="${i === on ? 'on' : ''}" ${go(g)}>${t}</div>`; }).join('')}</div>`;
+const CONS = [['ㄱ', 'giyeok', 'k/g', 2, '① — left→right, ② ⌐ down'], ['ㄴ', 'nieun', 'n', 2, '① ↓ down, ② — left→right'], ['ㄷ', 'digeut', 'd/t', 3, '① — top, ② ↓ left, ③ — bottom'], ['ㄹ', 'rieul', 'r/l', 5, '① — ② ↓ ③ — ④ ↓ ⑤ — (zigzag down)'], ['ㅁ', 'mieum', 'm', 4, '① ↓ left, ② — top, ③ ↓ right, ④ — bottom'], ['ㅂ', 'bieup', 'b/p', 4, '① ↓ left, ② ↓ right, ③ — middle, ④ — bottom'], ['ㅅ', 'siot', 's', 2, '① ↘ from top, ② ↘ right leg'], ['ㅇ', 'ieung', 'silent/ng', 1, '① ○ counter-clockwise'], ['ㅈ', 'jieut', 'j', 3, '① — top, ② ↘ left, ③ ↘ right'], ['ㅊ', 'chieut', 'ch', 4, '① ‾ short top, ② — middle, ③ ↘, ④ ↘'], ['ㅋ', 'kieuk', 'k', 3, '① — ② ⌐ ③ — middle'], ['ㅌ', 'tieut', 't', 4, '① — top, ② ↓ left, ③ — middle, ④ — bottom'], ['ㅍ', 'pieup', 'p', 4, '① — top, ② ↓ left, ③ ↓ right, ④ — bottom'], ['ㅎ', 'hieut', 'h', 3, '① ‾ top, ② — middle, ③ ○'], ['ㄲ', 'ssang-giyeok', 'kk', 4, 'two ㄱ side by side, left first'], ['ㄸ', 'ssang-digeut', 'tt', 6, 'two ㄷ, left first'], ['ㅃ', 'ssang-bieup', 'pp', 8, 'two ㅂ, left first'], ['ㅆ', 'ssang-siot', 'ss', 4, 'two ㅅ, left first'], ['ㅉ', 'ssang-jieut', 'jj', 6, 'two ㅈ, left first']];
+const VOW = [['ㅏ', 'a', 'a', 2, '① ↓ tall, ② — short right'], ['ㅑ', 'ya', 'ya', 3, '① ↓ tall, ② — ③ — two ticks'], ['ㅓ', 'eo', 'eo', 2, '① — short left, ② ↓ tall'], ['ㅕ', 'yeo', 'yeo', 3, '① — ② — two ticks, ③ ↓ tall'], ['ㅗ', 'o', 'o', 2, '① ↓ short middle, ② — long'], ['ㅛ', 'yo', 'yo', 3, '① ↓ ② ↓ two shorts, ③ — long'], ['ㅜ', 'u', 'u', 2, '① — long, ② ↓ short middle'], ['ㅠ', 'yu', 'yu', 3, '① — long, ② ↓ ③ ↓'], ['ㅡ', 'eu', 'eu', 1, '① — left→right'], ['ㅣ', 'i', 'i', 1, '① ↓ top→bottom'], ['ㅐ', 'ae', 'ae', 3, 'ㅏ strokes + second ↓'], ['ㅒ', 'yae', 'yae', 4, 'ㅑ strokes + second ↓'], ['ㅔ', 'e', 'e', 3, 'ㅓ strokes + second ↓'], ['ㅖ', 'ye', 'ye', 4, 'ㅕ strokes + second ↓'], ['ㅘ', 'wa', 'wa', 4, 'ㅗ then ㅏ'], ['ㅙ', 'wae', 'wae', 5, 'ㅗ then ㅐ'], ['ㅚ', 'oe', 'oe', 3, 'ㅗ then ㅣ'], ['ㅝ', 'wo', 'wo', 4, 'ㅜ then ㅓ'], ['ㅞ', 'we', 'we', 5, 'ㅜ then ㅔ'], ['ㅟ', 'wi', 'wi', 3, 'ㅜ then ㅣ'], ['ㅢ', 'ui', 'ui', 2, 'ㅡ then ㅣ']];
+const ALLL = CONS.map(x => x[0]).concat(VOW.map(x => x[0]));
+const hcellL = d => `<div class="hc" data-ltr="${d[0]}"><b>${d[0]}</b><small>${d[2]}</small></div>`;
+const ltrData = g => CONS.find(x => x[0] === g) || VOW.find(x => x[0] === g) || CONS[0];
+const seenSet = new Set(), tracedSet = new Set();
+let LTR = 'ㄱ';
+const SYL = { i: 'ㄱ', m: 'ㅏ', f: '' };
+const CHO = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+const JUNG = ['ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ', 'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅘ', 'ㅙ', 'ㅚ', 'ㅛ', 'ㅜ', 'ㅝ', 'ㅞ', 'ㅟ', 'ㅠ', 'ㅡ', 'ㅢ', 'ㅣ'];
+const JONG = { '': 0, 'ㄱ': 1, 'ㄴ': 4, 'ㄹ': 8, 'ㅁ': 16, 'ㅂ': 17, 'ㅅ': 19, 'ㅇ': 21 };
+function markSeenTiles() { document.querySelectorAll('#scr [data-ltr]').forEach(el => { if (tracedSet.has(el.dataset.ltr)) el.classList.add('done'); }); }
+function ltrDraw() {
+  const root = document.getElementById('ltr-root'); if (!root) return;
+  const d = ltrData(LTR); seenSet.add(d[0]);
+  const words = Object.values(W).filter(w => (w.hangul || '').includes(d[0])).slice(0, 3);
+  root.innerHTML = nb(`${d[0]} · ${d[1]}`, { back: 'Hangul' }) +
+    `<div class="card center" style="padding:22px"><div style="font-size:88px;font-weight:700">${d[0]}</div><div class="rom">${d[1]} · “${d[2]}”</div><div class="sp8"></div><div class="stroke">${Array.from({ length: d[3] }, (_, i) => `<div class="${tracedSet.has(d[0]) ? 'done' : ''}">${i + 1}</div>`).join('')}</div><div class="mut sm">${d[3]} stroke${d[3] > 1 ? 's' : ''}: ${d[4]}</div>${tracedSet.has(d[0]) ? '<div class="tag" style="margin-top:8px">✓ traced</div>' : ''}</div>` +
+    (words.length ? `<div class="sec">Deck words with ${d[0]}</div>` + grp(...words.map(w => wrow(w))) : '') +
+    btn('Trace it yourself', { go: 'H5' });
+}
+function traceDraw() {
+  const root = document.getElementById('trace-root'); if (!root) return;
+  const d = ltrData(LTR);
+  root.innerHTML = nb('Trace ' + d[0], { back: d[0] }) +
+    `<div class="trace"><canvas id="trace-cv"></canvas><span class="tag" id="trace-count" style="position:absolute;top:14px;left:14px;z-index:2">0 / ${d[3]} strokes</span><span class="tag" id="trace-clear" style="position:absolute;bottom:14px;right:14px;z-index:2;cursor:pointer">Clear</span></div>` +
+    `<div class="mut sm" style="text-align:center">Draw over the ghost — every stroke counts. Steps: ${d[4]}</div><div id="trace-done"></div>`;
+  const cv = document.getElementById('trace-cv');
+  const box = cv.parentElement.getBoundingClientRect();
+  cv.width = box.width; cv.height = box.height;
+  const ctx = cv.getContext('2d');
+  const fg = (getComputedStyle(document.body).getPropertyValue('--fg') || '#111').trim() || '#111';
+  const ghost = () => { ctx.clearRect(0, 0, cv.width, cv.height); ctx.font = '180px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(128,128,128,.25)'; ctx.fillText(d[0], cv.width / 2, cv.height / 2 + 8); };
+  ghost();
+  let strokes = 0, drawing = false;
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener('pointerdown', e => { drawing = true; const [x, y] = pos(e); ctx.beginPath(); ctx.moveTo(x, y); try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+  cv.addEventListener('pointermove', e => { if (!drawing) return; const [x, y] = pos(e); ctx.lineTo(x, y); ctx.strokeStyle = fg; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); });
+  const up = () => { if (!drawing) return; drawing = false; strokes++; const cEl = document.getElementById('trace-count'); if (cEl) cEl.textContent = `${strokes} / ${d[3]} strokes`; if (strokes >= d[3]) { tracedSet.add(d[0]); const nx = ALLL[(ALLL.indexOf(d[0]) + 1) % ALLL.length]; document.getElementById('trace-done').innerHTML = `<div class="hint" style="margin:0 16px 10px">✓ ${d[0]} complete — marked as traced.</div><div class="btn" id="trace-next">Next letter: ${nx} →</div>`; document.getElementById('trace-next').onclick = () => { LTR = nx; traceDraw(); }; } };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  document.getElementById('trace-clear').onclick = () => { strokes = 0; document.getElementById('trace-count').textContent = `0 / ${d[3]} strokes`; ghost(); };
+}
+function sylDraw() {
+  const root = document.getElementById('syl-root'); if (!root) return;
+  const block = String.fromCharCode(0xAC00 + CHO.indexOf(SYL.i) * 588 + JUNG.indexOf(SYL.m) * 28 + JONG[SYL.f]);
+  const snd = g => { const d = ltrData(g); return d ? d[2].split('/')[0].replace('silent', '') : ''; };
+  const rom = (snd(SYL.i) + snd(SYL.m) + snd(SYL.f)) || '·';
+  const word = Object.values(W).find(w => w.hangul === block);
+  const pick = (arr, k) => `<div class="hgrid" style="grid-template-columns:repeat(7,1fr)">${arr.map(g => `<div class="hc sm ${SYL[k] === g ? 'on' : ''}" data-syl="${k}:${g}"><b>${g || '∅'}</b></div>`).join('')}</div>`;
+  root.innerHTML = nb('Hangul', { back: 'Learn' }) + segL(3) +
+    `<div class="card center" style="padding:24px"><div style="font-size:34px">${SYL.i} + ${SYL.m}${SYL.f ? ' + ' + SYL.f : ''}</div><div style="font-size:22px;color:var(--fg2)">▼ ▼ ▼</div><div style="font-size:80px;font-weight:700">${block}</div><div class="rom">${rom}${word ? ' = ' + esc(word.en) : ''}</div></div>` +
+    `<div class="sec">1 · initial consonant</div>${pick(CHO.filter((x, i) => i % 2 === 0 || i < 3), 'i')}<div class="sec">2 · vowel</div>${pick(JUNG.slice(0, 14), 'm')}<div class="sec">3 · final consonant (optional)</div>${pick(Object.keys(JONG), 'f')}`;
+}
+S('H1', H, 'Learn home', 'deck', page('deck', nb('Learn', { large: 1, act: '' }) + `<div class="card" ${go('H2')} style="cursor:pointer"><div class="flex"><div style="font-size:34px">ㄱ</div><div style="flex:1"><b>Hangul guide</b><div class="mut sm">40 letters · stroke order · sounds</div></div><span class="chev">›</span></div>${bar(30)}<div class="mut sm" id="h1prog">0 / 40 letters seen · 0 traced</div></div><div class="card" ${go('H8')} style="cursor:pointer"><div class="flex"><div style="font-size:34px">§</div><div style="flex:1"><b>Grammar tips</b><div class="mut sm">Particles, politeness, word order</div></div><span class="chev">›</span></div>${bar(12)}<div class="mut sm">2 / 10 topics read</div></div><div class="banner"><span>✍️</span><span style="flex:1">The guide is fully interactive in this prototype: working tabs, per-letter detail, real tracing canvas, syllable builder.</span></div>`), { p: 'Learn hub. The owner wants the Hangul guide and grammar tips comprehensive for Orange; the guide becomes a Write It! Korean-like tracing interface in the real build.', c: 'Two progress cards + note.', d: 'learnProgress{lettersSeen[], topicsRead[]}.' });
+S('H2', H, 'Hangul: consonants chart', 'deck', page('deck', nb('Hangul', { back: 'Learn', act: '' }) + segL(0) + `<div class="sec">Basic — tap a letter</div><div class="hgrid">${CONS.slice(0, 14).map(hcellL).join('')}</div><div class="sec">Tense (double)</div><div class="hgrid">${CONS.slice(14).map(hcellL).join('')}</div>`), { p: 'All 19 consonants with plain-language sounds. Tap → live letter detail (H4).', c: 'Segmented tabs (working links), letter grid, traced-state badges.', d: 'Letter table CONS in app.js. Traced state in-memory in the prototype; final persists per user.' });
+S('H3', H, 'Hangul: vowels chart', 'deck', page('deck', nb('Hangul', { back: 'Learn', act: '' }) + segL(1) + `<div class="sec">Basic — tap a letter</div><div class="hgrid">${VOW.slice(0, 10).map(hcellL).join('')}</div><div class="sec">Compound</div><div class="hgrid">${VOW.slice(10).map(hcellL).join('')}</div>`), { p: 'All 21 vowels. Tap → live letter detail (H4).', c: 'Same grid as H2.', d: 'Letter table VOW in app.js.' });
+S('H4', H, 'Hangul: letter detail (live per letter)', 'deck', page('deck', `<div id="ltr-root" style="display:contents"></div>`), { p: 'Letter deep-dive rendered LIVE for whichever letter was tapped: name, sound, stroke count + step directions, real deck words containing it, traced state, trace CTA.', c: 'Big letter card, stroke step pills, word rows, Trace CTA.', d: 'Letter table (name/sound/strokes/steps); example words pulled live from the sample deck.' });
+S('H5', H, 'Hangul: tracing canvas (Write It! style, WORKING)', 'deck', page('deck', `<div id="trace-root" style="display:contents"></div>`), { p: 'WORKING “Write It! Korean”-style tracing: ghost letter on a real canvas, draw with finger/mouse, strokes counted against the letter’s stroke count, Clear, auto-completes and advances to the next letter. Prototype validates stroke COUNT only, not shape.', c: 'Canvas + ghost glyph, stroke counter, Clear, next-letter flow.', d: 'Stroke counts from the letter table. Final needs per-stroke SVG path data + shape grading + animated guide.' });
+S('H6', H, 'Hangul: batchim (final consonants)', 'deck', page('deck', nb('Hangul', { back: 'Learn', act: '' }) + segL(2) + `<div class="card"><b>Only 7 sounds end a syllable</b><p class="mut sm">Any consonant can sit at the bottom, but it collapses to one of these:</p></div>` + grp(...[['ㄱ (k̚)', '읽, 부엌, 밖'], ['ㄴ (n)', '눈, 문, 손'], ['ㄷ (t̚)', '듣, 밑, 겉'], ['ㄹ (l)', '물, 발, 솔'], ['ㅁ (m)', '밤, 힘, 봄'], ['ㅂ (p̚)', '밥, 집, 숲'], ['ㅇ (ng)', '방, 공, 사랑']].map(x => row(x[0], { sub: 'e.g. ' + x[1] }))) + foot('Rules like liaison and nasalization are covered in Grammar tips › Sound changes.')), { p: 'Batchim explainer with the 7 final sounds.', c: 'Card + grouped list.', d: 'Static; learn-content.md.' });
+S('H7', H, 'Hangul: syllable builder (WORKING)', 'deck', page('deck', `<div id="syl-root" style="display:contents"></div>`), { p: 'WORKING block composer: pick initial + vowel (+ optional final), the syllable assembles via the Unicode Hangul formula with rough romanization, and shows the meaning if the block is a deck word.', c: 'Three picker grids + composed block card.', d: 'CHO/JUNG/JONG tables; compose = 0xAC00 + cho*588 + jung*28 + jong.' });
 S('H8', H, 'Grammar tips: topic list', 'deck', page('deck', nb('Grammar tips', { back: 'Learn', act: '' }) + grp(...[['은/는 vs 이/가', 'Topic vs subject — the classic', 'H9', 1], ['을/를: the object marker', 'What the action lands on', 'H9b', 0], ['Sentence order: SOV', 'Korean puts the verb last', 'H10', 0], ['Politeness levels', '반말 · 해요체 · 합니다체', 'H11', 0], ['Tenses: past, present, future', '-았/었-, -아/어요, -(으)ㄹ 거예요', 'H12', 0], ['Particles: 에 · 에서 · (으)로', 'Time, place, direction', 'H9b', 0], ['Honorifics: -(으)시-', 'Respect built into verbs', 'H9b', 0], ['Numbers: native vs sino', '하나/둘 vs 일/이', 'H9b', 0], ['Negation: 안 · 못 · -지 않다', 'Three ways to say no', 'H9b', 0], ['Sound changes', 'Liaison, nasalization, tensification', 'H9b', 0]].map(x => row(x[0], { sub: x[1], chev: 1, go: x[2], check: x[3] })))), { p: 'Full grammar curriculum, written for kdrama fans (10 topics, all copy in learn-content.md).', c: 'Inset list with read-checks.', d: 'topicRead[].' });
 S('H9', H, 'Grammar detail: 은/는 vs 이/가', 'deck', page('deck', nb('은/는 vs 이/가', { back: 'Grammar' }) + `<div class="card"><b>The one everyone mixes up</b><p><b>은/는</b> marks the topic — what we’re talking about. <b>이/가</b> marks the subject — who does it or what it is.</p><p class="mut">나<b>는</b> 학생이야. = As for me, (I’m) a student.<br>내<b>가</b> 했어. = <b>I</b> did it (not someone else).</p><p class="mut sm">Rule of thumb: new or surprising info → 이/가. Known topic, contrast, or general truth → 은/는.</p></div><div class="sec">From your deck</div>` + grp(...[W[2], W[3]].map(w => wrow(w))) + btn('Got it — mark read', { go: 'H8' })), { p: 'Grammar note style: short, example-first, links back into real deck words.', c: 'Card + linked word rows + mark-read CTA.', d: 'Examples pulled from dataset rows 2-3.' });
 S('H9b', H, 'Grammar detail: generic template', 'deck', page('deck', nb('을/를', { back: 'Grammar' }) + `<div class="card"><b>Object marker</b><p>을 after a consonant, 를 after a vowel. It marks what the verb acts on.</p><p class="mut">아이스크림<b>을</b> 먹었어요. = (They) ate ice cream.</p></div>` + grp(...[W[1]].map(w => wrow(w))) + btn('Mark read', { go: 'H8' })), { p: 'Template every topic follows (intro → rule → dataset example → related words).', c: '', d: 'Content table in learn-content.md.' });
@@ -285,6 +340,33 @@ function wireCard() {
 
 S('D0', D, 'Playable demo deck (8 real cards)', null, sb() + `<div id="demo-root" style="display:contents"></div>`, { p: 'WORKING end-to-end session over 8 real sample words (먹다, 사랑, 고양이, 학교, 바다, 꽃, 우유, 비): type the answer, escalating hints on misses (3 tries), reveal + auto-Repeat, swipe or tap to grade, next card slides up, summary at the end. Runtime-rendered, not a static mock. Everything lives inside the card.', c: 'Full session loop in one screen.', d: 'Words from words.sample.js (public sample). Grades in memory only.' });
 
+/* ---------- build notes (per screen, for Orange) ---------- */
+const DEFB = 'Static mock: all content is representative; only the links under “Leads to” behave. Build per the Purpose/Components/Data above. Repo BUILD-NOTES.md holds the global incomplete-items checklist.';
+const BUILD = {
+  D0: 'WORKING end-to-end demo loop (typing, hints, 3-miss reveal, drag/tap grading, summary) over 8 sample words. Orange: swap the sample for the full dataset, persist grades, drive with the SRS scheduler.',
+  D2: 'Typing works (Enter submits; exact normalized match). Final: typo tolerance (1 edit), all senses from the dataset, mixed direction sessions.',
+  D3: 'Mid-typing state; in-app this is the same screen as D2 with text entered.',
+  D4: 'Hint state (miss 1 of 3). Hint ladder: first letter + length → romanization → first syllable.',
+  D4b: 'Hint state (miss 2 of 3), escalated hint. One try left.',
+  D5: 'Third miss: answer revealed, auto-Repeat, card requeues within the session.',
+  D6: 'Drag-to-grade WORKS here (right = Learned, down = Review, left = Repeat; tilt, stamp, fly-off) and grade taps work. Final adds colors, haptics, undo.',
+  D7: 'Static frame of the fly-off animation (already live as a real animation on D6/A13c/A13g and in the D0 demo).',
+  A13b: 'Trial typing works (Enter). trialUsed persistence and analytics are not implemented.',
+  A13c: 'Trial grading works incl. dragging. Leads to card 2.',
+  A13g: 'Swipe-teach moment; dragging works.',
+  A14: 'Plans and prices are mock text — final reads products from StoreKit 2 (kflash.monthly $13, kflash.yearly $99). Purchase, restore and trial gating are not in the prototype.',
+  A17: 'Payment sheet is a mock; no real purchase.',
+  H2: 'Tabs work (they link). Tiles open the live letter detail; ✓ badges reflect letters traced in H5 (this session only).',
+  H3: 'Same as H2, vowels.',
+  H4: 'Runtime-rendered for all 40 letters from the letter table. Stroke step text is approximate — final needs per-stroke SVG paths/animation data. Audio button not yet present.',
+  H5: 'WORKING tracing canvas (stroke count check only). Final: per-stroke path matching, mistake feedback, animated stroke guide, haptics.',
+  H7: 'WORKING composer via the Unicode Hangul formula; single finals only (no double batchim), romanization is approximate, no audio.',
+  H12: 'Static frame; the real grammar drill is the D0 loop filtered to grammar words.',
+  E1: 'Week/Month/All segmented control is visual only — only the Week state is designed.',
+  D17: 'Toggles flip visually; they do not re-render cards in the prototype.',
+  A11: 'Spinner mock; no real auth call.',
+};
+
 /* ---------- app shell ---------- */
 const byId = Object.fromEntries(SCREENS.map(s => [s.id, s]));
 let cur = 'A1', hist = [], dark = false, big = false, large = false;
@@ -305,11 +387,16 @@ function draw() {
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.id === cur));
   const t = targets(renderScreen(cur)).map(x => `<li><a href="#${x}" data-id2="${x}">${x}: ${byId[x].t}</a></li>`).join('');
   const n = s.note || {};
-  document.getElementById('notes').innerHTML = `<h3>${s.id} · ${s.t}</h3><h5>Purpose</h5>${n.p || ''}<h5>Components</h5>${n.c || '—'}<h5>Data</h5>${n.d || '—'}<h5>Leads to</h5><ul>${t || '<li>—</li>'}</ul><p class="mut">Use the toggles for Dark mode and Large text (Dynamic Type). Tap anything with a hover outline.</p>`;
+  document.getElementById('notes').innerHTML = `<h3>${s.id} · ${s.t}</h3><h5>Purpose</h5>${n.p || ''}<h5>Components</h5>${n.c || '—'}<h5>Data</h5>${n.d || '—'}<h5>Build notes</h5>${n.b || BUILD[cur] || DEFB}<h5>Leads to</h5><ul>${t || '<li>—</li>'}</ul><p class="mut">Use the toggles for Dark mode and Large text (Dynamic Type). Tap anything with a hover outline.</p>`;
   document.getElementById('notes').querySelectorAll('a[data-id2]').forEach(a => a.onclick = e => { e.preventDefault(); nav(a.dataset.id2); });
   document.title = `${s.id} ${s.t} · Kflash low-fi`;
   history.replaceState(null, '', '#' + cur);
   if (cur === 'D0') { if (!demo) demoStart(); else demoDraw(); }
+  if (cur === 'H4') ltrDraw();
+  if (cur === 'H5') traceDraw();
+  if (cur === 'H7') sylDraw();
+  if (cur === 'H2' || cur === 'H3') markSeenTiles();
+  const hp = document.getElementById('h1prog'); if (hp) hp.textContent = `${seenSet.size} / 40 letters seen · ${tracedSet.size} traced`;
   wireCard();
 }
 function nav(id, push = true) { if (!byId[id]) return; if (id === 'D0' && cur !== 'D0') demo = null; if (push && id !== cur) hist.push(cur); cur = id; draw(); document.body.classList.remove('showNav'); }
@@ -326,6 +413,8 @@ function init() {
   bf.onclick = () => { hist = []; nav('A1', false); };
   const scr = document.getElementById('scr');
   scr.addEventListener('click', e => {
+    const lt = e.target.closest('[data-ltr]'); if (lt) { LTR = lt.dataset.ltr; nav('H4'); return; }
+    const sy = e.target.closest('[data-syl]'); if (sy) { const [k, v] = sy.dataset.syl.split(':'); SYL[k] = v; sylDraw(); return; }
     const t = e.target.closest('[data-tg]'); if (t) { t.classList.toggle('on'); return; }
     const sel = e.target.closest('[data-sel]'); if (sel) { const p = sel.parentElement; if (!sel.classList.contains('plan')) { [...p.children].forEach(c => c.classList.remove('on')); sel.classList.add('on'); } else { [...p.children].forEach(c => c.classList.contains('plan') && c.classList.remove('on')); sel.classList.add('on'); } }
     const g = e.target.closest('[data-go]'); if (g) { nav(g.dataset.go); return; }

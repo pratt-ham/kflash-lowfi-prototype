@@ -795,39 +795,39 @@
 - Leads to: H2, H8, B1, C1, D1, E1, F1
 
 ### H2 — Hangul: consonants chart
-- Purpose: All 19 consonants with plain-language sounds. Tap → letter detail.
-- Components: Segmented tabs, letter grid.
-- Data: Static content; full table in learn-content.md.
-- Leads to: H4, B1, C1, D1, E1, F1
+- Purpose: All 19 consonants with plain-language sounds. Tap → live letter detail (H4).
+- Components: Segmented tabs (working links), letter grid, traced-state badges.
+- Data: Letter table CONS in app.js. Traced state in-memory in the prototype; final persists per user.
+- Leads to: H2, H3, H6, H7, B1, C1, D1, E1, F1
 
 ### H3 — Hangul: vowels chart
-- Purpose: All 21 vowels.
-- Components: Letter grid.
-- Data: Static; learn-content.md.
-- Leads to: H4, B1, C1, D1, E1, F1
+- Purpose: All 21 vowels. Tap → live letter detail (H4).
+- Components: Same grid as H2.
+- Data: Letter table VOW in app.js.
+- Leads to: H2, H3, H6, H7, B1, C1, D1, E1, F1
 
-### H4 — Hangul: letter detail (ㄱ)
-- Purpose: Letter deep-dive: sound, mouth hint, stroke order, real words from the dataset.
-- Components: Big letter, stroke steps, word rows, trace CTA, audio button in nav.
-- Data: Words pulled live from deck containing the letter.
-- Leads to: C16, H5, B1, C1, D1, E1, F1
+### H4 — Hangul: letter detail (live per letter)
+- Purpose: Letter deep-dive rendered LIVE for whichever letter was tapped: name, sound, stroke count + step directions, real deck words containing it, traced state, trace CTA.
+- Components: Big letter card, stroke step pills, word rows, Trace CTA.
+- Data: Letter table (name/sound/strokes/steps); example words pulled live from the sample deck.
+- Leads to: B1, C1, D1, E1, F1
 
-### H5 — Hangul: tracing canvas (Write It! style)
-- Purpose: Tracing placeholder. Owner: the Hangul guide eventually becomes a “Write It! Korean” (existing app) style interface; Orange builds the real canvas.
-- Components: Ghost letter canvas, stroke pills, guide toggle, replay.
-- Data: Stroke data per letter in learn-content.md (stroke count + direction).
-- Leads to: H4, B1, C1, D1, E1, F1
+### H5 — Hangul: tracing canvas (Write It! style, WORKING)
+- Purpose: WORKING “Write It! Korean”-style tracing: ghost letter on a real canvas, draw with finger/mouse, strokes counted against the letter’s stroke count, Clear, auto-completes and advances to the next letter. Prototype validates stroke COUNT only, not shape.
+- Components: Canvas + ghost glyph, stroke counter, Clear, next-letter flow.
+- Data: Stroke counts from the letter table. Final needs per-stroke SVG path data + shape grading + animated guide.
+- Leads to: B1, C1, D1, E1, F1
 
 ### H6 — Hangul: batchim (final consonants)
 - Purpose: Batchim explainer with the 7 final sounds.
 - Components: Card + grouped list.
 - Data: Static; learn-content.md.
-- Leads to: B1, C1, D1, E1, F1
+- Leads to: H2, H3, H6, H7, B1, C1, D1, E1, F1
 
-### H7 — Hangul: syllable builder
-- Purpose: How letters stack into blocks: pick a consonant + vowel (+ final) and the block assembles.
-- Components: Builder card, picker grids.
-- Data: Assembly logic: initial + medial + optional final.
+### H7 — Hangul: syllable builder (WORKING)
+- Purpose: WORKING block composer: pick initial + vowel (+ optional final), the syllable assembles via the Unicode Hangul formula with rough romanization, and shows the meaning if the block is a deck word.
+- Components: Three picker grids + composed block card.
+- Data: CHO/JUNG/JONG tables; compose = 0xAC00 + cho*588 + jung*28 + jong.
 - Leads to: B1, C1, D1, E1, F1
 
 ### H8 — Grammar tips: topic list
