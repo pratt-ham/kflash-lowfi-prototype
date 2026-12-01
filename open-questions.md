@@ -1,11 +1,8 @@
-# Open questions for Pratham
+# Open questions — all answered (owner, Dec 1)
 
-1. **Grading colors**: Learned green / Review yellow / Repeat red — ok?
-2. **Miss tolerance**: 2 misses before the answer is revealed and the card is
-   auto-marked Repeat. Want 2 or 3?
-3. **Romaja answers**: accepted alongside Hangul in English→Korean direction
-   (D17 toggle). Default on?
-4. **Free → paid migration**: there is no free tier now; if anyone tested a
-   free build earlier, what happens to their accounts? (No-op if never shipped.)
-5. **Swipe grading**: right=Learned, up=Review, left=Repeat. Swap?
-6. Pricing confirmed: $13/mo, $99/yr, no free tier, one trial card. ✓ (Dec 1)
+1. **Categories**: 21-category list approved as listed.
+2. **Miss tolerance**: 3 wrong tries before the answer is revealed and the card is
+   auto-graded Repeat (changed from the original 2). Hint escalates on each miss.
+3. **Grade colors**: approved — green = Learned, yellow = Review, red = Repeat.
+4. **Romaja**: stays on by default under hangul on cards.
+5. **Swipes**: approved — right = Learned, down = Review, left = Repeat.

@@ -1,6 +1,6 @@
 # Kflash screen spec — v2
 
-134 screens/states. Every screen deep-links with #ID (e.g. index.html#D6).
+135 screens/states. Every screen deep-links with #ID (e.g. index.html#D6).
 
 
 ## A. Launch & onboarding
@@ -108,9 +108,9 @@
 - Leads to: A13e
 
 ### A13d — Trial card: wrong → hint → reveal
-- Purpose: Wrong path: first wrong shows a hint; wrong again reveals the answer and auto-grades Repeat (owner spec).
+- Purpose: Wrong path: first wrong shows a hint; escalating hints; third miss reveals the answer and auto-grades Repeat (owner spec, 3 tries approved Dec 1).
 - Components: Shaken input, hint bubble, REPEAT stamp on card.
-- Data: attempts max = 2 (tunable); hint ladder: first letter → length → romanization.
+- Data: attempts max = 3 (owner-approved Dec 1); hint ladder: first letter → length → romanization.
 - Leads to: A13e
 
 ### A13e — Trial card: outro → paywall
@@ -401,13 +401,19 @@
 ### D4 — Stack: wrong → hint
 - Purpose: First miss: shake + hint ladder (owner spec: present a hint). Card stays up.
 - Components: Dashed-red input (grayscale: dashed border), hint bubble.
-- Data: attempts=1. Hint ladder: 1) first letter+length 2) romanization 3) first syllable.
+- Data: attempts=1 of 3 (owner-approved Dec 1). Hint ladder: 1) first letter+length 2) romanization 3) first syllable.
+- Leads to: D10, D17, D3, D4b
+
+### D4b — Stack: wrong twice → stronger hint
+- Purpose: Second miss: stronger hint (next rung of the ladder). One try left before reveal.
+- Components: Same as D4, hint escalates.
+- Data: attempts=2 of 3.
 - Leads to: D10, D17, D3, D5
 
-### D5 — Stack: wrong again → revealed + auto-Repeat
-- Purpose: Second miss (owner spec): write the answer for them, auto-grade Repeat.
+### D5 — Stack: wrong a 3rd time → revealed + auto-Repeat
+- Purpose: Third miss (owner spec, updated to 3 tries Dec 1): write the answer for them, auto-grade Repeat.
 - Components: REPEAT stamp rotated on card, answer card, Next.
-- Data: attempts=2 → grade=repeat, requeue same session (spaced within stack).
+- Data: attempts=3 → grade=repeat, requeue same session (spaced within stack).
 - Leads to: D10, D17, D7
 
 ### D6 — Stack: correct → reveal + grade
