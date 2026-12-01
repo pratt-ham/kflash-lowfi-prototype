@@ -1,6 +1,6 @@
 # Kflash screen spec — v2
 
-135 screens/states. Every screen deep-links with #ID (e.g. index.html#D6).
+139 screens/states. Every screen deep-links with #ID (e.g. index.html#D6).
 
 
 ## A. Launch & onboarding
@@ -89,32 +89,56 @@
 - Data: Error codes: network, cancelled (silent), invalid credentials (show field error).
 - Leads to: A11, A13
 
-### A13 — Trial card: intro
-- Purpose: Pre-paywall product trial (owner decision v2: no free tier, one trial card instead).
+### A13 — Trial: intro (2 free cards)
+- Purpose: Pre-paywall product trial (owner decision v2: no free tier; trial expanded to 2 cards Dec 1 so new users learn the swipe gestures).
 - Components: Intro + CTA.
-- Data: Trial word: 사랑 (love). trialUsed flag persisted so the demo runs once.
+- Data: Trial words: 사랑 (love), 고양이 (cat). trialUsed flag persisted so the demo runs once.
+- Leads to: A13a
+
+### A13a — Trial: deck intro (stack animation)
+- Purpose: Deck stack intro (owner addition Dec 1): teaches the stack metaphor and the three swipe directions before the first card. Entry animation: cards fan out behind the top card, top card pulses once (static in prototype).
+- Components: Fanned stack graphic, gesture legend, CTA.
+- Data: Shown once, before trial card 1.
 - Leads to: A13b
 
-### A13b — Trial card: type the answer
+### A13b — Trial card 1: type the answer
 - Purpose: The typed-input quiz the owner specced: emoji + Korean shown, English typed. Real keyboard in app.
 - Components: Stack of one card, input field (focused), submit.
 - Data: Answer check: case/space-insensitive; accepts first listed sense.
 - Leads to: A13c, A13d
 
-### A13c — Trial card: correct → grade it
+### A13c — Trial card 1: correct → grade it
 - Purpose: Correct: sentence + full info reveal, then the 3-option grading (Learned / Review / Repeat). This grading is the core loop; color-coded in final (green/yellow/red).
 - Components: Reveal face, grade row, swipe equivalents.
 - Data: grade → SRS bucket: learned | review | repeat.
-- Leads to: A13e
+- Leads to: A13f
 
-### A13d — Trial card: wrong → hint → reveal
+### A13d — Trial card 1: wrong → hint → reveal
 - Purpose: Wrong path: first wrong shows a hint; escalating hints; third miss reveals the answer and auto-grades Repeat (owner spec, 3 tries approved Dec 1).
 - Components: Shaken input, hint bubble, REPEAT stamp on card.
 - Data: attempts max = 3 (owner-approved Dec 1); hint ladder: first letter → length → romanization.
+- Leads to: A13f
+
+### A13f — Trial card 2: type the answer
+- Purpose: Second trial card (owner addition Dec 1): same typed-input quiz, sets up the swipe-grading coach moment on the reveal.
+- Components: Stack with count badge, input, submit.
+- Data: Trial word: 고양이 (cat). Same answer-check rules.
+- Leads to: A13g, A13h
+
+### A13g — Trial card 2: correct → swipe to grade
+- Purpose: Swipe-gesture teaching moment (owner addition Dec 1): the grade row doubles as the swipe legend; in the app the card is draggable and flies off in the swipe direction with the stamp.
+- Components: Reveal face, grade row, swipe legend.
+- Data: grade → SRS bucket. Card flies off (D7 animation). Next: outro.
 - Leads to: A13e
 
-### A13e — Trial card: outro → paywall
-- Purpose: Bridge from trial to paywall.
+### A13h — Trial card 2: wrong → hint → reveal
+- Purpose: Card 2 wrong path: escalating hints, third miss reveals + auto-Repeat (3 tries, owner-approved Dec 1).
+- Components: Shaken input, hint bubble, REPEAT stamp.
+- Data: attempts max = 3.
+- Leads to: A13e
+
+### A13e — Trial: outro → paywall
+- Purpose: Bridge from 2-card trial to paywall.
 - Components: Confirmation + CTA.
 - Data: trialUsed = true.
 - Leads to: A14
@@ -122,7 +146,7 @@
 ### A14 — Paywall: choose plan
 - Purpose: Subscription paywall (StoreKit 2). Price shown comes from product.displayPrice, never hard-coded.
 - Components: Benefit list, 2 plan cards (yearly preselected), Continue, Restore, free-plan text button, legal footer (required: price, period, renewal, cancel info).
-- Data: Products: kflash.monthly $13, kflash.yearly $99 (user’s numbers; the old wireframe said $5.99/$49.99, please confirm). NO free tier (v2 owner decision): onboarding trial = one card only.
+- Data: Products: kflash.monthly $13, kflash.yearly $99 (user’s numbers; the old wireframe said $5.99/$49.99, please confirm). NO free tier (v2 owner decision): onboarding trial = 2 cards (expanded from 1, owner addition Dec 1).
 - Leads to: A23, A22, A17
 
 ### A15 — Paywall: loading products
