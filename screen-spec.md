@@ -441,7 +441,7 @@
 - Leads to: D10, D17, D7
 
 ### D6 — Stack: correct → reveal + grade
-- Purpose: Correct: sentence and full info reveal (owner spec), THEN the 3 color-coded options: Learned / Review / Repeat.
+- Purpose: Correct: sentence and full info reveal (owner spec), THEN the 3 color-coded options: Learned / Review / Repeat. Card is draggable in this prototype: right = Learned, down = Review, left = Repeat, with tilt + stamp + fly-off.
 - Components: Reveal face (emoji, hangul, rom, IPA, English, example, audio), 3 grade buttons + swipe equivalents.
 - Data: grade → SRS: learned=long interval, review=short, repeat=back of today’s stack. Colors final: green / yellow / red.
 - Leads to: D10, D17, D7

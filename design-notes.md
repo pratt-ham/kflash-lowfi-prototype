@@ -43,3 +43,7 @@ Content complete in learn-content.md. Final form is a "Write It! Korean"-
 style tracing canvas (H5 placeholder): animated stroke guides, touch tracing,
 per-stroke grading. Guide = 19 consonants, 21 vowels, 7 batchim sounds,
 syllable builder, 5 sound-change rules.
+
+## Physical card model (owner, Dec 1)
+
+The card is a singular physical unit: input field, hints, grade buttons and feedback all live INSIDE the card, never below it. The deck shows as 1-2 tilted cards peeking behind the top card. Grading = dragging the card (right = Learned, down = Review, left = Repeat) with tilt, a direction stamp fading in, and a fly-off; the next card slides up. Tapping a grade button does the same. Miss tolerance: 3 tries with escalating hints before reveal + auto-Repeat.

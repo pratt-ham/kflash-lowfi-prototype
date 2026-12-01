@@ -128,3 +128,14 @@ body.showNav #nav{display:block;position:fixed;inset:0;z-index:999;background:#f
 .stroke{display:flex;gap:10px;justify-content:center;margin:0 16px 12px}
 .stroke div{width:50px;height:50px;border-radius:14px;background:var(--bg2);display:grid;place-items:center;font-size:24px;border:1px solid var(--line)}
 .stroke div.done{background:var(--fill)}
+
+/* v2.1 physical card: all controls inside the card, real dragging */
+.crd.top.dragok{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.crd .inp{margin:6px 0 0;width:100%;padding:13px;font-size:16px}
+.crd .hint{margin:4px 0 0;width:100%}
+.crd .gr{margin:8px 0 0;width:100%}
+.crd .gr .g{padding:10px 4px}
+.crd .stamp{z-index:5}
+.crd .btn{margin-top:8px}
+.crd .qemoji{margin-top:14px}
+input.inp.real{font-family:inherit;outline:none}
