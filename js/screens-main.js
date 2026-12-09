@@ -16,7 +16,6 @@ function wordRow(w) {
   const st = S.progress[w.i];
   const mark = st && st.learned ? '<span class="dot" style="margin-left:6px"></span>' : '';
   return `<div class="word-row" data-word="${w.i}">
-    <span class="word-emoji">${esc(w.e || '·')}</span>
     <div class="word-main"><div class="word-h">${esc(w.h)}${mark}</div><div class="word-r">${esc(w.r || w.ipa || '')}</div></div>
     <div class="word-en">${esc(w.en)}</div>
   </div>`;
@@ -183,7 +182,7 @@ route('search', {
         const res = searchWords(q, 60);
         box.innerHTML = res.length
           ? `<div class="list">${res.map(wordRow).join('')}</div>`
-          : `<div class="empty"><div style="font-size:30px">🔍</div><div class="headline" style="font-size:16px">No match for “${esc(q)}”</div><div class="foot">Check the spelling, or try romaja.</div></div>`;
+          : `<div class="empty"><div class="headline" style="font-size:16px">No match for “${esc(q)}”</div><div class="foot">Check the spelling, or try romaja.</div></div>`;
         bindWords(root);
       }, 120);
     });
@@ -227,7 +226,6 @@ function openWord(id) {
   const fav = S.fav.includes(id);
   sheet(`
     <div class="wd-hero">
-      <span class="emoji">${emojiImg(w)}</span>
       <span class="hangul">${esc(w.h)}</span>
       <span class="rom">${esc(w.r || '')} ${w.ipa ? '· ' + esc(w.ipa) : ''}</span>
       <span class="en">${esc(w.en)}</span>

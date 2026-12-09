@@ -4,11 +4,12 @@ syncChrome();
 loadVoices();
 
 function startRoute() {
-  const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
+  const hash = location.hash.replace(/^#/, '');
   if (hash) {
-    const [name, qs] = hash.split('?');
-    const params = {};
-    (qs || '').split('&').filter(Boolean).forEach(kv => { const [k, v] = kv.split('='); params[k] = v; });
+    const [rawName, qs] = hash.split('?');
+    const name = decodeURIComponent(rawName || '');
+    /* URLSearchParams so a value may contain an encoded & (Food & Drink) */
+    const params = Object.fromEntries(new URLSearchParams(qs || ''));
     if (ROUTES[name]) { go(name, params, { push: false }); return; }
   }
   go('splash', {}, { push: false });

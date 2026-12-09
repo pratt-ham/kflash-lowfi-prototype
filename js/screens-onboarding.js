@@ -26,14 +26,13 @@ const WELCOME = [
     art: () => `<div class="onb-stack">
         <div class="mini-card b2"><span>있다</span></div>
         <div class="mini-card b1"><span>사랑</span></div>
-        <div class="mini-card b0"><span class="emoji">${emojiImg("🍜")}</span><span>먹다</span><small>meokda</small></div>
+        <div class="mini-card b0"><span>먹다</span><small>meokda</small></div>
       </div>`,
   },
   {
     title: 'Type it.<br>Then grade it.',
     sub: 'Every card asks for the answer. Miss it and the card walks you in with hints. Get it and you decide how well it stuck.',
     art: () => `<div class="onb-card">
-        <span class="emoji">${emojiImg("☕")}</span>
         <span class="hangul">커피</span>
         <span class="rom">keopi</span>
         <div class="fake-input">Type the meaning</div>

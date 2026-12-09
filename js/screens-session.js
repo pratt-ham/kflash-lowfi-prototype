@@ -104,7 +104,7 @@ route('session', {
     SESSION.startCount = SESSION.queue.length;
     if (!SESSION.queue.length) {
       return `<div class="session" style="align-items:center;justify-content:center;padding:30px">
-        <div class="empty"><div style="font-size:34px">✓</div><h2 class="title2">All caught up</h2>
+        <div class="empty"><h2 class="title2">All caught up</h2>
         <p class="sub">Nothing is due right now. Come back later or browse the deck.</p>
         <button class="btn primary" style="margin-top:18px" data-exit>Back to Today</button></div></div>`;
     }

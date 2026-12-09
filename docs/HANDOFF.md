@@ -149,3 +149,17 @@ follow the same edit-and-validate path.
 `js/screens-learn.js`. Extracting them to `data/grammar.json` and
 `data/hangul.json`, with the same build and validate scripts, is the next step
 to make this rule true for every kind of content rather than just words.
+
+## Emoji rule (do not regress)
+
+Bundled emoji art lives in `assets/emoji/` and appears in **one place only**: the
+card face in a session, where it illustrates the word. Nowhere else. Not on
+category cards, deck lists, search results, word detail, buttons, chips, the tab
+bar, section headers, toasts, empty states or onboarding. Where a list or tile
+needs a mark, use the word, a number, or nothing.
+
+`js/ui.js` still exposes `emojiImg(w)`; the only call site is
+`js/screens-session.js`. If you add a second call site, you are breaking the rule.
+
+Words whose gloss has no honest emoji carry an empty `e` field and the card
+face renders without one. That is correct, not a bug.
