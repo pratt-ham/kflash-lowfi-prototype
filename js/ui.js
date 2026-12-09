@@ -78,7 +78,14 @@ function loadVoices() {
   koVoice = (wanted && koVoices.find(v => v.name === wanted)) || koMale || koVoices[0] || null;
   return koVoices;
 }
-if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+if (window.speechSynthesis) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+  if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', loadVoices);
+  /* iOS reports no voices at all until the engine has been used once. Wake it on
+     the first touch so the first speaker tap already has a Korean voice. */
+  document.addEventListener('pointerdown', () => loadVoices(), { once: true, passive: true });
+}
 function voiceLabel() {
   if (!window.speechSynthesis) return 'Not available in this browser';
   if (!koVoices.length) loadVoices();
@@ -92,15 +99,37 @@ function setVoice(name) {
 }
 function speak(text, rate = 0.95) {
   if (!text) return;
-  if (!window.speechSynthesis) { toast('This browser cannot play audio'); return; }
-  if (!koVoice) loadVoices();
-  if (!koVoice) { voiceSheet(); return; }
+  const syn = window.speechSynthesis;
+  if (!syn) { toast('This browser cannot play audio'); return; }
+  /* Safari needs this call inside the tap, so nothing here is deferred to a
+     promise or a timeout before speaking. */
+  if (!koVoices.length) loadVoices();
+  const v = koVoice || koMale || koVoices[0] || null;
+  const u = new SpeechSynthesisUtterance(String(text));
+  u.lang = (v && v.lang) || 'ko-KR';
+  u.rate = rate; u.pitch = 1;
+  if (v) u.voice = v;
   try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(String(text));
-    u.voice = koVoice; u.lang = koVoice.lang || 'ko-KR'; u.rate = rate; u.pitch = 1;
-    speechSynthesis.speak(u);
+    /* cancel() straight before speak() makes iOS drop the utterance, so only
+       interrupt when something is actually still playing */
+    if (syn.speaking || syn.pending) syn.cancel();
+    if (!v) {
+      /* no voice visible yet: wake the engine in this same gesture. Safari fills
+         getVoices() only after a speak() has happened. */
+      const warm = new SpeechSynthesisUtterance(' ');
+      warm.lang = 'ko-KR'; warm.volume = 0; warm.rate = 1;
+      syn.speak(warm);
+    }
+    syn.speak(u);
     haptic(6);
+    if (!v) {
+      /* only complain when the device really has no Korean voice, not when the
+         list was merely slow to load */
+      setTimeout(() => {
+        loadVoices();
+        if (!koVoices.length) voiceSheet();
+      }, 900);
+    }
   } catch (e) { toast('Audio unavailable'); }
 }
 function voiceSheet() {
@@ -110,10 +139,10 @@ function voiceSheet() {
     sheet(`<h2 class="title2">No Korean voice yet</h2>
       <p class="sub" style="margin:8px 0 16px">Kflash speaks with the voice built into your device, so audio is free and works offline. This device has no Korean voice installed.</p>
       <div class="list">
-        <div class="row"><div class="grow"><div class="row-title">iPhone or iPad</div><div class="row-sub">Settings → Accessibility → Spoken Content → Voices → Korean</div></div></div>
-        <div class="row"><div class="grow"><div class="row-title">Mac</div><div class="row-sub">System Settings → Accessibility → Spoken Content → System Voice → Manage Voices</div></div></div>
+        <div class="row"><div class="grow"><div class="row-title">On iPhone or iPad</div><div class="row-sub">Settings → Accessibility → Spoken Content → Voices → Korean → download a voice</div></div></div>
+        <div class="row"><div class="grow"><div class="row-title">On a Mac</div><div class="row-sub">System Settings → Accessibility → Spoken Content → System Voice → Manage Voices → Korean → download a voice</div></div></div>
       </div>
-      <p class="foot" style="margin-top:14px">Every word and example stays readable without it.</p>`);
+      <p class="foot" style="margin-top:14px">Download one, come back, and tap the speaker again. Every word and example stays readable without it.</p>`);
     return;
   }
   sheet(`<h2 class="title2">Korean voice</h2>
