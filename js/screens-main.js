@@ -68,7 +68,7 @@ route('today', {
           return `<div class="cat" data-cat="${esc(c.name)}" style="${catStyle(c.name)}">
             <div class="cname">${esc(c.name)}</div>
             <div class="ccount">${fmt(p.done)} / ${fmt(c.count)}</div>
-            <div class="cbar"><i style="width:${Math.round(p.pct * 100)}%"></i></div>
+            <div class="cbar">${p.pct > 0.005 ? `<i style="width:${Math.round(p.pct * 100)}%"></i>` : ''}</div>
           </div>`;
         }).join('')}
       </div>
@@ -121,7 +121,7 @@ route('deck', {
           return `<div class="cat" data-cat="${esc(c.name)}" style="${catStyle(c.name)}">
             <div class="cname">${esc(c.name)}</div>
             <div class="ccount">${fmt(c.count)} words</div>
-            <div class="cbar"><i style="width:${Math.round(p.pct * 100)}%"></i></div>
+            <div class="cbar">${p.pct > 0.005 ? `<i style="width:${Math.round(p.pct * 100)}%"></i>` : ''}</div>
           </div>`;
         }).join('')}
       </div>

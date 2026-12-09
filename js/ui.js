@@ -37,8 +37,14 @@ function toast(msg) {
 /* Emoji are bundled as Apple-style PNGs so the render, the screenshot and the
    device agree. A missing file falls back to nothing rather than a blank tile. */
 function emojiCode(e) {
-  return [...String(e || '')].filter(c => c.codePointAt(0) > 0x2000)
-    .map(c => c.codePointAt(0).toString(16)).join('-');
+  const str = String(e || '').trim();
+  if (!str) return '';
+  /* one emoji per word: take the first grapheme cluster */
+  const first = (typeof Intl !== 'undefined' && Intl.Segmenter)
+    ? ([...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(str)][0]?.segment || str)
+    : str;
+  if (![...first].some(c => c.codePointAt(0) > 0x2000)) return '';   /* plain text, not an emoji */
+  return [...first].map(c => c.codePointAt(0).toString(16).padStart(4, '0')).join('-');
 }
 function emojiImg(w) {
   const isObj = w && typeof w === 'object';
@@ -51,7 +57,9 @@ function emojiImg(w) {
   if (en && en === en.toUpperCase() && /[A-Z]{2}/.test(en)) return '';
   const code = emojiCode(e);
   if (!code) return '';
-  return `<img class="emoji-img" src="assets/emoji/${code}.png" alt="" draggable="false" onerror="this.classList.add('missing')">`;
+  const bare = code.replace(/-fe0f/g, '');
+  return `<img class="emoji-img" src="assets/emoji/${code}.png" data-f="assets/emoji/${bare}.png" alt="" draggable="false"
+    onerror="if(this.dataset.f&&this.src.indexOf(this.dataset.f)<0){this.src=this.dataset.f}else{this.classList.add('missing')}">`;
 }
 
 /* ---------- Korean audio ----------

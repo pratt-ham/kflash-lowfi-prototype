@@ -99,3 +99,53 @@ never shown.
   in on a fresh install. Reset progress clears it.
 - The category route needs an exact category name in the hash.
 - Emoji coverage: 685 of 699 dataset emoji are bundled; the rest hide.
+
+## Editing the word data
+
+One source of truth: **`data/words.json`**. Nothing is baked into components.
+
+`js/data.js` is generated from it. Never edit `js/data.js` by hand.
+
+### Fields
+
+| Field | Meaning | Example |
+| --- | --- | --- |
+| `i` | stable id, unique, never reused | `142` |
+| `h` | Hangul, as displayed | `먹다` |
+| `r` | romaja | `meokda` |
+| `ipa` | IPA, optional | `/mʌk̚t͈a/` |
+| `en` | English gloss; all-caps means a grammar gloss | `to eat` |
+| `eko` | example sentence, Korean | `밥을 먹어요.` |
+| `ero` | example sentence, romanised | `babeul meogeoyo.` |
+| `een` | example sentence, English | `I eat rice.` |
+| `e` | one emoji, or empty for none | `🍚` |
+| `c` | category, must match one of the 21 in the app | `Food & Drink` |
+| `p` | part of speech / grammar tag, optional | `v.` |
+
+Rules the validator enforces: unique `i`, no missing `h`, `en` or `c`, `c` must
+be a real category, `e` must resolve to a bundled emoji asset (or be empty),
+and an example sentence without an English gloss is a warning.
+
+### The one-step publish path
+
+```sh
+# 1. edit data/words.json (one line for one word)
+node scripts/build-data.mjs      # regenerate js/data.js
+node scripts/validate-data.mjs   # fails loudly, exit 1, if the deck would break
+git add -A && git commit -m "data: fix 먹다 gloss" && git push
+```
+
+`validate-data.mjs` exits non-zero and prints the offending ids, so a broken
+deck cannot ship quietly. Current state: 4,983 words, 21 categories, 695 emoji
+assets, valid, with one non-fatal duplicate-Hangul warning (다 appears twice).
+
+### Grammar, sentences and the Hangul guide
+
+Example sentences already live in `words.json` (`eko` / `ero` / `een`), so they
+follow the same edit-and-validate path.
+
+**Still to move:** the grammar notes (`GRAMMAR`) and the Hangul tables
+(`CONSONANTS`, `VOWELS`, `FINALS`) are still JavaScript constants inside
+`js/screens-learn.js`. Extracting them to `data/grammar.json` and
+`data/hangul.json`, with the same build and validate scripts, is the next step
+to make this rule true for every kind of content rather than just words.
