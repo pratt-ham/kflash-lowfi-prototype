@@ -1941,3 +1941,16 @@ html[data-ts="largest"] .hero-card .hero-link{grid-column:1/-1;grid-row:5}
 .time-field .time-show{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
   font-family:var(--font);font-size:34px;font-weight:800;letter-spacing:.3px;font-variant-numeric:tabular-nums;
   color:var(--text)}
+
+/* ---------- fixes29: Today at Largest on a 360 phone ----------
+   At Largest the card's CTA ran under the floating tab bar (button 518-564,
+   bar 550-596) and the scroll container's bottom padding was 69px against a bar
+   that occupies 90px, so the end of the page sat under the bar too. The page
+   scrolls; the padding now clears the bar plus the usual gap, and the hero
+   number stops growing at 88px so the card is shorter than the phone and the
+   CTA clears the bar at first paint. */
+.screen.with-tabs{padding-bottom:calc(var(--tabbar-h,49px) + var(--sab,0px) + 34px) !important}
+html[data-ts="largest"] .hero-card{padding:14px 16px;gap:2px 10px}
+html[data-ts="largest"] .hero-card .hero-number{font-size:min(calc(64px * var(--dt)), 88px);line-height:1.02}
+html[data-ts="largest"] .hero-card{padding:12px 16px}
+html[data-ts="largest"] .hero-card .sub{font-size:min(calc(15px * var(--dt)), 26px);line-height:1.28}
