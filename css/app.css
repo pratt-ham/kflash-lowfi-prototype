@@ -1135,3 +1135,8 @@ body{background:#000102}
 .reveal-link{display:block;margin:8px auto 0;background:none;border:none;box-shadow:none;
   color:var(--text-2);font-size:var(--t-row);font-weight:600;letter-spacing:.44px;padding:10px 12px}
 .reveal-link:active{color:var(--accent-text)}
+
+/* the shell paints before the deck parses, so the app never shows a blank screen */
+#bootshell{position:absolute;inset:0;display:grid;place-items:center;gap:10px;background:var(--bg);z-index:5}
+#bootshell .mark{width:76px;height:76px;border-radius:20px;display:block}
+#bootshell .word{font-family:var(--font-brand);font-size:26px;color:var(--accent);letter-spacing:-.4px;text-align:center}

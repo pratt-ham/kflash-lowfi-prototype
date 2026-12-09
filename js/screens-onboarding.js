@@ -15,7 +15,7 @@ route('splash', {
       const sp = document.getElementById('splash');
       if (sp) sp.classList.add('out');
       go(S.onboarded && (S.onbVersion || 0) >= ONB_VERSION ? 'today' : 'welcome', {}, { push: false });
-    }, 900);
+    }, 260);
   },
 });
 

@@ -4,7 +4,12 @@ syncChrome();
 applyTypeScale();
 loadVoices();
 
+function dropShell() {
+  const el = document.getElementById('bootshell');
+  if (el) el.remove();
+}
 function startRoute() {
+  dropShell();
   const hash = location.hash.replace(/^#/, '');
   if (hash) {
     const [rawName, qs] = hash.split('?');
