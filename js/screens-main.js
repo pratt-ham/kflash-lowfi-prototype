@@ -21,6 +21,8 @@ function wordRow(w) {
   </div>`;
 }
 
+const RANKS = [100, 500, 1000, 2000, 4983];
+
 /* ---------------- Today ---------------- */
 route('today', {
   cls: 'with-tabs',
@@ -60,14 +62,25 @@ route('today', {
           </div>`).join('')}
       </div>
 
-      <div class="section-label"><span class="caption">Your deck</span><button class="more" data-tab="deck">All 21</button></div>
-      <div class="cat-grid">
-        ${top.map(c => {
-          const p = catProgress(c.name);
-          return `<div class="cat" data-cat="${esc(c.name)}" style="${catStyle(c.name)}">
-            <div class="cname">${esc(c.name)}</div>
-            <div class="ccount">${fmt(p.done)} / ${fmt(c.count)}</div>
-            <div class="cbar">${p.pct > 0.005 ? `<i style="width:${Math.round(p.pct * 100)}%"></i>` : ''}</div>
+      <div class="section-label"><span class="caption">Your place in the language</span><button class="more" data-tab="deck">Deck</button></div>
+      <div class="ladder">
+        ${RANKS.map((n, i) => {
+          const rows = W.filter(w => w.i <= n);
+          const total = rows.length;
+          const done = rows.filter(w => S.progress[w.i] && S.progress[w.i].learned).length;
+          const pct = total ? done / total : 0;
+          const complete = done >= total && total > 0;
+          const now = !complete && RANKS.slice(0, i).every(m => {
+            const r = W.filter(w => w.i <= m);
+            return r.filter(w => S.progress[w.i] && S.progress[w.i].learned).length >= r.length;
+          });
+          return `<div class="rung ${complete ? 'done' : ''} ${now ? 'now' : ''}" data-rank="${n}">
+            <span class="rung-node"></span>
+            <div class="rung-top">
+              <span class="rung-label">Top ${fmt(n)}${n >= W.length ? ' words' : ''}</span>
+              <span class="rung-count">${fmt(done)}<i> / ${fmt(total)}</i></span>
+            </div>
+            <div class="rung-bar"><i style="width:${Math.round(pct * 100)}%"></i></div>
           </div>`;
         }).join('')}
       </div>
@@ -90,7 +103,7 @@ route('today', {
   mount(root) {
     $('[data-start]', root).addEventListener('click', () => go('session', { mode: 'daily' }));
     $('[data-streak]', root).addEventListener('click', () => go('progress'));
-    $$('[data-cat]', root).forEach(el => el.addEventListener('click', () => go('category', { name: el.dataset.cat })));
+    $$('[data-rank]', root).forEach(el => el.addEventListener('click', () => go('deck')));
     $('[data-hangul]', root).addEventListener('click', () => go('hangul'));
     $('[data-grammar]', root).addEventListener('click', () => go('grammar'));
   },
@@ -130,7 +143,7 @@ route('deck', {
   },
   mount(root) {
     $('[data-search]', root).addEventListener('click', () => go('search'));
-    $$('[data-cat]', root).forEach(el => el.addEventListener('click', () => go('category', { name: el.dataset.cat })));
+    $$('[data-rank]', root).forEach(el => el.addEventListener('click', () => go('deck')));
     bindWords(root);
     const labels = { all: 'Most common', learning: 'In your deck', learned: 'Learned', fav: 'Favorites' };
     $$('[data-filter]', root).forEach(chip => chip.addEventListener('click', () => {
@@ -340,7 +353,7 @@ route('you', {
       <div class="list">
         <div class="row" data-plan>
           <span class="row-icon">${I.bolt}</span>
-          <div class="grow"><div class="row-title">Kflash Pro</div><div class="row-sub">${S.plan === 'pro' ? 'Yearly · renews Dec 2027' : 'Not subscribed'}</div></div>
+          <div class="grow"><div class="row-title"><span class="wm">Kflash</span> Pro</div><div class="row-sub">${S.plan === 'pro' ? 'Yearly · renews Dec 2027' : 'Not subscribed'}</div></div>
           <span class="pill ${S.plan === 'pro' ? 'lime' : ''}">${S.plan === 'pro' ? 'Active' : 'None'}</span>
         </div>
       </div>
@@ -366,7 +379,7 @@ route('you', {
       <div class="section-label"><span class="caption">Data</span></div>
       <div class="list">
         <div class="row" data-reset><span class="row-icon">${I.x}</span><div class="grow"><div class="row-title" style="color:var(--repeat)">Reset progress</div></div></div>
-        <div class="row" data-about><span class="row-icon">ㅋ</span><div class="grow"><div class="row-title">About Kflash</div></div><span class="foot">1.0 (prototype)</span><span class="chev">${I.chev}</span></div>
+        <div class="row" data-about><span class="row-icon">ㅋ</span><div class="grow"><div class="row-title">About <span class="wm">Kflash</span></div></div><span class="foot">1.0 (prototype)</span><span class="chev">${I.chev}</span></div>
       </div>
       ${tabbar('you')}`;
   },
@@ -379,7 +392,7 @@ route('you', {
     $('[data-reminders]', root).addEventListener('click', () => { S.notif = !S.notif; save(); toast(S.notif ? 'Reminders on for 8:00 PM' : 'Reminders off'); go('you', {}, { push: false }); });
     $('[data-about]', root).addEventListener('click', () => sheet(`<div style="text-align:center;padding:10px 0 4px">
         <div class="appicon" style="margin:0 auto"><img src="assets/icon.svg" alt="Kflash icon"></div>
-        <h2 class="title2" style="margin-top:14px">Kflash</h2>
+        <h2 class="title2 wm" style="margin-top:14px;font-size:24px">Kflash</h2>
         <p class="foot" style="margin-top:6px">Korean vocabulary, one card at a time.<br>4,983 words, 21 categories.</p>
         <p class="foot" style="margin-top:14px">Interactive prototype. Payments and accounts are simulated; nothing is charged and no personal data is collected.</p>
       </div>`));

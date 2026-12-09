@@ -66,22 +66,25 @@ function emojiImg(w) {
    On device only. iOS build: AVSpeechSynthesizer with a ko-KR voice; web build:
    speechSynthesis over the same ko-KR set. No network, no key, no cost.
    Chain: chosen voice > a male ko-KR voice > any ko-KR voice > install prompt. */
-let koVoices = [], koVoice = null;
+let koVoices = [], koVoice = null, koMale = null;
 const KO_MALE = /siri[_ ]?male|male[_ ]?ko|(^|[\s_.-])(injoon|jihoon|junho|minho|seojun|hyunwoo|gunwoo)([\s_.-]|$)/i;
 function loadVoices() {
   const list = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
   koVoices = list.filter(v => /^ko/i.test(v.lang || ''));
   const wanted = (typeof S !== 'undefined' && S && S.voiceName) || null;
-  koVoice = (wanted && koVoices.find(v => v.name === wanted))
-    || koVoices.find(v => KO_MALE.test(v.name + ' ' + (v.voiceURI || '')))
-    || koVoices[0] || null;
+  koMale = koVoices.find(v => KO_MALE.test(v.name + ' ' + (v.voiceURI || ''))) || null;
+  /* the user's pick > a male ko-KR voice > whatever exists. The fallback keeps
+     audio alive but is never presented as the chosen voice. */
+  koVoice = (wanted && koVoices.find(v => v.name === wanted)) || koMale || koVoices[0] || null;
   return koVoices;
 }
 if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 function voiceLabel() {
   if (!window.speechSynthesis) return 'Not available in this browser';
   if (!koVoices.length) loadVoices();
-  return koVoice ? koVoice.name : 'No Korean voice installed';
+  if (!koVoices.length) return 'No Korean voice installed';
+  if (koMale) return koMale.name;
+  return 'Install a Korean voice';
 }
 function setVoice(name) {
   if (typeof S !== 'undefined' && S) { S.voiceName = name; save(); }
@@ -116,7 +119,7 @@ function voiceSheet() {
   sheet(`<h2 class="title2">Korean voice</h2>
     <p class="sub" style="margin:6px 0 14px">Your device voice. Free, offline, nothing leaves the phone.</p>
     <div class="list">${koVoices.map(v => `<div class="row" data-v="${esc(v.name)}"><div class="grow"><div class="row-title">${esc(v.name)}</div><div class="row-sub">${esc(v.lang)}</div></div>${koVoice && v.name === koVoice.name ? `<span class="accent">${I.check}</span>` : ''}</div>`).join('')}</div>
-    <p class="foot" style="margin-top:14px">${koVoices.length === 1 ? 'Only one Korean voice is installed on this device. More can be added in Settings.' : 'Tap a voice to use it.'}</p>`, {
+    <p class="foot" style="margin-top:14px">${koMale ? (koVoices.length === 1 ? 'Only one Korean voice is installed on this device.' : 'Tap a voice to use it.') : 'No male Korean voice is installed yet. On iPhone: Settings, Accessibility, Spoken Content, Voices, Korean, then download a male voice. Siri Voice 2 in Korean is male. Until then the cards use the voice that is installed.'}</p>`, {
     onMount(el) {
       el.querySelectorAll('[data-v]').forEach(r => r.addEventListener('click', () => {
         setVoice(r.dataset.v); speak('안녕하세요'); closeSheet(); haptic(8);

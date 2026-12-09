@@ -1,3 +1,11 @@
+/* Fredoka: the wordmark face. Bundled, preloaded, never a fallback. */
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:500;font-display:block;
+  src:url('../assets/fonts/fredoka-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:600;font-display:block;
+  src:url('../assets/fonts/fredoka-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:700;font-display:block;
+  src:url('../assets/fonts/fredoka-latin-700-normal.woff2') format('woff2')}
+
 /* Kflash design tokens - single source for colour, type, radius, motion.
    Mirrored in docs/tokens.json for codegen into SwiftUI.
 
@@ -45,6 +53,7 @@
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;
   --font-kr:"Apple SD Gothic Neo","SF Pro Text","Noto Sans KR","Malgun Gothic",var(--font);
   --font-num:"SF Pro Display","SF Pro Text",var(--font);
+  --font-brand:"Fredoka",var(--font);
 
   /* display scale - the hero number is the loudest thing on a screen */
   --fs-hero:68px;   --lh-hero:.92;  --tr-hero:-2.6px;

@@ -234,7 +234,7 @@ route('paywall', {
       </div>
       <div class="pw-hero">
         <div class="appicon"><img src="assets/icon.svg" alt="Kflash icon"></div>
-        <h1 class="large-title" style="font-size:30px;line-height:36px;text-align:center">Kflash Pro</h1>
+        <h1 class="large-title wm" style="font-size:30px;line-height:36px;text-align:center">Kflash Pro</h1>
         <p class="sub" style="text-align:center;max-width:290px">All 5,000 words, every deck, offline audio and the full Hangul course.</p>
       </div>
       <div class="pw-plans" id="plans">

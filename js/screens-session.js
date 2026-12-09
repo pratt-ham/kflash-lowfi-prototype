@@ -43,7 +43,7 @@ function buildQueue(mode, id) {
     const picks = W.filter(w => w.e && w.eko && w.en && w.en.length < 14 && !/^[pe]\./.test(w.p || '') && w.i > start + 20 && w.i < start + 400).slice(0, 2);
     return picks.map(w => w.i);
   }
-  if (mode === 'single') return [id];
+  if (mode === 'single') return [Number(id)];
   const now = Date.now();
   const due = Object.entries(S.progress).filter(([, p]) => p.seen && p.due <= now && !p.learned).map(([i]) => +i);
   const usable = w => w.eko && w.e && !/^[pe]\./.test(w.p || '');
@@ -78,6 +78,7 @@ function cardHTML(w, dir, count) {
   const isKr2En = dir === 'kr2en';
   return `
     <div class="card-body">
+    <span class="rank-chip">#${fmt(w.i)}</span>
     <div class="emoji">${emojiImg(w)}</div>
     ${isKr2En
       ? `<div class="hangul">${esc(w.h)}</div>
@@ -221,9 +222,9 @@ function revealCard(root, correct) {
       ${dir === 'kr2en' ? '' : `<div class="rom" style="margin-top:2px">${esc(w.r || '')}</div>`}
       ${w.eko ? `<div class="ex say-line"><button class="say" data-say="${esc(w.eko)}" aria-label="Play example">${I.speaker}</button><div><span class="kr">${esc(w.eko)}</span>${esc(w.een || '')}</div></div>` : ''}
       <div class="grades">
-        <button class="grade p" data-grade="repeat">Repeat</button>
-        <button class="grade r" data-grade="review">Review</button>
-        <button class="grade l" data-grade="learned">Learned</button>
+        <button class="grade p" data-grade="repeat"><b>ㅋ</b><small>Repeat</small></button>
+        <button class="grade r" data-grade="review"><b>ㅋㅋ</b><small>Review</small></button>
+        <button class="grade l" data-grade="learned"><b>ㅋㅋㅋ</b><small>Learned</small></button>
       </div>
     </div>`);
   if (!correct) {
