@@ -122,14 +122,39 @@ route('welcome', {
     requestAnimationFrame(fitArt);
     ONB.page = 0;                       /* a replay starts at page 1, not where the last run ended */
     const stage = $('#onbstage', root);
+    /* The art is the real component at real size, scaled to the space it has.
+       Two things bind it: the box the flex row gave it and the width of the
+       grades row. If the scaled art still leaves the headline and paragraph
+       short of room, the real overflow is measured and the art tightened until
+       the page fits, so the art can never cover the paragraph or the dots. */
     function fitArt() {
       $$('.onb-art', root).forEach(art => {
         const live = $('.onb-live', art);
         if (!live) return;
+        const page = art.parentElement;
         live.style.transform = 'none';
-        const nat = live.getBoundingClientRect().height;
-        const avail = art.clientHeight;
-        if (nat > avail + 1) live.style.transform = `scale(${Math.max(0.5, avail / nat).toFixed(4)})`;
+        art.style.height = '';
+        const natH = live.getBoundingClientRect().height || live.scrollHeight || live.clientHeight;
+        const natW = live.scrollWidth || live.clientWidth;
+        const boxFit = Math.min(1, art.clientHeight / natH);
+        let sc = Math.min(boxFit, art.clientWidth / natW);
+        const apply = v => {
+          sc = v;
+          if (v >= 0.995) return;
+          live.style.transform = `scale(${v.toFixed(4)})`;
+          /* only the tightening below needs the box resized; the plain box fit
+             is left exactly as it was */
+          if (v < boxFit - 0.002) art.style.height = Math.round(natH * v) + 'px';
+          else art.style.height = '';
+        };
+        apply(sc);
+        for (let k = 0; k < 4; k++) {
+          const over = page.scrollHeight - page.clientHeight;
+          if (over <= 0.5) break;
+          const next = Math.max(0.5, sc - over / natH - 0.004);
+          if (next >= sc) break;
+          apply(next);
+        }
       });
     }
     addEventListener('resize', fitArt);
