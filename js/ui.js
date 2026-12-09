@@ -139,8 +139,8 @@ function voiceSheet() {
     sheet(`<h2 class="title2">No Korean voice yet</h2>
       <p class="sub" style="margin:8px 0 16px">Kflash speaks with the voice built into your device, so audio is free and works offline. This device has no Korean voice installed.</p>
       <div class="list">
-        <div class="row"><div class="grow"><div class="row-title">On iPhone or iPad</div><div class="row-sub">Settings → Accessibility → Spoken Content → Voices → Korean → download a voice</div></div></div>
-        <div class="row"><div class="grow"><div class="row-title">On a Mac</div><div class="row-sub">System Settings → Accessibility → Spoken Content → System Voice → Manage Voices → Korean → download a voice</div></div></div>
+        <div class="row"><div class="grow"><div class="row-title">On iPhone or iPad</div><div class="row-sub wrap">Settings → Accessibility → Spoken Content → Voices → Korean → download a voice</div></div></div>
+        <div class="row"><div class="grow"><div class="row-title">On a Mac</div><div class="row-sub wrap">System Settings → Accessibility → Spoken Content → System Voice → Manage Voices → Korean → download a voice</div></div></div>
       </div>
       <p class="foot" style="margin-top:14px">Download one, come back, and tap the speaker again. Every word and example stays readable without it.</p>`);
     return;

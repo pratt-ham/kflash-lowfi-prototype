@@ -1153,3 +1153,6 @@ body{background:#000102}
 
 /* swipe must register on touch, not scroll the page */
 .stack .pcard,.stack .deckpile,.stack .pile-top{touch-action:none}
+
+/* a settings path is the instruction: it must never be clipped */
+.row-sub.wrap{display:block;-webkit-line-clamp:none;overflow:visible;white-space:normal}
