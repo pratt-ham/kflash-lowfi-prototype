@@ -113,10 +113,12 @@ route('hangul', {
 });
 
 route('letter', {
+  cls: 'letter-screen',
   html({ l }) {
     const all = [...CONSONANTS.map(c => ({ l: c[0], r: c[1], n: c[2], kind: 'consonant' })), ...VOWELS.map(v => ({ l: v[0], r: v[1], n: '', kind: 'vowel' }))];
-    const idx = all.findIndex(x => x.l === l);
+    const idx = Math.max(0, all.findIndex(x => x.l === l));
     const it = all[idx] || all[0];
+    const prev = all[idx - 1], next = all[idx + 1];
     return `${navBar({ backTo: true })}
       <div class="wd-hero" style="padding-top:4px">
         <span class="hangul" style="font-size:88px">${esc(it.l)}</span>
@@ -130,12 +132,23 @@ route('letter', {
       </div>
       <div style="display:flex;gap:10px;margin-top:14px">
         <button class="btn" data-clear>Clear</button>
-        <button class="btn ${isLetterLearned(it.l) ? '' : 'primary'}" data-done>${isLetterLearned(it.l) ? 'Learned · tap to unmark' : 'Mark as learned'}</button>
+        <button class="btn ${isLetterLearned(it.l) ? '' : 'primary'}" data-done>${isLetterLearned(it.l) ? 'Learned · tap to unmark' : 'Mark learned'}</button>
       </div>
-      <p class="foot" style="text-align:center;margin-top:12px">Trace the letter with your finger or cursor.</p>`;
+      <p class="foot" style="text-align:center;margin-top:12px">Trace the letter with your finger or cursor.</p>
+      <div class="letter-nav">
+        <button class="btn ghost" data-prev ${prev ? '' : 'disabled'}>${prev ? `<span class="lg">${esc(prev.l)}</span> Previous` : 'Previous'}</button>
+        <span class="foot mono-num">${idx + 1} / ${all.length}</span>
+        <button class="btn ghost" data-next ${next ? '' : 'disabled'}>${next ? `Next <span class="lg">${esc(next.l)}</span>` : 'Next'}</button>
+      </div>`;
   },
   mount(root, { l }) {
     speak(l);
+    const order = [...CONSONANTS.map(c => c[0]), ...VOWELS.map(v => v[0])];
+    const at = order.indexOf(l);
+    if (at >= 0 && !S.letters.includes(l)) { S.letters.push(l); save(); }
+    const step = d => { const n = order[at + d]; if (n) go('letter', { l: n }, { push: false }); };
+    $('[data-prev]', root).addEventListener('click', () => step(-1));
+    $('[data-next]', root).addEventListener('click', () => step(1));
     const cv = $('#cv', root);
     const ctx = cv.getContext('2d');
     const dpr = window.devicePixelRatio || 1;

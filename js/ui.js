@@ -423,6 +423,9 @@ document.addEventListener('click', e => {
 });
 
 /* search helper */
+/* "eat" should find "to eat" before "to treat" */
+const wordHit = (text, q) => new RegExp('(^|[^a-z])' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)', 'i').test(text);
+
 function searchWords(q, limit = 60) {
   const s = q.trim().toLowerCase();
   if (!s) return [];
@@ -430,11 +433,16 @@ function searchWords(q, limit = 60) {
   for (const w of W) {
     if (!playable(w)) continue;
     const h = w.h.toLowerCase(), r = (w.r || '').toLowerCase(), en = w.en.toLowerCase();
-    if (h.startsWith(s) || en.startsWith(s)) out.unshift(w);
-    else if (h.includes(s) || en.includes(s) || r.includes(s)) out.push(w);
-    if (out.length > limit * 3) break;
+    let score = 0;
+    if (h === s || en === s) score = 4;
+    else if (h.startsWith(s) || en.startsWith(s) || r.startsWith(s)) score = 3;
+    else if (wordHit(en, s) || wordHit(h, s)) score = 2;
+    else if (h.includes(s) || en.includes(s) || r.includes(s)) score = 1;
+    if (score) out.push([score, w]);
   }
-  return out.slice(0, limit);
+  /* best match first, then the order the deck deals them: rank, not alphabet */
+  out.sort((a, b) => b[0] - a[0] || a[1].i - b[1].i);
+  return out.slice(0, limit).map(x => x[1]);
 }
 
 /* the grabber drags the sheet, and letting go past 80pt dismisses it */

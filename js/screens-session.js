@@ -3,6 +3,7 @@
 const SESSION = {
   queue: [], idx: 0, phase: 'ask', attempts: 0, hints: [], results: { learned: 0, review: 0, repeat: 0 },
   mode: 'daily', started: Date.now(), done: 0, startCount: 0,
+  last: null, timer: 0,
 };
 
 function norm(s) {
@@ -78,7 +79,7 @@ function cardHTML(w, dir, count) {
       ${emojiHTML(w, 64)}
       <div class="hangul" ${hangulStyle(w.h)}>${esc(w.h)}</div>
       <div class="rom-line"><span class="rom">${esc(w.r || '')}</span><button class="say-lime" data-say="${esc(w.h)}" data-id="${w.i}" aria-label="Play pronunciation">${I.speaker}</button></div>
-      <div class="card-meta">grammar · ${esc(w.c)}</div>
+      <div class="card-meta">${esc(w.c)}</div>
     </div>
     <div class="card-foot">
       <div class="ask">What does this one do?</div>
@@ -118,6 +119,7 @@ route('session', {
     SESSION.queue = buildQueue(mode, id);
     SESSION.idx = 0; SESSION.phase = 'ask'; SESSION.attempts = 0; SESSION.hints = [];
     SESSION.results = { learned: 0, review: 0, repeat: 0 };
+    SESSION.last = null; clearTimeout(SESSION.timer);
     SESSION.started = Date.now();
     SESSION.learnedBefore = learnedCount();
     SESSION.startCount = SESSION.queue.length;
@@ -131,6 +133,7 @@ route('session', {
       <div class="session-head">
         <button class="icon-btn plain" data-quit>${I.x}</button>
         <div class="session-progress"><i id="pbar" style="width:${(1 / SESSION.queue.length) * 100}%"></i></div>
+        <button class="undo-link" data-undo disabled>Undo</button>
         <span class="foot mono-num" id="scount">1/${SESSION.queue.length}</span>
       </div>
       <div class="stack-wrap">
@@ -158,9 +161,35 @@ route('session', {
         },
       });
     });
+    $('[data-undo]', root).addEventListener('click', () => undo(root));
     renderStack(root);
   },
 });
+
+/* Undo puts the last graded card back exactly as it was: word state, today's
+   count, the streak, the tallies and the queue position all rewind together. */
+function undo(root) {
+  const u = SESSION.last;
+  if (!u) return;
+  clearTimeout(SESSION.timer);
+  SESSION.last = null;
+  if (u.before) S.progress[u.id] = u.before; else delete S.progress[u.id];
+  SESSION.results[u.kind] = Math.max(0, SESSION.results[u.kind] - 1);
+  S.days[u.day] = Math.max(0, (S.days[u.day] || 0) - 1);
+  if (!S.days[u.day]) delete S.days[u.day];
+  S.streak = u.streak;
+  SESSION.idx = u.idx;
+  SESSION.phase = 'ask';
+  save();
+  haptic(8);
+  renderStack(root);
+  const pbar = $('#pbar', root);
+  if (pbar) pbar.style.width = ((SESSION.idx + 1) / SESSION.queue.length) * 100 + '%';
+  const c = $('#scount', root);
+  if (c) c.textContent = `${SESSION.idx + 1}/${SESSION.queue.length}`;
+  const btn = $('[data-undo]', root);
+  if (btn) btn.disabled = true;
+}
 
 function renderStack(root) {
   const stack = $('#stack', root || document);
@@ -270,7 +299,14 @@ function grade(kind, root) {
   if (SESSION.phase === 'graded') return;
   SESSION.phase = 'graded';
   const w = currentCard();
+  const prev = S.progress[w.i];
   const st = wordState(w.i);
+  SESSION.last = {
+    idx: SESSION.idx, id: w.i, kind,
+    before: prev ? { ...prev } : null,
+    day: todayKey(),
+    streak: { ...S.streak },
+  };
   st.seen = (st.seen || 0) + 1;
   const DAY = 864e5;
   if (kind === 'learned') { st.box = Math.min(5, (st.box || 0) + 1); st.due = Date.now() + [1, 3, 7, 16, 35][st.box - 1] * DAY; st.learned = st.box >= 2; }
@@ -290,7 +326,9 @@ function grade(kind, root) {
   card.classList.add('fly');
   card.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx / 12}deg)`;
   card.style.opacity = 0;
-  setTimeout(() => {
+  const undoBtn = $('[data-undo]', root);
+  if (undoBtn) undoBtn.disabled = false;
+  SESSION.timer = setTimeout(() => {
     SESSION.idx++;
     if (SESSION.idx >= SESSION.queue.length) { go('summary', {}, { push: false }); return; }
     const stack = $('#stack', root);

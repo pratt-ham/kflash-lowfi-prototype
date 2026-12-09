@@ -29,21 +29,62 @@ function bandStats(b) {
   return { total: rows.length, done };
 }
 /* the deck reads as one list ordered by rank, with the band you are in marked */
-function deckList(words) {
-  let out = '', last = null;
-  for (const w of words) {
-    const b = bandOf(w.i);
-    if (b !== last) {
-      const st = bandStats(b);
-      out += `<div class="band"><span class="band-range">${fmt(b[0])}–${fmt(b[1])}</span><span class="band-count">${fmt(st.done)} / ${fmt(st.total)} learned</span></div>`;
-      last = b;
-    }
-    out += wordRow(w);
-  }
-  return out;
+function bandHeader(b) {
+  const st = bandStats(b);
+  return `<div class="band"><span class="band-range">${fmt(b[0])}–${fmt(b[1])}</span><span class="band-count">${fmt(st.done)} / ${fmt(st.total)} learned</span></div>`;
 }
 
-/* ---------------- Today ---------------- */
+/* Every long list pages as you scroll, so the whole 4,983 deck is reachable:
+   the first 40 rows are in the DOM, the next 40 arrive a screen before you
+   need them. One helper, so the deck, a topic, a filtered list and search all
+   behave the same way. */
+function pageList(listEl, words, opts = {}) {
+  if (!listEl) return;
+  if (listEl._dispose) listEl._dispose();
+  const size = opts.size || 40;
+  let i = 0, lastBand = null, done = false;
+  const draw = () => {
+    const slice = words.slice(i, i + size);
+    i += slice.length;
+    let html = '';
+    for (const w of slice) {
+      if (opts.bands) {
+        const b = bandOf(w.i), key = b[0] + '-' + b[1];
+        if (key !== lastBand) { html += bandHeader(b); lastBand = key; }
+      }
+      html += wordRow(w);
+    }
+    if (i >= words.length) done = true;
+    return html;
+  };
+  if (!words.length) {
+    listEl.innerHTML = opts.empty || `<div class="empty"><div class="sub">Nothing here yet</div></div>`;
+    return;
+  }
+  listEl.innerHTML = draw();
+  bindWords(document);
+  /* the next page arrives when you get within a screen of the end */
+  const scroller = listEl.closest('.screen') || document.documentElement;
+  const near = () => scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 900;
+  const fill = () => {
+    if (done) return;
+    listEl.insertAdjacentHTML('beforeend', draw());
+    bindWords(document);
+    if (done) cleanup();
+  };
+  let queued = false;
+  const onScroll = () => {
+    if (queued || done || !near()) return;
+    queued = true;
+    setTimeout(() => { queued = false; if (near()) fill(); }, 0);
+  };
+  const cleanup = () => { scroller.removeEventListener('scroll', onScroll); listEl._dispose = null; };
+  scroller.addEventListener('scroll', onScroll, { passive: true });
+  listEl._dispose = cleanup;
+  /* a short list that does not fill the screen still gets the rest */
+  setTimeout(() => { if (!done && near()) fill(); }, 0);
+}
+
 route('today', {
   cls: 'with-tabs',
   html() {
@@ -124,8 +165,6 @@ route('today', {
 route('deck', {
   cls: 'with-tabs',
   html() {
-    const start = S.startRank || 0;
-    const words = DEAL.slice(start, start + 40);
     return `
       <h1 class="large-title" style="margin-bottom:14px">Deck</h1>
       <div class="searchbar" data-search>
@@ -143,7 +182,7 @@ route('deck', {
       </div>
       <div id="rankview">
         <div class="section-label"><span class="caption" id="listlabel">Most common first</span></div>
-        <div class="list" id="wordlist">${deckList(words)}</div>
+        <div class="list" id="wordlist"></div>
       </div>
       <div id="topicview" style="display:none">
         <div class="section-label"><span class="caption">Topics</span><span class="more">${CATS.length}</span></div>
@@ -170,21 +209,21 @@ route('deck', {
       $('#topicview', root).style.display = rank ? 'none' : '';
       haptic(6);
     }));
-    bindWords(root);
+    pageList($('#wordlist', root), DEAL.slice(S.startRank || 0), { bands: true });
     const labels = { all: 'Most common', learning: 'In your deck', learned: 'Learned', fav: 'Favorites' };
     $$('[data-filter]', root).forEach(chip => chip.addEventListener('click', () => {
       $$('[data-filter]', root).forEach(c => c.classList.toggle('on', c === chip));
       const f = chip.dataset.filter;
       $('#listlabel', root).textContent = labels[f];
       let list = [];
-      if (f === 'all') list = DEAL.slice(S.startRank || 0, (S.startRank || 0) + 40);
-      if (f === 'learning') list = Object.entries(S.progress).filter(([, p]) => p.seen && !p.learned).slice(0, 60).map(([id]) => BY_ID.get(+id)).filter(w => w && playable(w));
-      if (f === 'learned') list = Object.entries(S.progress).filter(([, p]) => p.learned).slice(0, 60).map(([id]) => BY_ID.get(+id)).filter(w => w && playable(w));
+      if (f === 'all') list = DEAL.slice(S.startRank || 0);
+      if (f === 'learning') list = Object.entries(S.progress).filter(([, p]) => p.seen && !p.learned).map(([id]) => BY_ID.get(+id)).filter(w => w && playable(w));
+      if (f === 'learned') list = Object.entries(S.progress).filter(([, p]) => p.learned).map(([id]) => BY_ID.get(+id)).filter(w => w && playable(w));
       if (f === 'fav') list = S.fav.map(id => BY_ID.get(id)).filter(w => w && playable(w));
-      const box = $('#wordlist', root);
-      box.innerHTML = list.length ? (f === 'all' ? deckList(list) : list.map(wordRow).join(''))
-        : `<div class="empty"><div class="sub">Nothing here yet</div></div>`;
-      bindWords(root);
+      pageList($('#wordlist', root), list, {
+        bands: f === 'all',
+        empty: `<div class="empty"><div class="sub">${f === 'fav' ? 'No favorites yet. Tap the star on a word.' : 'Nothing here yet'}</div></div>`,
+      });
       haptic(6);
     }));
   },
@@ -218,11 +257,11 @@ route('search', {
       t = setTimeout(() => {
         const q = input.value;
         if (!q.trim()) { box.innerHTML = `<div class="empty"><div class="sub">Try 먹다, meokda, or eat</div></div>`; return; }
-        const res = searchWords(q, 60);
-        box.innerHTML = res.length
-          ? `<div class="list">${res.map(wordRow).join('')}</div>`
-          : `<div class="empty"><div class="headline" style="font-size:16px">No match for “${esc(q)}”</div><div class="foot">Check the spelling, or try romaja.</div></div>`;
-        bindWords(root);
+        const res = searchWords(q, 400);
+        box.innerHTML = `<div class="list" id="hits"></div>`;
+        pageList($('#hits', box), res, {
+          empty: `<div class="empty"><div class="headline" style="font-size:16px">No match for “${esc(q)}”</div><div class="foot">Check the spelling, or try romaja.</div></div>`,
+        });
       }, 120);
     });
   },
@@ -239,10 +278,12 @@ route('category', {
       <h1 class="large-title" style="font-size:28px;line-height:34px;margin-bottom:6px">${esc(name)}</h1>
       <p class="sub">${fmt(words.length)} words · ${fmt(p.done)} learned</p>
       <div class="bar-track" style="margin:16px 0 20px"><i style="width:${Math.round(p.pct * 100)}%"></i></div>
-      <div class="list">${words.slice(0, 120).map(wordRow).join('')}</div>
-      ${words.length > 120 ? `<p class="foot" style="text-align:center;padding:18px 0">Showing the first 120 of ${fmt(words.length)}</p>` : ''}`;
+      <div class="list" id="catlist"></div>`;
   },
-  mount: bindWords,
+  mount(root, params) {
+    const name = (params && params.name) || CATS[0].name;
+    pageList($('#catlist', root), W.filter(w => w.c === name && playable(w)));
+  },
 });
 
 /* category colour: each deck gets a hue from the semantic palette */
@@ -275,7 +316,7 @@ function openWord(id) {
       <button class="btn" data-fav style="height:46px;width:56px;flex:none">${fav ? I.heartFill : I.heart}</button>
     </div>
     ${w.eko ? `<div class="wd-ex">
-        <div class="say-line" style="margin-bottom:6px"><button class="say" data-say="${esc(w.eko)}" data-sentence-id="${w.i}" aria-label="Play example">${I.speaker}</button><div class="kr">${esc(w.eko)}</div></div>
+        <div class="say-line" style="margin-bottom:6px"><button class="say" data-say="${esc(w.eko)}" aria-label="Play example">${I.speaker}</button><div class="kr">${esc(w.eko)}</div></div>
         ${w.ero ? `<div class="rom">${esc(w.ero)}</div>` : ''}
         ${w.een ? `<div class="en">${esc(w.een)}</div>` : ''}
       </div>` : ''}
@@ -427,7 +468,7 @@ route('you', {
         <div class="row" data-replay><span class="row-icon">${I.book}</span>
           <div class="grow"><div class="row-title">Replay onboarding</div><div class="row-sub">The intro, level and goal, start to finish</div></div><span class="chev">${I.chev}</span></div>
         <div class="row" data-reminders><span class="row-icon">${I.clock}</span>
-          <div class="grow"><div class="row-title">Reminders</div></div><span class="foot">${S.notif ? 'On · 8:00 PM' : 'Off'}</span><span class="chev">${I.chev}</span></div>
+          <div class="grow"><div class="row-title">Reminders</div></div><span class="foot">${S.notif ? 'On · ' + fmtTime(S.remindAt) : 'Off'}</span><span class="chev">${I.chev}</span></div>
         <div class="row" data-voice><span class="row-icon">${I.speaker}</span>
           <div class="grow"><div class="row-title">Voice</div><div class="row-sub">Only for words without a recording</div></div><span class="foot">${esc(voiceLabel())}</span><span class="chev">${I.chev}</span></div>
       </div>
@@ -455,7 +496,7 @@ route('you', {
     $('[data-reset]', root).addEventListener('click', () => resetSheet());
     $('[data-voice]', root).addEventListener('click', () => voiceSheet());
     $('[data-replay]', root).addEventListener('click', () => { S.onboarded = false; save(); HISTORY.length = 0; go('welcome', {}, { push: false }); });
-    $('[data-reminders]', root).addEventListener('click', () => { S.notif = !S.notif; save(); toast(S.notif ? 'Reminders on for 8:00 PM' : 'Reminders off'); go('you', {}, { push: false }); });
+    $('[data-reminders]', root).addEventListener('click', () => reminderSheet());
     $('[data-about]', root).addEventListener('click', () => sheet(`<div style="text-align:center;padding:10px 0 4px">
         <div class="appicon" style="margin:0 auto"><img src="assets/icon.svg" alt="k-flash icon"></div>
         <h2 class="title2 wm" style="margin-top:14px;font-size:24px">k-flash</h2>
@@ -465,6 +506,37 @@ route('you', {
     $('[data-profile]', root).addEventListener('click', () => toast(S.account ? 'Signed in with Apple' : 'Sign-in flow is simulated'));
   },
 });
+
+/* One reminder a day. The time is a real picker and it persists; the row in
+   You and the onboarding step both open this sheet. */
+function reminderSheet(opts = {}) {
+  const back = opts.back || 'you';
+  sheet(`<h2 class="title2">Reminder</h2>
+    <p class="sub" style="margin:6px 0 4px">One nudge a day. Pick the time you will actually be holding your phone.</p>
+    <input type="time" id="rt" class="time-input" value="${esc(S.remindAt || '20:00')}" aria-label="Reminder time">
+    <div class="list" style="margin-top:10px">
+      <div class="row" data-toggle>
+        <div class="grow"><div class="row-title">Reminders</div></div>
+        <span class="switch ${S.notif ? 'on' : ''}"><i></i></span>
+      </div>
+    </div>
+    <button class="btn primary" style="margin-top:16px" data-save>Save</button>`, {
+    onMount(el) {
+      const input = el.querySelector('#rt');
+      const row = el.querySelector('[data-toggle]');
+      const sw = el.querySelector('.switch');
+      row.addEventListener('click', () => { S.notif = !S.notif; sw.classList.toggle('on', S.notif); haptic(6); });
+      el.querySelector('[data-save]').addEventListener('click', () => {
+        const v = input.value || '20:00';
+        S.remindAt = v;
+        if (!S.notif) S.notif = true;
+        save(); closeSheet(); haptic(10);
+        toast(`Reminder set for ${fmtTime(S.remindAt)}`);
+        setTimeout(() => go(back, {}, { push: false }), 220);
+      });
+    },
+  });
+}
 
 function goalSheet() {
   sheet(`<h2 class="title2">Daily goal</h2>

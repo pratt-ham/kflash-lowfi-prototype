@@ -985,7 +985,7 @@ html,body{overflow-x:hidden;max-width:100%}
 
 /* the pile renders as a real card again inside the stack */
 .stack-wrap{display:flex;flex-direction:column;align-items:center;padding:52px var(--pad) 0;position:relative}
-.stack{position:relative;width:100%;max-width:340px;flex:1;min-height:0}
+.stack{position:relative;width:100%;max-width:340px;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
 .stack .deckpile{position:absolute;inset:0}
 .stack .pile-top{position:absolute;inset:0}
 .pcard{background:var(--surface);border-radius:var(--r-card);padding:24px 20px;box-shadow:none}
@@ -1215,3 +1215,53 @@ body{background:#000102}
 
 /* a settings path is the instruction: it must never be clipped */
 .row-sub.wrap{display:block;-webkit-line-clamp:none;overflow:visible;white-space:normal}
+
+/* ---------- one slide in the DOM at a time: nothing to bleed, nothing to composite ---------- */
+.onb-stage{height:100%;display:block}
+.onb-stage.swap .onb-page{animation:onbSwap .26s ease-out both}
+@keyframes onbSwap{from{opacity:.001;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* undo: a quiet text control in the session head, never a second primary */
+.undo-link{flex:none;background:none;border:0;padding:6px 8px;font:inherit;font-size:13px;font-weight:600;
+  letter-spacing:.2px;color:var(--text-2);border-radius:8px}
+.undo-link:disabled{color:var(--text-3);opacity:.5}
+
+/* letter paging: quiet, at the end of the page, the neighbouring glyph as the label */
+.letter-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.letter-nav .btn{width:auto;height:42px;padding:0 14px;font-size:14px;flex:none}
+.letter-nav .lg{font-family:var(--font-kr);font-size:17px;margin:0 2px}
+.letter-nav .foot{color:var(--text-3)}
+
+/* the letter screen keeps its actions above the fold on a 667pt phone */
+.letter-screen .wd-hero{padding:2px 0 10px;gap:4px}
+.letter-screen .wd-hero .hangul{font-size:76px;line-height:1}
+.letter-screen .trace-wrap{aspect-ratio:auto;height:min(32vh,200px)}
+.letter-screen .trace-bg{font-size:min(calc(110px * var(--dt)),140px)}
+.letter-screen .btn{white-space:nowrap}
+
+/* a real time picker, sized like an iOS inline value */
+.time-input{display:block;width:100%;margin:10px 0 0;padding:10px 0;border:0;background:none;
+  color:var(--text);font-family:inherit;font-size:34px;font-weight:800;letter-spacing:.3px;text-align:center}
+.time-input::-webkit-calendar-picker-indicator{opacity:.45;filter:invert(1)}
+.switch{width:46px;height:28px;border-radius:14px;background:var(--surface-3);position:relative;flex:none;transition:background .2s}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch.on{background:var(--accent)}
+.switch.on i{transform:translateX(18px)}
+
+/* paging sentinel: no visible marker, just a hook for the next page */
+.list-sentinel{height:1px}
+
+/* the Hangul grid never widens to fit a long romanisation */
+.hangul-grid{grid-template-columns:repeat(5,minmax(0,1fr)) !important}
+.hg{min-width:0}
+.hg .n{max-width:100%;white-space:normal;line-height:1.15;text-align:center;padding:0 2px}
+
+/* the tab bar: centre by margins, never by percentage plus transform */
+.tabbar{left:0 !important;right:0 !important;margin:0 auto !important;width:max-content !important;
+  transform:none !important;bottom:calc(var(--safe-bottom) + 10px) !important}
+
+/* the paywall legal row clears the home indicator on a short phone */
+@media (max-height:700px){
+  .paywall{padding-bottom:calc(var(--safe-bottom) + 18px) !important}
+  .pw-links{padding-bottom:2px !important}
+}

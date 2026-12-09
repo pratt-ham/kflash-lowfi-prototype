@@ -37,6 +37,7 @@ const DEFAULT_STATE = {
   level: 'beginner',
   goal: 10,
   notif: false,
+  remindAt: '20:00',
   account: null,
   theme: 'dark',
   hintSeen: false,
@@ -116,7 +117,7 @@ function applyTypeScale() {
 }
 function save() { try { localStorage.setItem('kflash.v1', JSON.stringify(S)); } catch (e) { } }
 function resetProgress() {
-  const keep = { onboarded: S.onboarded, level: S.level, goal: S.goal, account: S.account, theme: S.theme, plan: S.plan, notif: S.notif, textScale: S.textScale };
+  const keep = { onboarded: S.onboarded, level: S.level, goal: S.goal, account: S.account, theme: S.theme, plan: S.plan, notif: S.notif, remindAt: S.remindAt, textScale: S.textScale };
   S = Object.assign(structuredClone(DEFAULT_STATE), keep);
   save();
 }
@@ -124,6 +125,14 @@ function resetProgress() {
 function wordState(id) {
   return S.progress[id] || (S.progress[id] = { box: 0, due: 0, seen: 0, learned: false });
 }
+/* reminder time, stored as 24h "HH:MM" and shown the way iOS shows it */
+function fmtTime(hhmm) {
+  const [h, m] = String(hhmm || '20:00').split(':').map(Number);
+  const ap = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${String(m || 0).padStart(2, '0')} ${ap}`;
+}
+
 function learnedCount() { return Object.values(S.progress).filter(p => p.learned).length; }
 function seenCount() { return Object.keys(S.progress).length; }
 function dueCount() {

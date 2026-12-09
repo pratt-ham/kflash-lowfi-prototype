@@ -16,8 +16,14 @@ route('splash', {
   },
 });
 
+/* the welcome card is a plain word on purpose: a grammar entry renders a
+   different layout (no emoji line, a long meta line) and reads badly at art size */
 const ONB_WORD = (() => {
-  return W.find(w => playable(w) && w.e && w.eko && w.en && w.i > 5 && w.i < 400) || W[0];
+  const plain = w => playable(w) && w.e && w.eko && w.en
+    && w.c !== 'Grammar & Particles' && w.r && w.r.length <= 14 && !/[\/ ]/.test(w.r);
+  return W.find(w => plain(w) && w.i > 5 && w.i < 400)
+    || W.find(plain)
+    || W[0];
 })();
 
 function onbCardArt() {
@@ -235,11 +241,17 @@ route('reminders', {
         <div class="reminder-art">${I.clock.replace('<svg', '<svg width="42" height="42"')}</div>
         <h1 class="large-title" style="font-size:29px;line-height:35px">A nudge at the<br>right time?</h1>
         <p class="sub">One reminder a day, at a time you pick. Nothing else, ever.</p>
+        <div class="list" style="margin-top:4px">
+          <div class="row" data-pick><span class="row-icon">${I.clock}</span>
+            <div class="grow"><div class="row-title">Reminder time</div></div>
+            <span class="foot" id="rtime">${fmtTime(S.remindAt)}</span><span class="chev">${I.chev}</span></div>
+        </div>
       </div>
       <button class="btn primary" data-on>Turn on reminders</button>
       <button class="btn ghost" data-later style="margin-top:4px">Not now</button>
     </div>`,
   mount(root) {
+    $('[data-pick]', root).addEventListener('click', () => reminderSheet({ back: 'reminders' }));
     $('[data-on]', root).addEventListener('click', () => {
       // iOS system permission sheet
       sheet(`<div class="sysalert">
