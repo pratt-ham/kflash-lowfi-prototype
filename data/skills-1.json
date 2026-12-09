@@ -1,176 +1,122 @@
 {"lessons":[
 {"title":"Greetings and goodbyes","tag":"인사","lead":"Say hello first, then ask how the person is. Both are short, and they are all you need to open any door in Korea.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["안녕하세요","annyeonghaseyo","hello"],["잘 지내요?","jal jinaeyo?","how are you?"],["잘 지내요","jal jinaeyo","I'm well"],["또 봐요","tto bwayo","see you again"],["안녕히 가세요","annyeonghi gaseyo","goodbye, to someone leaving"],["안녕히 계세요","annyeonghi gyeseyo","goodbye, to someone staying"]]}},
-  {"dlg":[{"who":"A","ko":"안녕하세요. 잘 지내요?","ro":"annyeonghaseyo. jal jinaeyo?","en":"Hello. How are you?"},
-    {"who":"B","ko":"네, 잘 지내요.","ro":"ne, jal jinaeyo.","en":"I'm well, thanks."},
-    {"who":"A","ko":"또 봐요.","ro":"tto bwayo.","en":"See you."},
-    {"who":"B","ko":"안녕히 가세요.","ro":"annyeonghi gaseyo.","en":"Goodbye. (to the one leaving)"}]},
-  {"hear":"요즘 어때요? (yojeum eottaeyo?) How's it going these days? Answer 잘 지내요."},
-  {"tip":"Korean has no good morning. 안녕하세요 covers morning, afternoon and night. The two goodbyes are not interchangeable: the one who leaves says 안녕히 계세요, and the one who stays says 안녕히 가세요."},
-  {"try":[{"q":"Say hello politely.","ko":"안녕하세요.","ro":"annyeonghaseyo.","en":"Hello."},{"q":"Say goodbye to someone who is leaving.","ko":"안녕히 가세요.","ro":"annyeonghi gaseyo.","en":"Goodbye."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["안녕하세요", "annyeonghaseyo", "hello"], ["잘 지내요?", "jal jinaeyo?", "how are you?"], ["잘 지내요", "jal jinaeyo", "I'm well"], ["또 봐요", "tto bwayo", "see you again"], ["안녕히 가세요", "annyeonghi gaseyo", "goodbye, to someone leaving"], ["안녕히 계세요", "annyeonghi gyeseyo", "goodbye, to someone staying"]]}},
+  {"dlg": [{"who": "A", "ko": "안녕하세요. 잘 지내요?", "ro": "annyeonghaseyo. jal jinaeyo?", "en": "Hello. How are you?"}, {"who": "B", "ko": "네, 잘 지내요.", "ro": "ne, jal jinaeyo.", "en": "I'm well, thanks."}, {"who": "A", "ko": "또 봐요.", "ro": "tto bwayo.", "en": "See you."}, {"who": "B", "ko": "안녕히 가세요.", "ro": "annyeonghi gaseyo.", "en": "Goodbye. (to the one leaving)"}]},
+  {"hear": "요즘 어때요? (yojeum eottaeyo?) How's it going these days? Answer 잘 지내요."},
+  {"tip": "Korean has no good morning. 안녕하세요 covers morning, afternoon and night. The two goodbyes are not interchangeable: the one who leaves says 안녕히 계세요, and the one who stays says 안녕히 가세요."},
+  {"try": [{"q": "Say hello politely.", "ko": "안녕하세요.", "ro": "annyeonghaseyo.", "en": "Hello."}, {"q": "Say goodbye to someone who is leaving.", "ko": "안녕히 가세요.", "ro": "annyeonghi gaseyo.", "en": "Goodbye."}]}
  ]},
-
 {"title":"Please, thanks, sorry, excuse me","tag":"감사/죄송","lead":"Four small words that keep every encounter smooth.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["감사합니다","gamsahamnida","thank you"],["고마워요","gomawoyo","thanks"],["죄송합니다","joesonghamnida","I'm sorry"],["미안해요","mianhaeyo","sorry"],["실례합니다","sillyehamnida","excuse me, passing through"],["저기요","jeogiyo","excuse me, to call someone"]]}},
-  {"dlg":[{"who":"A","ko":"저기요, 물 좀 주세요.","ro":"jeogiyo, mul jom juseyo.","en":"Excuse me, some water please."},
-    {"who":"B","ko":"네, 여기 있습니다.","ro":"ne, yeogi itseumnida.","en":"Yes, here you are."},
-    {"who":"A","ko":"감사합니다.","ro":"gamsahamnida.","en":"Thank you."},
-    {"who":"B","ko":"괜찮아요.","ro":"gwaenchanayo.","en":"No problem."}]},
-  {"hear":"괜찮아요 (gwaenchanayo) is fine, it's okay, no problem, and are you all right, depending on the tone."},
-  {"tip":"저기요 is the word you use to call a waiter, a shopkeeper or a stranger. Raise a hand and say it once, clearly."},
-  {"try":[{"q":"Call a waiter over.","ko":"저기요.","ro":"jeogiyo.","en":"Excuse me."},{"q":"Say thank you politely.","ko":"감사합니다.","ro":"gamsahamnida.","en":"Thank you."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["감사합니다", "gamsahamnida", "thank you"], ["고마워요", "gomawoyo", "thanks"], ["죄송합니다", "joesonghamnida", "I'm sorry"], ["미안해요", "mianhaeyo", "sorry"], ["실례합니다", "sillyehamnida", "excuse me, passing through"], ["저기요", "jeogiyo", "excuse me, to call someone"]]}},
+  {"dlg": [{"who": "A", "ko": "저기요, 물 좀 주세요.", "ro": "jeogiyo, mul jom juseyo.", "en": "Excuse me, some water please."}, {"who": "B", "ko": "네, 여기 있습니다.", "ro": "ne, yeogi isseumnida.", "en": "Yes, here you are."}, {"who": "A", "ko": "감사합니다.", "ro": "gamsahamnida.", "en": "Thank you."}, {"who": "B", "ko": "괜찮아요.", "ro": "gwaenchanayo.", "en": "No problem."}]},
+  {"hear": "괜찮아요 (gwaenchanayo) is fine, it's okay, no problem, and are you all right, depending on the tone."},
+  {"tip": "저기요 is the word you use to call a waiter, a shopkeeper or a stranger. Raise a hand and say it once, clearly."},
+  {"try": [{"q": "Call a waiter over.", "ko": "저기요.", "ro": "jeogiyo.", "en": "Excuse me."}, {"q": "Say thank you politely.", "ko": "감사합니다.", "ro": "gamsahamnida.", "en": "Thank you."}]}
  ]},
-
 {"title":"Yes, no, okay","tag":"네/아니요","lead":"Short answers keep a conversation moving when you only catch half of it.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["네","ne","yes"],["아니요","aniyo","no"],["맞아요","majayo","that's right"],["알겠어요","algesseoyo","I understand, got it"],["괜찮아요","gwaenchanayo","it's okay"],["조금요","jogeumyo","just a little"]]}},
-  {"dlg":[{"who":"A","ko":"한국 사람이에요?","ro":"hanguk saramieyo?","en":"Are you Korean?"},
-    {"who":"B","ko":"아니요.","ro":"aniyo.","en":"No."},
-    {"who":"A","ko":"아, 알겠어요.","ro":"a, algesseoyo.","en":"Ah, I see."}]},
-  {"hear":"응 (eung) and 어 (eo) are casual yes. Never use them with a stranger or someone older."},
-  {"tip":"네 is also what you say when someone calls your name, and when a waiter puts food down in front of you."},
-  {"try":[{"q":"Say \"that's right.\"","ko":"맞아요.","ro":"majayo.","en":"That's right."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["네", "ne", "yes"], ["아니요", "aniyo", "no"], ["맞아요", "majayo", "that's right"], ["알겠어요", "algesseoyo", "I understand, got it"], ["괜찮아요", "gwaenchanayo", "it's okay"], ["조금요", "jogeumyo", "just a little"]]}},
+  {"dlg": [{"who": "A", "ko": "한국 사람이에요?", "ro": "hanguk saramieyo?", "en": "Are you Korean?"}, {"who": "B", "ko": "아니요.", "ro": "aniyo.", "en": "No."}, {"who": "A", "ko": "아, 알겠어요.", "ro": "a, algesseoyo.", "en": "Ah, I see."}]},
+  {"hear": "응 (eung) and 어 (eo) are casual yes. Never use them with a stranger or someone older."},
+  {"tip": "네 is also what you say when someone calls your name, and when a waiter puts food down in front of you."},
+  {"try": [{"q": "Say \"that's right.\"", "ko": "맞아요.", "ro": "majayo.", "en": "That's right."}]}
  ]},
-
 {"title":"I don't understand","tag":"못 알아들었어요","lead":"The most useful skill for a beginner: asking someone to slow down, repeat, or write it.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["모르겠어요","moreugesseoyo","I don't know"],["이해가 안 돼요","ihaega an dwaeyo","I don't understand"],["다시 말해 주세요","dasi malhae juseyo","say that again, please"],["천천히 말해 주세요","cheoncheonhi malhae juseyo","speak slowly, please"],["한국어를 못해요","hangugeoreul motaeyo","I can't speak Korean"],["영어로 말해 주세요","yeongeoro malhae juseyo","in English, please"]]}},
-  {"dlg":[{"who":"A","ko":"뭐라고요?","ro":"mworagoyo?","en":"Pardon?"},
-    {"who":"B","ko":"다시 말해 주세요.","ro":"dasi malhae juseyo.","en":"Please say that again."},
-    {"who":"A","ko":"아, 죄송해요. 천천히 말할게요.","ro":"a, joesonghaeyo. cheoncheonhi malhalgeyo.","en":"Ah, sorry. I'll speak slowly."}]},
-  {"hear":"뭐라고요? (mworagoyo?) is the fastest way to ask someone to repeat. It works everywhere."},
-  {"tip":"모르겠어요 is softer than 몰라요. Use it when you don't know something; 몰라요 can sound blunt."},
-  {"try":[{"q":"Ask someone to say it again.","ko":"다시 말해 주세요.","ro":"dasi malhae juseyo.","en":"Please say that again."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["못 알아들었어요", "mot aradeureosseoyo", "I didn't catch that"], ["모르겠어요", "moreugesseoyo", "I don't know"], ["이해가 안 돼요", "ihaega an dwaeyo", "I don't understand"], ["다시 말해 주세요", "dasi malhae juseyo", "say that again, please"], ["천천히 말해 주세요", "cheoncheonhi malhae juseyo", "speak slowly, please"], ["한국어를 못해요", "hangugeoreul motaeyo", "I can't speak Korean"], ["영어로 말해 주세요", "yeongeoro malhae juseyo", "in English, please"]]}},
+  {"dlg": [{"who": "A", "ko": "뭐라고요?", "ro": "mworagoyo?", "en": "Pardon?"}, {"who": "B", "ko": "다시 말해 주세요.", "ro": "dasi malhae juseyo.", "en": "Please say that again."}, {"who": "A", "ko": "아, 죄송해요. 천천히 말할게요.", "ro": "a, joesonghaeyo. cheoncheonhi malhalgeyo.", "en": "Ah, sorry. I'll speak slowly."}]},
+  {"hear": "뭐라고요? (mworagoyo?) is the fastest way to ask someone to repeat. It works everywhere."},
+  {"tip": "모르겠어요 is softer than 몰라요. Use it when you don't know something; 몰라요 can sound blunt."},
+  {"try": [{"q": "Ask someone to say it again.", "ko": "다시 말해 주세요.", "ro": "dasi malhae juseyo.", "en": "Please say that again."}]}
  ]},
-
 {"title":"Introducing yourself","tag":"소개","lead":"Name, where you are from, what you do. Three sentences and you have introduced yourself.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["제 이름은 프라탐이에요","je ireumeun peuratamieyo","my name is Pratham"],["만나서 반갑습니다","mannaseo bangapseumnida","nice to meet you"],["저는 인도 사람이에요","jeoneun indo saramieyo","I'm Indian"],["저는 학생이에요","jeoneun haksaengieyo","I'm a student"],["저는 회사원이에요","jeoneun hoesawonieyo","I work at a company"],["성함이 어떻게 되세요?","seonghami eotteoke doeseyo?","what is your name? (very polite)"]]}},
-  {"dlg":[{"who":"A","ko":"안녕하세요, 제 이름은 프라탐이에요.","ro":"annyeonghaseyo, je ireumeun peuratamieyo.","en":"Hello, my name is Pratham."},
-    {"who":"B","ko":"만나서 반갑습니다.","ro":"mannaseo bangapseumnida.","en":"Nice to meet you."},
-    {"who":"A","ko":"반갑습니다.","ro":"bangapseumnida.","en":"Nice to meet you too."}]},
-  {"hear":"이름이 뭐예요? (ireumi mwoyeyo?) is the everyday what's your name. 성함이 어떻게 되세요? is for a client or an elder."},
-  {"tip":"Korean names put the family name first. 김민수 is Mr Kim, whose given name is Minsu."},
-  {"try":[{"q":"Say \"My name is Pratham.\"","ko":"제 이름은 프라탐이에요.","ro":"je ireumeun peuratamieyo.","en":"My name is Pratham."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["제 이름은 프라탐이에요", "je ireumeun peuratamieyo", "my name is Pratham"], ["만나서 반갑습니다", "mannaseo bangapseumnida", "nice to meet you"], ["저는 인도 사람이에요", "jeoneun indo saramieyo", "I'm Indian"], ["저는 학생이에요", "jeoneun haksaengieyo", "I'm a student"], ["저는 회사원이에요", "jeoneun hoesawonieyo", "I work at a company"], ["성함이 어떻게 되세요?", "seonghami eotteoke doeseyo?", "what is your name? (very polite)"]]}},
+  {"dlg": [{"who": "A", "ko": "안녕하세요, 제 이름은 프라탐이에요.", "ro": "annyeonghaseyo, je ireumeun peuratamieyo.", "en": "Hello, my name is Pratham."}, {"who": "B", "ko": "만나서 반갑습니다.", "ro": "mannaseo bangapseumnida.", "en": "Nice to meet you."}, {"who": "A", "ko": "반갑습니다.", "ro": "bangapseumnida.", "en": "Nice to meet you too."}]},
+  {"hear": "이름이 뭐예요? (ireumi mwoyeyo?) is the everyday what's your name. 성함이 어떻게 되세요? is for a client or an elder."},
+  {"tip": "Korean names put the family name first. 김민수 is Mr Kim, whose given name is Minsu."},
+  {"try": [{"q": "Say \"My name is Pratham.\"", "ko": "제 이름은 프라탐이에요.", "ro": "je ireumeun peuratamieyo.", "en": "My name is Pratham."}]}
  ]},
-
 {"title":"Countries and where you are from","tag":"어디에서 왔어요","lead":"Country plus 사람 makes a nationality, and 에서 왔어요 says where you came from.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["어디에서 왔어요?","eodieseo wasseoyo?","where are you from?"],["인도에서 왔어요","indo-eseo wasseoyo","I'm from India"],["어느 나라 사람이에요?","eoneu nara saramieyo?","which country are you from?"],["저는 인도 사람이에요","jeoneun indo saramieyo","I'm Indian"],["미국","miguk","the United States"],["중국","jungguk","China"]]}},
-  {"dlg":[{"who":"A","ko":"어디에서 왔어요?","ro":"eodieseo wasseoyo?","en":"Where are you from?"},
-    {"who":"B","ko":"인도에서 왔어요.","ro":"indo-eseo wasseoyo.","en":"I'm from India."},
-    {"who":"A","ko":"아, 인도! 좋은 나라예요.","ro":"a, indo! joeun narayeyo.","en":"Ah, India! It's a good country."}]},
-  {"hear":"나라 means country and 사람 means person, so 인도 사람 is an Indian."},
-  {"tip":"Countries you will hear: 인도 India, 미국 the US, 영국 the UK, 중국 China, 일본 Japan, 태국 Thailand, 베트남 Vietnam, 호주 Australia, 필리핀 the Philippines."},
-  {"try":[{"q":"Say \"I'm from India.\"","ko":"인도에서 왔어요.","ro":"indo-eseo wasseoyo.","en":"I'm from India."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["어디에서 왔어요?", "eodieseo wasseoyo?", "where are you from?"], ["인도에서 왔어요", "indo-eseo wasseoyo", "I'm from India"], ["어느 나라 사람이에요?", "eoneu nara saramieyo?", "which country are you from?"], ["저는 인도 사람이에요", "jeoneun indo saramieyo", "I'm Indian"], ["미국", "miguk", "the United States"], ["중국", "jungguk", "China"]]}},
+  {"dlg": [{"who": "A", "ko": "어디에서 왔어요?", "ro": "eodieseo wasseoyo?", "en": "Where are you from?"}, {"who": "B", "ko": "인도에서 왔어요.", "ro": "indo-eseo wasseoyo.", "en": "I'm from India."}, {"who": "A", "ko": "아, 인도! 좋은 나라예요.", "ro": "a, indo! joeun narayeyo.", "en": "Ah, India! It's a good country."}]},
+  {"hear": "나라 means country and 사람 means person, so 인도 사람 is an Indian."},
+  {"tip": "Countries you will hear: 인도 India, 미국 the US, 영국 the UK, 중국 China, 일본 Japan, 태국 Thailand, 베트남 Vietnam, 호주 Australia, 필리핀 the Philippines."},
+  {"try": [{"q": "Say \"I'm from India.\"", "ko": "인도에서 왔어요.", "ro": "indo-eseo wasseoyo.", "en": "I'm from India."}]}
  ]},
-
 {"title":"Languages","tag":"한국어","lead":"Say you are learning Korean and people will help you. Say it badly and they will help you more.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["한국어","hangugeo","Korean"],["영어","yeongeo","English"],["한국어를 배워요","hangugeoreul baewoyo","I'm learning Korean"],["영어 할 수 있어요?","yeongeo hal su isseoyo?","can you speak English?"],["조금 해요","jogeum haeyo","I speak a little"],["잘 못해요","jal motaeyo","I'm not good at it"]]}},
-  {"dlg":[{"who":"A","ko":"한국어 잘하시네요!","ro":"hangugeo jalhasineyo!","en":"Your Korean is good!"},
-    {"who":"B","ko":"아니요, 잘 못해요.","ro":"aniyo, jal motaeyo.","en":"No, I'm not good."},
-    {"who":"A","ko":"아니에요, 잘하세요.","ro":"anieyo, jalhaseyo.","en":"No, you're good."}]},
-  {"hear":"잘하시네요 is a compliment you will hear constantly. The polite answer is to deny it once, then thank them."},
-  {"tip":"힌디어 Hindi, 우르두어 Urdu, 중국어 Chinese, 일본어 Japanese, 스페인어 Spanish. All end in 어, which means language."},
-  {"try":[{"q":"Say \"I'm learning Korean.\"","ko":"한국어를 배워요.","ro":"hangugeoreul baewoyo.","en":"I'm learning Korean."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["한국어", "hangugeo", "Korean"], ["영어", "yeongeo", "English"], ["한국어를 배워요", "hangugeoreul baewoyo", "I'm learning Korean"], ["영어 할 수 있어요?", "yeongeo hal su isseoyo?", "can you speak English?"], ["조금 해요", "jogeum haeyo", "I speak a little"], ["잘 못해요", "jal motaeyo", "I'm not good at it"]]}},
+  {"dlg": [{"who": "A", "ko": "한국어 잘하시네요!", "ro": "hangugeo jalhasineyo!", "en": "Your Korean is good!"}, {"who": "B", "ko": "아니요, 잘 못해요.", "ro": "aniyo, jal motaeyo.", "en": "No, I'm not good."}, {"who": "A", "ko": "아니에요, 잘하세요.", "ro": "anieyo, jalhaseyo.", "en": "No, you're good."}]},
+  {"hear": "잘하시네요 is a compliment you will hear constantly. The polite answer is to deny it once, then thank them."},
+  {"tip": "힌디어 Hindi, 우르두어 Urdu, 중국어 Chinese, 일본어 Japanese, 스페인어 Spanish. All end in 어, which means language."},
+  {"try": [{"q": "Say \"I'm learning Korean.\"", "ko": "한국어를 배워요.", "ro": "hangugeoreul baewoyo.", "en": "I'm learning Korean."}]}
  ]},
-
 {"title":"Numbers you hear: prices and phones","tag":"얼마예요","lead":"You will hear prices far more often than you will say them. Learn to catch the thousands and you can shop anywhere.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["얼마예요?","eolmayeyo?","how much is it?"],["삼천 원","samcheon won","3,000 won"],["만 원","man won","10,000 won"],["이만 오천 원","iman ocheon won","25,000 won"],["몇 번이에요?","myeot beoniyeyo?","what number is it?"],["공일공","gongilgong","010, the start of a mobile number"]]}},
-  {"dlg":[{"who":"A","ko":"얼마예요?","ro":"eolmayeyo?","en":"How much is it?"},
-    {"who":"B","ko":"사천오백 원이에요.","ro":"sacheon obaek wonieyo.","en":"It's 4,500 won."},
-    {"who":"A","ko":"카드 돼요?","ro":"kadeu dwaeyo?","en":"Can I pay by card?"},
-    {"who":"B","ko":"네, 돼요.","ro":"ne, dwaeyo.","en":"Yes, you can."}]},
-  {"hear":"In speech 원 is dropped: 삼천, 만, 이만 오천."},
-  {"tip":"Read a price straight through: 4,500 is 사천오백, not four thousand and five hundred. Phone numbers use 공 for zero."},
-  {"try":[{"q":"Ask how much something is.","ko":"얼마예요?","ro":"eolmayeyo?","en":"How much is it?"}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["얼마예요?", "eolmayeyo?", "how much is it?"], ["삼천 원", "samcheon won", "3,000 won"], ["만 원", "man won", "10,000 won"], ["이만 오천 원", "iman ocheon won", "25,000 won"], ["몇 번이에요?", "myeot beoniyeyo?", "what number is it?"], ["공일공", "gongilgong", "010, the start of a mobile number"]]}},
+  {"dlg": [{"who": "A", "ko": "얼마예요?", "ro": "eolmayeyo?", "en": "How much is it?"}, {"who": "B", "ko": "사천오백 원이에요.", "ro": "sacheonobaek wonieyo.", "en": "It's 4,500 won."}, {"who": "A", "ko": "카드 돼요?", "ro": "kadeu dwaeyo?", "en": "Can I pay by card?"}, {"who": "B", "ko": "네, 돼요.", "ro": "ne, dwaeyo.", "en": "Yes, you can."}]},
+  {"hear": "In speech 원 is dropped: 삼천, 만, 이만 오천."},
+  {"tip": "Read a price straight through: 4,500 is 사천오백, not four thousand and five hundred. Phone numbers use 공 for zero."},
+  {"try": [{"q": "Ask how much something is.", "ko": "얼마예요?", "ro": "eolmayeyo?", "en": "How much is it?"}]}
  ]},
-
 {"title":"Money, cards, paying","tag":"계산","lead":"Korea runs on cards. Paying is one sentence, and there is no tipping.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["카드로 할게요","kadeuro halgeyo","I'll pay by card"],["현금으로 할게요","hyeongeumeuro halgeyo","I'll pay cash"],["계산해 주세요","gyesanhae juseyo","the bill, please"],["영수증 주세요","yeongsujeung juseyo","a receipt, please"],["카드 돼요?","kadeu dwaeyo?","do you take cards?"],["나눠서 계산할 수 있어요?","nanwoseo gyesanhal su isseoyo?","can we split the bill?"]]}},
-  {"dlg":[{"who":"A","ko":"계산해 주세요.","ro":"gyesanhae juseyo.","en":"The bill, please."},
-    {"who":"B","ko":"카드예요, 현금이에요?","ro":"kadeuyeyo, hyeongeumieyo?","en":"Card or cash?"},
-    {"who":"A","ko":"카드로 할게요.","ro":"kadeuro halgeyo.","en":"Card, please."},
-    {"who":"B","ko":"여기 카드 넣어 주세요.","ro":"yeogi kadeu neoeo juseyo.","en":"Insert your card here."}]},
-  {"hear":"계산 is both the bill and the act of paying. 계산할게요 means I'll pay."},
-  {"tip":"Do not tip. Not in a restaurant, not in a taxi, not in a hotel. It is not expected and can cause confusion."},
-  {"try":[{"q":"Ask for the bill.","ko":"계산해 주세요.","ro":"gyesanhae juseyo.","en":"The bill, please."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["카드로 할게요", "kadeuro halgeyo", "I'll pay by card"], ["현금으로 할게요", "hyeongeumeuro halgeyo", "I'll pay cash"], ["계산해 주세요", "gyesanhae juseyo", "the bill, please"], ["영수증 주세요", "yeongsujeung juseyo", "a receipt, please"], ["카드 돼요?", "kadeu dwaeyo?", "do you take cards?"], ["나눠서 계산할 수 있어요?", "nanwoseo gyesanhal su isseoyo?", "can we split the bill?"]]}},
+  {"dlg": [{"who": "A", "ko": "계산해 주세요.", "ro": "gyesanhae juseyo.", "en": "The bill, please."}, {"who": "B", "ko": "카드예요, 현금이에요?", "ro": "kadeuyeyo, hyeongeumieyo?", "en": "Card or cash?"}, {"who": "A", "ko": "카드로 할게요.", "ro": "kadeuro halgeyo.", "en": "Card, please."}, {"who": "B", "ko": "여기 카드 넣어 주세요.", "ro": "yeogi kadeu neoeo juseyo.", "en": "Insert your card here."}]},
+  {"hear": "계산 is both the bill and the act of paying. 계산할게요 means I'll pay."},
+  {"tip": "Do not tip. Not in a restaurant, not in a taxi, not in a hotel. It is not expected and can cause confusion."},
+  {"try": [{"q": "Ask for the bill.", "ko": "계산해 주세요.", "ro": "gyesanhae juseyo.", "en": "The bill, please."}]}
  ]},
-
 {"title":"At a convenience store","tag":"편의점","lead":"A convenience store is the cheapest place to practise. Point, say this one please, and pay.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["이거 주세요","igeo juseyo","this one, please"],["봉투 주세요","bongtu juseyo","a bag, please"],["데워 주세요","dewo juseyo","please heat it up"],["포장해 주세요","pojanghae juseyo","to take away, please"],["자리에서 먹을게요","jarieseo meogeulgeyo","I'll eat here"],["영수증 필요 없어요","yeongsujeung pillyo eopseoyo","I don't need a receipt"]]}},
-  {"dlg":[{"who":"A","ko":"이거 얼마예요?","ro":"igeo eolmayeyo?","en":"How much is this?"},
-    {"who":"B","ko":"이천오백 원이에요.","ro":"icheon obaek wonieyo.","en":"2,500 won."},
-    {"who":"A","ko":"데워 주세요.","ro":"dewo juseyo.","en":"Please heat it up."},
-    {"who":"B","ko":"네, 잠시만요.","ro":"ne, jamsimanyo.","en":"Yes, one moment."}]},
-  {"hear":"봉투 있어요? (bongtu isseoyo?) Do you have bags?"},
-  {"tip":"편의점 are open all night. You can pay a bill, buy a train card, and send a parcel at the counter."},
-  {"try":[{"q":"Ask them to heat your food.","ko":"데워 주세요.","ro":"dewo juseyo.","en":"Please heat it up."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["이거 주세요", "igeo juseyo", "this one, please"], ["봉투 주세요", "bongtu juseyo", "a bag, please"], ["데워 주세요", "dewo juseyo", "please heat it up"], ["포장해 주세요", "pojanghae juseyo", "to take away, please"], ["자리에서 먹을게요", "jarieseo meogeulgeyo", "I'll eat here"], ["영수증 필요 없어요", "yeongsujeung pillyo eopseoyo", "I don't need a receipt"]]}},
+  {"dlg": [{"who": "A", "ko": "이거 얼마예요?", "ro": "igeo eolmayeyo?", "en": "How much is this?"}, {"who": "B", "ko": "이천오백 원이에요.", "ro": "icheonobaek wonieyo.", "en": "2,500 won."}, {"who": "A", "ko": "데워 주세요.", "ro": "dewo juseyo.", "en": "Please heat it up."}, {"who": "B", "ko": "네, 잠시만요.", "ro": "ne, jamsimanyo.", "en": "Yes, one moment."}]},
+  {"hear": "봉투 있어요? (bongtu isseoyo?) Do you have bags?"},
+  {"tip": "편의점 are open all night. You can pay a bill, buy a train card, and send a parcel at the counter."},
+  {"try": [{"q": "Ask them to heat your food.", "ko": "데워 주세요.", "ro": "dewo juseyo.", "en": "Please heat it up."}]}
  ]},
-
 {"title":"Shopping: clothes and sizes","tag":"옷 가게","lead":"Sizes, colours and the changing room. Three sentences cover a clothes shop.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["입어 봐도 돼요?","ibeobwado dwaeyo?","can I try it on?"],["더 큰 사이즈 있어요?","deo keun saijeu isseoyo?","do you have a bigger size?"],["다른 색 있어요?","dareun saek isseoyo?","do you have another colour?"],["좀 비싸요","jom bissayo","it's a bit expensive"],["이걸로 할게요","igeollo halgeyo","I'll take this one"],["탈의실","taruisil","changing room"]]}},
-  {"dlg":[{"who":"A","ko":"이거 입어 봐도 돼요?","ro":"igeo ibeobwado dwaeyo?","en":"Can I try this on?"},
-    {"who":"B","ko":"네, 탈의실은 저쪽이에요.","ro":"ne, taruisireun jeojjogieyo.","en":"Yes, the changing room is over there."},
-    {"who":"A","ko":"더 큰 사이즈 있어요?","ro":"deo keun saijeu isseoyo?","en":"Do you have a bigger size?"},
-    {"who":"B","ko":"네, 잠시만요.","ro":"ne, jamsimanyo.","en":"Yes, one moment."}]},
-  {"hear":"입어 봐도 돼요? is the exact phrase for trying anything on, clothes or shoes."},
-  {"tip":"사이즈 size, 색 colour, 크다 big, 작다 small, 길다 long, 짧다 short. Sizes are often written 95, 100, 105 rather than S, M, L."},
-  {"try":[{"q":"Ask to try something on.","ko":"이거 입어 봐도 돼요?","ro":"igeo ibeobwado dwaeyo?","en":"Can I try this on?"}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["입어 봐도 돼요?", "ibeobwado dwaeyo?", "can I try it on?"], ["더 큰 사이즈 있어요?", "deo keun saijeu isseoyo?", "do you have a bigger size?"], ["다른 색 있어요?", "dareun saek isseoyo?", "do you have another colour?"], ["좀 비싸요", "jom bissayo", "it's a bit expensive"], ["이걸로 할게요", "igeollo halgeyo", "I'll take this one"], ["탈의실", "taruisil", "changing room"]]}},
+  {"dlg": [{"who": "A", "ko": "이거 입어 봐도 돼요?", "ro": "igeo ibeo bwado dwaeyo?", "en": "Can I try this on?"}, {"who": "B", "ko": "네, 탈의실은 저쪽이에요.", "ro": "ne, taruisireun jeojjogieyo.", "en": "Yes, the changing room is over there."}, {"who": "A", "ko": "더 큰 사이즈 있어요?", "ro": "deo keun saijeu isseoyo?", "en": "Do you have a bigger size?"}, {"who": "B", "ko": "네, 잠시만요.", "ro": "ne, jamsimanyo.", "en": "Yes, one moment."}]},
+  {"hear": "입어 봐도 돼요? is the exact phrase for trying anything on, clothes or shoes."},
+  {"tip": "사이즈 size, 색 colour, 크다 big, 작다 small, 길다 long, 짧다 short. Sizes are often written 95, 100, 105 rather than S, M, L."},
+  {"try": [{"q": "Ask to try something on.", "ko": "이거 입어 봐도 돼요?", "ro": "igeo ibeo bwado dwaeyo?", "en": "Can I try this on?"}]}
  ]},
-
 {"title":"At a cafe","tag":"카페","lead":"Order by name, say iced or hot, and say whether it is for here or to go.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["아메리카노 한 잔 주세요","amerikano han jan juseyo","one americano, please"],["아이스로 주세요","aiseuro juseyo","iced, please"],["따뜻한 걸로 주세요","ttatteutan geollo juseyo","hot, please"],["포장이에요","pojangieyo","it's to take away"],["여기서 마실게요","yeogiseo masilgeyo","I'll drink it here"],["덜 달게 해 주세요","deol dalge hae juseyo","less sweet, please"]]}},
-  {"dlg":[{"who":"A","ko":"뭐 드릴까요?","ro":"mwo deurilkkayo?","en":"What can I get you?"},
-    {"who":"B","ko":"아이스 아메리카노 한 잔 주세요.","ro":"aiseu amerikano han jan juseyo.","en":"One iced americano, please."},
-    {"who":"A","ko":"포장이에요?","ro":"pojangieyo?","en":"To take away?"},
-    {"who":"B","ko":"네, 포장이에요.","ro":"ne, pojangieyo.","en":"Yes, takeaway."}]},
-  {"hear":"드릴까요? (deurilkkayo?) What can I get you? The answer starts with the drink, not with I."},
-  {"tip":"Cafes in Korea are mostly self-service: order at the counter, take a buzzer, collect your drink when it rings. Many have no table service at all."},
-  {"try":[{"q":"Order one iced americano.","ko":"아이스 아메리카노 한 잔 주세요.","ro":"aiseu amerikano han jan juseyo.","en":"One iced americano, please."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["아메리카노 한 잔 주세요", "amerikano han jan juseyo", "one americano, please"], ["아이스로 주세요", "aiseuro juseyo", "iced, please"], ["따뜻한 걸로 주세요", "ttatteutan geollo juseyo", "hot, please"], ["포장이에요", "pojangieyo", "it's to take away"], ["여기서 마실게요", "yeogiseo masilgeyo", "I'll drink it here"], ["덜 달게 해 주세요", "deol dalge hae juseyo", "less sweet, please"]]}},
+  {"dlg": [{"who": "A", "ko": "뭐 드릴까요?", "ro": "mwo deurilkkayo?", "en": "What can I get you?"}, {"who": "B", "ko": "아이스 아메리카노 한 잔 주세요.", "ro": "aiseu amerikano han jan juseyo.", "en": "One iced americano, please."}, {"who": "A", "ko": "포장이에요?", "ro": "pojangieyo?", "en": "To take away?"}, {"who": "B", "ko": "네, 포장이에요.", "ro": "ne, pojangieyo.", "en": "Yes, takeaway."}]},
+  {"hear": "드릴까요? (deurilkkayo?) What can I get you? The answer starts with the drink, not with I."},
+  {"tip": "Cafes in Korea are mostly self-service: order at the counter, take a buzzer, collect your drink when it rings. Many have no table service at all."},
+  {"try": [{"q": "Order one iced americano.", "ko": "아이스 아메리카노 한 잔 주세요.", "ro": "aiseu amerikano han jan juseyo.", "en": "One iced americano, please."}]}
  ]},
-
 {"title":"At a restaurant: ordering","tag":"식당","lead":"Say how many of you there are, take the menu, point at what you want.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["두 명이에요","du myeongieyo","a table for two"],["메뉴 주세요","menyu juseyo","the menu, please"],["이거 주세요","igeo juseyo","I'll have this"],["안 맵게 해 주세요","an maepge hae juseyo","not spicy, please"],["물 좀 주세요","mul jom juseyo","some water, please"],["잘 먹겠습니다","jal meokgetseumnida","thank you for the meal"]]}},
-  {"dlg":[{"who":"A","ko":"어서 오세요. 몇 분이세요?","ro":"eoseo oseyo. myeot buniseyo?","en":"Welcome. How many of you?"},
-    {"who":"B","ko":"두 명이에요.","ro":"du myeongieyo.","en":"Two."},
-    {"who":"A","ko":"이쪽으로 오세요.","ro":"ijjogeuro oseyo.","en":"This way, please."},
-    {"who":"B","ko":"메뉴 주세요.","ro":"menyu juseyo.","en":"The menu, please."}]},
-  {"hear":"몇 분이세요? (myeot buniseyo?) How many people? 분 is the polite counter for people."},
-  {"tip":"Most restaurants have you order at the table and pay at the counter on the way out. Some have a button on the table: press it to call someone."},
-  {"try":[{"q":"Say \"a table for two.\"","ko":"두 명이에요.","ro":"du myeongieyo.","en":"Two people."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["두 명이에요", "du myeongieyo", "a table for two"], ["메뉴 주세요", "menyu juseyo", "the menu, please"], ["이거 주세요", "igeo juseyo", "I'll have this"], ["안 맵게 해 주세요", "an maepge hae juseyo", "not spicy, please"], ["물 좀 주세요", "mul jom juseyo", "some water, please"], ["잘 먹겠습니다", "jal meokgetseumnida", "thank you for the meal"]]}},
+  {"dlg": [{"who": "A", "ko": "어서 오세요. 몇 분이세요?", "ro": "eoseo oseyo. myeot buniseyo?", "en": "Welcome. How many of you?"}, {"who": "B", "ko": "두 명이에요.", "ro": "du myeongieyo.", "en": "Two."}, {"who": "A", "ko": "이쪽으로 오세요.", "ro": "ijjogeuro oseyo.", "en": "This way, please."}, {"who": "B", "ko": "메뉴 주세요.", "ro": "menyu juseyo.", "en": "The menu, please."}]},
+  {"hear": "몇 분이세요? (myeot buniseyo?) How many people? 분 is the polite counter for people."},
+  {"tip": "Most restaurants have you order at the table and pay at the counter on the way out. Some have a button on the table: press it to call someone."},
+  {"try": [{"q": "Say \"a table for two.\"", "ko": "두 명이에요.", "ro": "du myeongieyo.", "en": "Two people."}]}
  ]},
-
 {"title":"Sides, refills and the bill","tag":"반찬과 계산","lead":"Side dishes are free and refills are free. Asking for more is normal and polite.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["반찬 더 주세요","banchan deo juseyo","more side dishes, please"],["물 좀 더 주세요","mul jom deo juseyo","more water, please"],["이거 리필 돼요?","igeo ripil dwaeyo?","is this refillable?"],["다 먹었어요","da meogeosseoyo","I've finished"],["계산은 어디서 해요?","gyesaneun eodiseo haeyo?","where do I pay?"],["잠시만요","jamsimanyo","one moment"]]}},
-  {"dlg":[{"who":"A","ko":"반찬 더 주세요.","ro":"banchan deo juseyo.","en":"More side dishes, please."},
-    {"who":"B","ko":"네, 잠시만요.","ro":"ne, jamsimanyo.","en":"Yes, one moment."},
-    {"who":"A","ko":"계산은 어디서 해요?","ro":"gyesaneun eodiseo haeyo?","en":"Where do I pay?"},
-    {"who":"B","ko":"저쪽 카운터에서 하세요.","ro":"jeojjok kaunteo-eseo haseyo.","en":"At the counter over there."}]},
-  {"hear":"잠시만요 means one moment, and it is also how you stop someone politely to ask a question."},
-  {"tip":"Banchan are refilled without charge. Leaving food is fine; clearing your own plates is not expected."},
-  {"try":[{"q":"Ask for more side dishes.","ko":"반찬 더 주세요.","ro":"banchan deo juseyo.","en":"More side dishes, please."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["반찬 더 주세요", "banchan deo juseyo", "more side dishes, please"], ["물 좀 더 주세요", "mul jom deo juseyo", "more water, please"], ["이거 리필 돼요?", "igeo ripil dwaeyo?", "is this refillable?"], ["다 먹었어요", "da meogeosseoyo", "I've finished"], ["계산은 어디서 해요?", "gyesaneun eodiseo haeyo?", "where do I pay?"], ["잠시만요", "jamsimanyo", "one moment"]]}},
+  {"dlg": [{"who": "A", "ko": "반찬 더 주세요.", "ro": "banchan deo juseyo.", "en": "More side dishes, please."}, {"who": "B", "ko": "네, 잠시만요.", "ro": "ne, jamsimanyo.", "en": "Yes, one moment."}, {"who": "A", "ko": "계산은 어디서 해요?", "ro": "gyesaneun eodiseo haeyo?", "en": "Where do I pay?"}, {"who": "B", "ko": "저쪽 카운터에서 하세요.", "ro": "jeojjok kaunteo-eseo haseyo.", "en": "At the counter over there."}]},
+  {"hear": "잠시만요 means one moment, and it is also how you stop someone politely to ask a question."},
+  {"tip": "Banchan are refilled without charge. Leaving food is fine; clearing your own plates is not expected."},
+  {"try": [{"q": "Ask for more side dishes.", "ko": "반찬 더 주세요.", "ro": "banchan deo juseyo.", "en": "More side dishes, please."}]}
  ]},
-
 {"title":"Food rules: allergies, pork, vegetarian","tag":"못 먹는 음식","lead":"Say what you cannot eat clearly, before the food arrives.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["저는 고기를 안 먹어요","jeoneun gogireul an meogeoyo","I don't eat meat"],["돼지고기 빼 주세요","dwaejigogi ppae juseyo","no pork, please"],["채식 메뉴 있어요?","chaesik menyu isseoyo?","do you have vegetarian dishes?"],["견과류 알레르기가 있어요","gyeongwaryu allereugiga isseoyo","I'm allergic to nuts"],["안 맵게 해 주세요","an maepge hae juseyo","not spicy, please"],["이거 뭐예요?","igeo mwoyeyo?","what is this?"]]}},
-  {"dlg":[{"who":"A","ko":"채식 메뉴 있어요?","ro":"chaesik menyu isseoyo?","en":"Do you have vegetarian dishes?"},
-    {"who":"B","ko":"비빔밥이 있어요.","ro":"bibimbabi isseoyo.","en":"There's bibimbap."},
-    {"who":"A","ko":"고기 없이 주세요.","ro":"gogi eopsi juseyo.","en":"Without meat, please."},
-    {"who":"B","ko":"네, 알겠습니다.","ro":"ne, algesseumnida.","en":"Yes, understood."}]},
-  {"hear":"알레르기 is allergy. 견과류 nuts, 해산물 seafood, 유제품 dairy, 달걀 eggs, 밀 wheat."},
-  {"tip":"김치 and many side dishes are made with fish sauce or shrimp, so vegetarian food is not automatically meat-free in Korea. Say 채식 (vegetarian) and 고기 없이 (without meat) both."},
-  {"try":[{"q":"Say \"I'm allergic to nuts.\"","ko":"견과류 알레르기가 있어요.","ro":"gyeongwaryu allereugiga isseoyo.","en":"I'm allergic to nuts."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["저는 고기를 안 먹어요", "jeoneun gogireul an meogeoyo", "I don't eat meat"], ["돼지고기 빼 주세요", "dwaejigogi ppae juseyo", "no pork, please"], ["채식 메뉴 있어요?", "chaesik menyu isseoyo?", "do you have vegetarian dishes?"], ["견과류 알레르기가 있어요", "gyeongwaryu allereugiga isseoyo", "I'm allergic to nuts"], ["안 맵게 해 주세요", "an maepge hae juseyo", "not spicy, please"], ["이거 뭐예요?", "igeo mwoyeyo?", "what is this?"]]}},
+  {"dlg": [{"who": "A", "ko": "채식 메뉴 있어요?", "ro": "chaesik menyu isseoyo?", "en": "Do you have vegetarian dishes?"}, {"who": "B", "ko": "비빔밥이 있어요.", "ro": "bibimbabi isseoyo.", "en": "There's bibimbap."}, {"who": "A", "ko": "고기 없이 주세요.", "ro": "gogi eopsi juseyo.", "en": "Without meat, please."}, {"who": "B", "ko": "네, 알겠습니다.", "ro": "ne, algesseumnida.", "en": "Yes, understood."}]},
+  {"hear": "알레르기 is allergy. 견과류 nuts, 해산물 seafood, 유제품 dairy, 달걀 eggs, 밀 wheat."},
+  {"tip": "김치 and many side dishes are made with fish sauce or shrimp, so vegetarian food is not automatically meat-free in Korea. Say 채식 (vegetarian) and 고기 없이 (without meat) both."},
+  {"try": [{"q": "Say \"I'm allergic to nuts.\"", "ko": "견과류 알레르기가 있어요.", "ro": "gyeongwaryu allereugiga isseoyo.", "en": "I'm allergic to nuts."}]}
  ]}
 ]}

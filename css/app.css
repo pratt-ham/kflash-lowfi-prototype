@@ -1377,6 +1377,12 @@ body{background:#000102}
 .gt1 .say{width:26px;height:26px;flex:none}
 .gt1 .say svg{width:14px;height:14px}
 
+/* table-row play buttons sit inline with the Korean, not as a block */
+.gtrest .say,.gt1 .say{width:32px;height:32px;min-width:32px;margin-right:8px;vertical-align:middle}
+.gtrest .say{display:inline-grid}
+.gtrest .say svg,.gt1 .say svg{width:15px;height:15px}
+.gtrow{align-items:center}
+
 .gex,.gdlg{display:flex;flex-direction:column;gap:14px;margin-bottom:4px}
 .gline{display:flex;flex-direction:column;gap:2px;min-width:0}
 .gline-top{display:flex;align-items:center;gap:8px;min-width:0}

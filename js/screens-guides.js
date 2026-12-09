@@ -113,7 +113,7 @@ function krText(s) {
 function tableHTML(t) {
   return `<div class="gtab">
     ${t.rows.map((row, i) => `<div class="gtrow">
-      <div class="gt1">${t.audios && t.audios[i] ? sayBtn(t.audios[i], row[0]) : ''}<span class="gtko">${esc(row[0])}</span></div>
+      <div class="gt1">${t.audios && t.audios[i] ? sayBtn(t.audios[i], (t.ko && t.ko[i]) || '') : ''}<span class="gtko">${esc(row[0])}</span></div>
       <div class="gtrest">${row.slice(1).map(c => krText(c)).join('<span class="gtdot"> · </span>')}</div>
     </div>`).join('')}
   </div>`;

@@ -1,181 +1,140 @@
 {"lessons":[
 {"title":"Directions","tag":"길 찾기","lead":"Ask whether it is close, whether you can walk, and which way to turn.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["여기서 가까워요?","yeogiseo gakkawoyo?","is it close from here?"],["걸어서 갈 수 있어요?","georeoseo gal su isseoyo?","can I walk there?"],["똑바로 가세요","ttokbaro gaseyo","go straight"],["왼쪽","oenjjok","left"],["오른쪽","oreunjjok","right"],["지도 좀 봐 주세요","jido jom bwa juseyo","please look at the map"]]}},
-  {"dlg":[{"who":"A","ko":"여기서 가까워요?","ro":"yeogiseo gakkawoyo?","en":"Is it close from here?"},
-    {"who":"B","ko":"아니요, 좀 멀어요.","ro":"aniyo, jom meoreoyo.","en":"No, it's a bit far."},
-    {"who":"A","ko":"걸어서 갈 수 있어요?","ro":"georeoseo gal su isseoyo?","en":"Can I walk?"},
-    {"who":"B","ko":"택시 타세요.","ro":"taeksi taseyo.","en":"Take a taxi."}]},
-  {"hear":"쭉 가세요 (jjuk gaseyo) means go straight ahead, and people say it far more than 똑바로."},
-  {"tip":"Koreans give directions by landmark, not by street name: 편의점 옆에 (next to the convenience store), 은행 앞에 (in front of the bank)."},
-  {"try":[{"q":"Ask if it is close from here.","ko":"여기서 가까워요?","ro":"yeogiseo gakkawoyo?","en":"Is it close from here?"}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["여기서 가까워요?", "yeogiseo gakkawoyo?", "is it close from here?"], ["걸어서 갈 수 있어요?", "georeoseo gal su isseoyo?", "can I walk there?"], ["똑바로 가세요", "ttokbaro gaseyo", "go straight"], ["왼쪽", "oenjjok", "left"], ["오른쪽", "oreunjjok", "right"], ["지도 좀 봐 주세요", "jido jom bwa juseyo", "please look at the map"]]}},
+  {"dlg": [{"who": "A", "ko": "여기서 가까워요?", "ro": "yeogiseo gakkawoyo?", "en": "Is it close from here?"}, {"who": "B", "ko": "아니요, 좀 멀어요.", "ro": "aniyo, jom meoreoyo.", "en": "No, it's a bit far."}, {"who": "A", "ko": "걸어서 갈 수 있어요?", "ro": "georeoseo gal su isseoyo?", "en": "Can I walk?"}, {"who": "B", "ko": "택시 타세요.", "ro": "taeksi taseyo.", "en": "Take a taxi."}]},
+  {"hear": "쭉 가세요 (jjuk gaseyo) means go straight ahead, and people say it far more than 똑바로."},
+  {"tip": "Koreans give directions by landmark, not by street name: 편의점 옆에 (next to the convenience store), 은행 앞에 (in front of the bank)."},
+  {"try": [{"q": "Ask if it is close from here.", "ko": "여기서 가까워요?", "ro": "yeogiseo gakkawoyo?", "en": "Is it close from here?"}]}
  ]},
-
 {"title":"Taxi","tag":"택시","lead":"Show the address, say the destination, and ask to stop when you get there.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["어디까지 가세요?","eodikkaji gaseyo?","where are you going?"],["이 주소로 가 주세요","i jusoro ga juseyo","please go to this address"],["여기서 세워 주세요","yeogiseo sewo juseyo","please stop here"],["얼마예요?","eolmayeyo?","how much is it?"],["카드 돼요?","kadeu dwaeyo?","do you take cards?"],["기사님","gisanim","driver"]]}},
-  {"dlg":[{"who":"A","ko":"어디까지 가세요?","ro":"eodikkaji gaseyo?","en":"Where to?"},
-    {"who":"B","ko":"이 주소로 가 주세요.","ro":"i jusoro ga juseyo.","en":"Please go to this address."},
-    {"who":"A","ko":"네, 알겠습니다.","ro":"ne, algesseumnida.","en":"Yes, understood."},
-    {"who":"B","ko":"여기서 세워 주세요.","ro":"yeogiseo sewo juseyo.","en":"Please stop here."}]},
-  {"hear":"기사님 (gisanim) is how you address the driver, and it means sir in that seat."},
-  {"tip":"Most taxis take cards. The app people use to call one is Kakao T, and it shows the plate number before the car arrives."},
-  {"try":[{"q":"Ask the driver to stop here.","ko":"여기서 세워 주세요.","ro":"yeogiseo sewo juseyo.","en":"Please stop here."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["어디까지 가세요?", "eodikkaji gaseyo?", "where are you going?"], ["이 주소로 가 주세요", "i jusoro ga juseyo", "please go to this address"], ["여기서 세워 주세요", "yeogiseo sewo juseyo", "please stop here"], ["얼마예요?", "eolmayeyo?", "how much is it?"], ["카드 돼요?", "kadeu dwaeyo?", "do you take cards?"], ["기사님", "gisanim", "driver"]]}},
+  {"dlg": [{"who": "A", "ko": "어디까지 가세요?", "ro": "eodikkaji gaseyo?", "en": "Where to?"}, {"who": "B", "ko": "이 주소로 가 주세요.", "ro": "i jusoro ga juseyo.", "en": "Please go to this address."}, {"who": "A", "ko": "네, 알겠습니다.", "ro": "ne, algesseumnida.", "en": "Yes, understood."}, {"who": "B", "ko": "여기서 세워 주세요.", "ro": "yeogiseo sewo juseyo.", "en": "Please stop here."}]},
+  {"hear": "기사님 (gisanim) is how you address the driver, and it means sir in that seat."},
+  {"tip": "Most taxis take cards. The app people use to call one is Kakao T, and it shows the plate number before the car arrives."},
+  {"try": [{"q": "Ask the driver to stop here.", "ko": "여기서 세워 주세요.", "ro": "yeogiseo sewo juseyo.", "en": "Please stop here."}]}
  ]},
-
 {"title":"Subway and buses","tag":"지하철","lead":"Ask whether the train goes where you want, how many stops, and which exit.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["이거 강남 가요?","igeo gangnam gayo?","does this go to Gangnam?"],["몇 호선이에요?","myeot hoseoniyeyo?","which line is it?"],["갈아타야 돼요?","garataya dwaeyo?","do I have to transfer?"],["몇 정거장이에요?","myeot jeonggeojangieyo?","how many stops?"],["내릴게요","naerilgeyo","I'm getting off"],["출구","chulgu","exit"]]}},
-  {"dlg":[{"who":"A","ko":"이거 강남 가요?","ro":"igeo gangnam gayo?","en":"Does this go to Gangnam?"},
-    {"who":"B","ko":"네, 가요.","ro":"ne, gayo.","en":"Yes, it does."},
-    {"who":"A","ko":"몇 정거장이에요?","ro":"myeot jeonggeojangieyo?","en":"How many stops is it?"},
-    {"who":"B","ko":"세 정거장이에요.","ro":"se jeonggeojangieyo.","en":"Three stops."}]},
-  {"hear":"정거장 is a stop on a train or bus. 역 is the station itself."},
-  {"tip":"Announcements come in Korean and then English. Line numbers are said as 호선: 이 호선 is Line 2."},
-  {"try":[{"q":"Ask how many stops it is.","ko":"몇 정거장이에요?","ro":"myeot jeonggeojangieyo?","en":"How many stops is it?"}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["이거 강남 가요?", "igeo gangnam gayo?", "does this go to Gangnam?"], ["몇 호선이에요?", "myeot hoseoniyeyo?", "which line is it?"], ["갈아타야 돼요?", "garataya dwaeyo?", "do I have to transfer?"], ["몇 정거장이에요?", "myeot jeonggeojangieyo?", "how many stops?"], ["내릴게요", "naerilgeyo", "I'm getting off"], ["출구", "chulgu", "exit"]]}},
+  {"dlg": [{"who": "A", "ko": "이거 강남 가요?", "ro": "igeo gangnam gayo?", "en": "Does this go to Gangnam?"}, {"who": "B", "ko": "네, 가요.", "ro": "ne, gayo.", "en": "Yes, it does."}, {"who": "A", "ko": "몇 정거장이에요?", "ro": "myeot jeonggeojangieyo?", "en": "How many stops is it?"}, {"who": "B", "ko": "세 정거장이에요.", "ro": "se jeonggeojangieyo.", "en": "Three stops."}]},
+  {"hear": "정거장 is a stop on a train or bus. 역 is the station itself."},
+  {"tip": "Announcements come in Korean and then English. Line numbers are said as 호선: 이 호선 is Line 2."},
+  {"try": [{"q": "Ask how many stops it is.", "ko": "몇 정거장이에요?", "ro": "myeot jeonggeojangieyo?", "en": "How many stops is it?"}]}
  ]},
-
 {"title":"T-money, tickets, transfers","tag":"교통카드","lead":"One card covers the subway, the bus and most taxis. Top it up at any counter.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["티머니 충전해 주세요","timeoni chungjeonhae juseyo","please top up my T-money"],["만 원 충전해 주세요","man won chungjeonhae juseyo","10,000 won, please"],["표 어디서 사요?","pyo eodiseo sayo?","where do I buy a ticket?"],["갈아타면 돼요?","garatamyeon dwaeyo?","do I just transfer?"],["잔액이 얼마예요?","janegi eolmayeyo?","what's the balance?"],["환승","hwanseung","transfer"]]}},
-  {"dlg":[{"who":"A","ko":"티머니 충전해 주세요.","ro":"timeoni chungjeonhae juseyo.","en":"Please top up my T-money."},
-    {"who":"B","ko":"얼마나 충전할까요?","ro":"eolmana chungjeonhalkkayo?","en":"How much would you like?"},
-    {"who":"A","ko":"만 원이요.","ro":"man woniyo.","en":"10,000 won."},
-    {"who":"B","ko":"네, 됐습니다.","ro":"ne, dwaetseumnida.","en":"Done."}]},
-  {"hear":"얼마나 (eolmana) asks an amount; 얼마 (eolma) asks a price."},
-  {"tip":"A transfer from bus to subway, or subway to bus, is free if you tap again within 30 minutes."},
-  {"try":[{"q":"Ask to top up 10,000 won.","ko":"만 원 충전해 주세요.","ro":"man won chungjeonhae juseyo.","en":"10,000 won, please."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["티머니 충전해 주세요", "timeoni chungjeonhae juseyo", "please top up my T-money"], ["만 원 충전해 주세요", "man won chungjeonhae juseyo", "10,000 won, please"], ["표 어디서 사요?", "pyo eodiseo sayo?", "where do I buy a ticket?"], ["갈아타면 돼요?", "garatamyeon dwaeyo?", "do I just transfer?"], ["잔액이 얼마예요?", "janegi eolmayeyo?", "what's the balance?"], ["환승", "hwanseung", "transfer"]]}},
+  {"dlg": [{"who": "A", "ko": "티머니 충전해 주세요.", "ro": "timeoni chungjeonhae juseyo.", "en": "Please top up my T-money."}, {"who": "B", "ko": "얼마나 충전할까요?", "ro": "eolmana chungjeonhalkkayo?", "en": "How much would you like?"}, {"who": "A", "ko": "만 원이요.", "ro": "man woniyo.", "en": "10,000 won."}, {"who": "B", "ko": "네, 됐습니다.", "ro": "ne, dwaetseumnida.", "en": "Done."}]},
+  {"hear": "얼마나 (eolmana) asks an amount; 얼마 (eolma) asks a price."},
+  {"tip": "A transfer from bus to subway, or subway to bus, is free if you tap again within 30 minutes."},
+  {"try": [{"q": "Ask to top up 10,000 won.", "ko": "만 원 충전해 주세요.", "ro": "man won chungjeonhae juseyo.", "en": "10,000 won, please."}]}
  ]},
-
+{"title":"Intercity trains: KTX and ticket machines","tag":"기차","lead":"Long distance in Korea is fast and cheap by train. You need a destination, a time and a seat.",
+ "blocks":[
+  {"p": "KTX is the fast train. 무궁화 and ITX are slower and cheaper. Every station has machines and a staffed window, and both take a card."},
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["서울까지 가는 표 한 장 주세요", "seoulkkaji ganeun pyo han jang juseyo", "one ticket to Seoul, please"], ["기차로 갈 수 있어요?", "gicharo gal su isseoyo?", "can I go by train?"], ["언제 출발해요?", "eonje chulbalhaeyo?", "when does it leave?"], ["창가 자리로 주세요", "changga jariro juseyo", "a window seat, please"], ["몇 번 승강장이에요?", "myeot beon seunggangjang-ieyo?", "which platform is it?"], ["매표소", "maepyoso", "ticket window"]]}},
+  {"dlg": [{"who": "A", "ko": "서울까지 표 한 장 주세요.", "ro": "seoulkkaji pyo han jang juseyo.", "en": "One ticket to Seoul, please."}, {"who": "B", "ko": "편도예요, 왕복이에요?", "ro": "pyeondoyeyo, wangbogieyo?", "en": "One way or return?"}, {"who": "A", "ko": "편도요. 창가 자리로 주세요.", "ro": "pyeondoyo. changga jariro juseyo.", "en": "One way. A window seat, please."}, {"who": "B", "ko": "3번 승강장에서 타세요.", "ro": "sambeon seunggangjang-eseo taseyo.", "en": "Board at platform 3."}]},
+  {"hear": "Tickets sell out on holidays. 예매 means booking in advance, and the machines have an English button."},
+  {"tip": "표 is a ticket and 승강장 is the platform. The board above the gate shows the departure time and the platform number."},
+  {"try": [{"q": "Ask for a window seat.", "ko": "창가 자리로 주세요.", "ro": "changga jariro juseyo.", "en": "A window seat, please."}]}
+ ]},
 {"title":"Phone calls","tag":"전화","lead":"Answer with 여보세요, ask for the person, and say you will call back.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["여보세요","yeoboseyo","hello, on the phone"],["누구세요?","nuguseyo?","who is this?"],["김 선생님 계세요?","gim seonsaengnim gyeseyo?","is Mr Kim there?"],["잠시만 기다려 주세요","jamsiman gidaryeo juseyo","please hold on"],["다시 전화할게요","dasi jeonhwahalgeyo","I'll call again"],["끊을게요","kkeuneulgeyo","I'll hang up"]]}},
-  {"dlg":[{"who":"A","ko":"여보세요.","ro":"yeoboseyo.","en":"Hello."},
-    {"who":"B","ko":"안녕하세요, 김 선생님 계세요?","ro":"annyeonghaseyo, gim seonsaengnim gyeseyo?","en":"Hello, is Mr Kim there?"},
-    {"who":"A","ko":"잠시만 기다려 주세요.","ro":"jamsiman gidaryeo juseyo.","en":"One moment, please."},
-    {"who":"B","ko":"네, 감사합니다.","ro":"ne, gamsahamnida.","en":"Thank you."}]},
-  {"hear":"여보세요 is only for the phone. Never say it to a person standing in front of you."},
-  {"tip":"전화했어요 means I called. 전화 왔어요 means a call came in."},
-  {"try":[{"q":"Answer the phone.","ko":"여보세요.","ro":"yeoboseyo.","en":"Hello."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["여보세요", "yeoboseyo", "hello, on the phone"], ["누구세요?", "nuguseyo?", "who is this?"], ["김 선생님 계세요?", "gim seonsaengnim gyeseyo?", "is Mr Kim there?"], ["잠시만 기다려 주세요", "jamsiman gidaryeo juseyo", "please hold on"], ["다시 전화할게요", "dasi jeonhwahalgeyo", "I'll call again"], ["끊을게요", "kkeuneulgeyo", "I'll hang up"]]}},
+  {"dlg": [{"who": "A", "ko": "여보세요.", "ro": "yeoboseyo.", "en": "Hello."}, {"who": "B", "ko": "안녕하세요, 김 선생님 계세요?", "ro": "annyeonghaseyo, gim seonsaengnim gyeseyo?", "en": "Hello, is Mr Kim there?"}, {"who": "A", "ko": "잠시만 기다려 주세요.", "ro": "jamsiman gidaryeo juseyo.", "en": "One moment, please."}, {"who": "B", "ko": "네, 감사합니다.", "ro": "ne, gamsahamnida.", "en": "Thank you."}]},
+  {"hear": "여보세요 is only for the phone. Never say it to a person standing in front of you."},
+  {"tip": "전화했어요 means I called. 전화 왔어요 means a call came in."},
+  {"try": [{"q": "Answer the phone.", "ko": "여보세요.", "ro": "yeoboseyo.", "en": "Hello."}]}
  ]},
-
 {"title":"Texting and KakaoTalk","tag":"카톡","lead":"With friends, texts are short and casual. KakaoTalk is the default messenger for everyone.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["카톡해요","katokhaeyo","message me on Kakao"],["뭐 해?","mwo hae?","what are you up to?"],["지금 가는 중이야","jigeum ganeun jungiya","I'm on my way"],["나중에 연락할게","najunge yeollakhalge","I'll message you later"],["사진 보내 줄게","sajin bonae julge","I'll send you a photo"],["좋아","joa","okay, sounds good"]]}},
-  {"dlg":[{"who":"A","ko":"뭐 해?","ro":"mwo hae?","en":"What are you up to?"},
-    {"who":"B","ko":"집에 있어.","ro":"jibe isseo.","en":"I'm at home."},
-    {"who":"A","ko":"저녁 먹을래?","ro":"jeonyeok meogeullae?","en":"Want to get dinner?"},
-    {"who":"B","ko":"좋아, 어디서?","ro":"joa, eodiseo?","en":"Okay, where?"}]},
-  {"hear":"ㅋㅋ is haha, ㅇㅇ is yes, ㅠㅠ is crying. They are read as sounds, not letters."},
-  {"tip":"Everything in this lesson is 반말, for friends only. In a work chat, keep 해요체 and write the sentences out."},
-  {"try":[{"q":"Say \"I'll message you later.\" (to a friend)","ko":"나중에 연락할게.","ro":"najunge yeollakhalge.","en":"I'll message you later."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["카톡해요", "katokhaeyo", "message me on Kakao"], ["뭐 해?", "mwo hae?", "what are you up to?"], ["지금 가는 중이야", "jigeum ganeun jungiya", "I'm on my way"], ["나중에 연락할게", "najunge yeollakhalge", "I'll message you later"], ["사진 보내 줄게", "sajin bonae julge", "I'll send you a photo"], ["좋아", "joa", "okay, sounds good"]]}},
+  {"dlg": [{"who": "A", "ko": "뭐 해?", "ro": "mwo hae?", "en": "What are you up to?"}, {"who": "B", "ko": "집에 있어.", "ro": "jibe isseo.", "en": "I'm at home."}, {"who": "A", "ko": "저녁 먹을래?", "ro": "jeonyeok meogeullae?", "en": "Want to get dinner?"}, {"who": "B", "ko": "좋아, 어디서?", "ro": "joa, eodiseo?", "en": "Okay, where?"}]},
+  {"hear": "ㅋㅋ is haha, ㅇㅇ is yes, ㅠㅠ is crying. They are read as sounds, not letters."},
+  {"tip": "Everything in this lesson is 반말, for friends only. In a work chat, keep 해요체 and write the sentences out."},
+  {"try": [{"q": "Say \"I'll message you later.\" (to a friend)", "ko": "나중에 연락할게.", "ro": "najunge yeollakhalge.", "en": "I'll message you later."}]}
  ]},
-
 {"title":"Time, days, dates","tag":"시간","lead":"Clock hours use native numbers, minutes use Sino numbers, and the day of the week ends in 요일.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["지금 몇 시예요?","jigeum myeot siyeyo?","what time is it?"],["세 시 반이에요","se si banieyo","it's half past three"],["오늘","oneul","today"],["내일","naeil","tomorrow"],["무슨 요일이에요?","museun yoirieyo?","what day of the week is it?"],["몇 월 며칠이에요?","myeot wol myeochirieyo?","what's the date?"]]}},
-  {"dlg":[{"who":"A","ko":"지금 몇 시예요?","ro":"jigeum myeot siyeyo?","en":"What time is it?"},
-    {"who":"B","ko":"세 시 반이에요.","ro":"se si banieyo.","en":"Half past three."},
-    {"who":"A","ko":"벌써요?","ro":"beolsseoyo?","en":"Already?"},
-    {"who":"B","ko":"네, 빨리 가요.","ro":"ne, balli gayo.","en":"Yes, let's hurry."}]},
-  {"hear":"요일: 월요일 Monday, 화요일 Tuesday, 수요일 Wednesday, 목요일 Thursday, 금요일 Friday, 토요일 Saturday, 일요일 Sunday."},
-  {"tip":"세 시 삼십 분 is three thirty, but everybody says 세 시 반. 반 means half."},
-  {"try":[{"q":"Ask what time it is.","ko":"지금 몇 시예요?","ro":"jigeum myeot siyeyo?","en":"What time is it?"}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["지금 몇 시예요?", "jigeum myeot siyeyo?", "what time is it?"], ["세 시 반이에요", "se si banieyo", "it's half past three"], ["오늘", "oneul", "today"], ["내일", "naeil", "tomorrow"], ["무슨 요일이에요?", "museun yoirieyo?", "what day of the week is it?"], ["몇 월 며칠이에요?", "myeot wol myeochirieyo?", "what's the date?"]]}},
+  {"dlg": [{"who": "A", "ko": "지금 몇 시예요?", "ro": "jigeum myeot siyeyo?", "en": "What time is it?"}, {"who": "B", "ko": "세 시 반이에요.", "ro": "se si banieyo.", "en": "Half past three."}, {"who": "A", "ko": "벌써요?", "ro": "beolsseoyo?", "en": "Already?"}, {"who": "B", "ko": "네, 빨리 가요.", "ro": "ne, ppalli gayo.", "en": "Yes, let's hurry."}]},
+  {"hear": "요일: 월요일 Monday, 화요일 Tuesday, 수요일 Wednesday, 목요일 Thursday, 금요일 Friday, 토요일 Saturday, 일요일 Sunday."},
+  {"tip": "세 시 삼십 분 is three thirty, but everybody says 세 시 반. 반 means half."},
+  {"try": [{"q": "Ask what time it is.", "ko": "지금 몇 시예요?", "ro": "jigeum myeot siyeyo?", "en": "What time is it?"}]}
  ]},
-
 {"title":"Making plans","tag":"약속","lead":"Offer a day, offer a time, and confirm. Three lines and the plan is made.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["시간 있어요?","sigan isseoyo?","do you have time?"],["언제 좋아요?","eonje joayo?","when works for you?"],["토요일 어때요?","toyoiri eottaeyo?","how about Saturday?"],["몇 시에 만나요?","myeot sie mannayo?","what time shall we meet?"],["저는 괜찮아요","jeoneun gwaenchanayo","that's fine with me"],["약속","yaksok","plan, appointment"]]}},
-  {"dlg":[{"who":"A","ko":"토요일 시간 있어요?","ro":"toyoiri sigan isseoyo?","en":"Do you have time on Saturday?"},
-    {"who":"B","ko":"네, 괜찮아요.","ro":"ne, gwaenchanayo.","en":"Yes, that works."},
-    {"who":"A","ko":"그럼 두 시에 만나요.","ro":"geureom du sie mannayo.","en":"Then let's meet at two."},
-    {"who":"B","ko":"좋아요, 이따 봐요.","ro":"joayo, itta bwayo.","en":"Okay, see you later."}]},
-  {"hear":"이따 봐요 means see you later the same day. 다음에 봐요 is see you another time."},
-  {"tip":"약속 means both a plan and a promise. 약속 있어요 means I already have plans."},
-  {"try":[{"q":"Ask what time to meet.","ko":"몇 시에 만나요?","ro":"myeot sie mannayo?","en":"What time shall we meet?"}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["시간 있어요?", "sigan isseoyo?", "do you have time?"], ["언제 좋아요?", "eonje joayo?", "when works for you?"], ["토요일 어때요?", "toyoiri eottaeyo?", "how about Saturday?"], ["몇 시에 만나요?", "myeot sie mannayo?", "what time shall we meet?"], ["저는 괜찮아요", "jeoneun gwaenchanayo", "that's fine with me"], ["약속", "yaksok", "plan, appointment"]]}},
+  {"dlg": [{"who": "A", "ko": "토요일 시간 있어요?", "ro": "toyoiri sigan isseoyo?", "en": "Do you have time on Saturday?"}, {"who": "B", "ko": "네, 괜찮아요.", "ro": "ne, gwaenchanayo.", "en": "Yes, that works."}, {"who": "A", "ko": "그럼 두 시에 만나요.", "ro": "geureom du sie mannayo.", "en": "Then let's meet at two."}, {"who": "B", "ko": "좋아요, 이따 봐요.", "ro": "joayo, itta bwayo.", "en": "Okay, see you later."}]},
+  {"hear": "이따 봐요 means see you later the same day. 다음에 봐요 is see you another time."},
+  {"tip": "약속 means both a plan and a promise. 약속 있어요 means I already have plans."},
+  {"try": [{"q": "Ask what time to meet.", "ko": "몇 시에 만나요?", "ro": "myeot sie mannayo?", "en": "What time shall we meet?"}]}
  ]},
-
 {"title":"Invitations and saying no politely","tag":"초대와 거절","lead":"Koreans rarely say no straight out. A soft refusal comes first, and it is polite to leave the door open.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["같이 갈래요?","gachi gallaeyo?","want to come along?"],["한번 와 보세요","hanbeon wa boseyo","come by sometime"],["미안해요, 그날은 안 돼요","mianhaeyo, geunareun an dwaeyo","sorry, that day doesn't work"],["다음에 같이 해요","daeume gachi haeyo","let's do it next time"],["생각해 볼게요","saenggakae bolgeyo","I'll think about it"],["사양할게요","sayanghalgeyo","I'll pass, thank you"]]}},
-  {"dlg":[{"who":"A","ko":"내일 저녁 같이 먹을래요?","ro":"naeil jeonyeok gachi meogeullae yo?","en":"Want to have dinner together tomorrow?"},
-    {"who":"B","ko":"미안해요, 내일은 안 돼요.","ro":"mianhaeyo, naeireun an dwaeyo.","en":"Sorry, tomorrow doesn't work."},
-    {"who":"A","ko":"그럼 다음 주에 해요.","ro":"geureom daeum jue haeyo.","en":"Then let's do next week."},
-    {"who":"B","ko":"네, 좋아요.","ro":"ne, joayo.","en":"Yes, sounds good."}]},
-  {"hear":"안 돼요 can sound blunt on its own. 미안해요, 좀 어려워요 (sorry, it's a bit difficult) is softer."},
-  {"tip":"생각해 볼게요 often means no. If you really want to accept, say 좋아요 straight away."},
-  {"try":[{"q":"Decline softly.","ko":"미안해요, 그날은 안 돼요.","ro":"mianhaeyo, geunareun an dwaeyo.","en":"Sorry, that day doesn't work."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["같이 갈래요?", "gachi gallaeyo?", "want to come along?"], ["한번 와 보세요", "hanbeon wa boseyo", "come by sometime"], ["미안해요, 그날은 안 돼요", "mianhaeyo, geunareun an dwaeyo", "sorry, that day doesn't work"], ["다음에 같이 해요", "daeume gachi haeyo", "let's do it next time"], ["생각해 볼게요", "saenggakhae bolgeyo", "I'll think about it"], ["사양할게요", "sayanghalgeyo", "I'll pass, thank you"]]}},
+  {"dlg": [{"who": "A", "ko": "내일 저녁 같이 먹을래요?", "ro": "naeil jeonyeok gachi meogeullaeyo?", "en": "Want to have dinner together tomorrow?"}, {"who": "B", "ko": "미안해요, 내일은 안 돼요.", "ro": "mianhaeyo, naeireun an dwaeyo.", "en": "Sorry, tomorrow doesn't work."}, {"who": "A", "ko": "그럼 다음 주에 해요.", "ro": "geureom daeum jue haeyo.", "en": "Then let's do next week."}, {"who": "B", "ko": "네, 좋아요.", "ro": "ne, joayo.", "en": "Yes, sounds good."}]},
+  {"hear": "안 돼요 can sound blunt on its own. 미안해요, 좀 어려워요 (sorry, it's a bit difficult) is softer."},
+  {"tip": "생각해 볼게요 often means no. If you really want to accept, say 좋아요 straight away."},
+  {"try": [{"q": "Decline softly.", "ko": "미안해요, 그날은 안 돼요.", "ro": "mianhaeyo, geunareun an dwaeyo.", "en": "Sorry, that day doesn't work."}]}
  ]},
-
 {"title":"Compliments and small talk","tag":"칭찬","lead":"A compliment about your Korean is an invitation to talk, not a test. Deny it once, then enjoy it.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["정말 잘하시네요","jeongmal jalhasineyo","you're really good"],["맛있어 보여요","masisseo boyeoyo","that looks delicious"],["예뻐요","yeppeoyo","it's pretty"],["어디서 배웠어요?","eodiseo baewosseoyo?","where did you learn it?"],["한국 좋아요?","hanguk joayo?","do you like Korea?"],["저도요","jeodoyo","me too"]]}},
-  {"dlg":[{"who":"A","ko":"한국 음식 좋아해요?","ro":"hanguk eumsik joahaeyo?","en":"Do you like Korean food?"},
-    {"who":"B","ko":"네, 아주 좋아해요.","ro":"ne, aju joahaeyo.","en":"Yes, I love it."},
-    {"who":"A","ko":"뭐가 제일 맛있어요?","ro":"mwoga jeil masisseoyo?","en":"Which is the tastiest?"},
-    {"who":"B","ko":"비빔밥이요.","ro":"bibimbabiyo.","en":"Bibimbap."}]},
-  {"hear":"대박 (daebak) means amazing. 요즘 (yojeum) means these days."},
-  {"tip":"Answering a question with just the noun plus 이요 is normal and polite: 비빔밥이요, not 비빔밥을 먹어요."},
-  {"try":[{"q":"Say \"it looks delicious.\"","ko":"맛있어 보여요.","ro":"masisseo boyeoyo.","en":"It looks delicious."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["정말 잘하시네요", "jeongmal jalhasineyo", "you're really good"], ["맛있어 보여요", "masisseo boyeoyo", "that looks delicious"], ["예뻐요", "yeppeoyo", "it's pretty"], ["어디서 배웠어요?", "eodiseo baewosseoyo?", "where did you learn it?"], ["한국 좋아요?", "hanguk joayo?", "do you like Korea?"], ["저도요", "jeodoyo", "me too"]]}},
+  {"dlg": [{"who": "A", "ko": "한국 음식 좋아해요?", "ro": "hanguk eumsik joahaeyo?", "en": "Do you like Korean food?"}, {"who": "B", "ko": "네, 아주 좋아해요.", "ro": "ne, aju joahaeyo.", "en": "Yes, I love it."}, {"who": "A", "ko": "뭐가 제일 맛있어요?", "ro": "mwoga jeil masisseoyo?", "en": "Which is the tastiest?"}, {"who": "B", "ko": "비빔밥이요.", "ro": "bibimbabiyo.", "en": "Bibimbap."}]},
+  {"hear": "대박 (daebak) means amazing. 요즘 (yojeum) means these days."},
+  {"tip": "Answering a question with just the noun plus 이요 is normal and polite: 비빔밥이요, not 비빔밥을 먹어요."},
+  {"try": [{"q": "Say \"it looks delicious.\"", "ko": "맛있어 보여요.", "ro": "masisseo boyeoyo.", "en": "It looks delicious."}]}
  ]},
-
 {"title":"Weather","tag":"날씨","lead":"Weather is the safest small talk there is, and it decides what you carry.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["오늘 날씨 좋아요","oneul nalssi joayo","the weather is nice today"],["더워요","deowoyo","it's hot"],["추워요","chuwoyo","it's cold"],["비가 와요","biga wayo","it's raining"],["우산 챙기세요","usan chaenggiseyo","take an umbrella"],["미세먼지","misemeonji","fine dust"]]}},
-  {"dlg":[{"who":"A","ko":"오늘 날씨 어때요?","ro":"oneul nalssi eottaeyo?","en":"How's the weather today?"},
-    {"who":"B","ko":"비가 와요.","ro":"biga wayo.","en":"It's raining."},
-    {"who":"A","ko":"우산 있어요?","ro":"usan isseoyo?","en":"Do you have an umbrella?"},
-    {"who":"B","ko":"네, 있어요.","ro":"ne, isseoyo.","en":"Yes, I do."}]},
-  {"hear":"덥다 hot and 맵다 spicy are irregular: 더워요, 매워요. So are 춥다 cold and 쉽다 easy: 추워요, 쉬워요."},
-  {"tip":"미세먼지 is fine dust. On a bad day the news leads with it, people wear masks, and schools cancel outdoor classes."},
-  {"try":[{"q":"Say \"it's hot.\"","ko":"더워요.","ro":"deowoyo.","en":"It's hot."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["오늘 날씨 좋아요", "oneul nalssi joayo", "the weather is nice today"], ["더워요", "deowoyo", "it's hot"], ["추워요", "chuwoyo", "it's cold"], ["비가 와요", "biga wayo", "it's raining"], ["우산 챙기세요", "usan chaenggiseyo", "take an umbrella"], ["미세먼지", "misemeonji", "fine dust"]]}},
+  {"dlg": [{"who": "A", "ko": "오늘 날씨 어때요?", "ro": "oneul nalssi eottaeyo?", "en": "How's the weather today?"}, {"who": "B", "ko": "비가 와요.", "ro": "biga wayo.", "en": "It's raining."}, {"who": "A", "ko": "우산 있어요?", "ro": "usan isseoyo?", "en": "Do you have an umbrella?"}, {"who": "B", "ko": "네, 있어요.", "ro": "ne, isseoyo.", "en": "Yes, I do."}]},
+  {"hear": "덥다 hot and 맵다 spicy are irregular: 더워요, 매워요. So are 춥다 cold and 쉽다 easy: 추워요, 쉬워요."},
+  {"tip": "미세먼지 is fine dust. On a bad day the news leads with it, people wear masks, and schools cancel outdoor classes."},
+  {"try": [{"q": "Say \"it's hot.\"", "ko": "더워요.", "ro": "deowoyo.", "en": "It's hot."}]}
  ]},
-
 {"title":"Pharmacy","tag":"약국","lead":"A pharmacist will hand you something for a cold, a headache or a stomach ache without a prescription.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["약국이 어디예요?","yakgugi eodiyeyo?","where's a pharmacy?"],["머리가 아파요","meoriga apayo","I have a headache"],["감기약 주세요","gamgiyak juseyo","cold medicine, please"],["하루에 몇 번 먹어요?","harue myeot beon meogeoyo?","how many times a day do I take it?"],["식후에 드세요","sikue deuseyo","take it after meals"],["처방전","cheobangjeon","prescription"]]}},
-  {"dlg":[{"who":"A","ko":"머리가 아파요.","ro":"meoriga apayo.","en":"I have a headache."},
-    {"who":"B","ko":"이거 하루에 두 번 드세요.","ro":"igeo harue du beon deuseyo.","en":"Take this twice a day."},
-    {"who":"A","ko":"식후에 먹어요?","ro":"sikue meogeoyo?","en":"After meals?"},
-    {"who":"B","ko":"네, 식후에 드세요.","ro":"ne, sikue deuseyo.","en":"Yes, after meals."}]},
-  {"hear":"식후 after meals, 식전 before meals, 하루에 once a day is 하루에 한 번."},
-  {"tip":"약국 signs are everywhere and pharmacies close early evening. Convenience stores sell basic painkillers after that."},
-  {"try":[{"q":"Say \"I have a headache.\"","ko":"머리가 아파요.","ro":"meoriga apayo.","en":"I have a headache."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["약국이 어디예요?", "yakgugi eodiyeyo?", "where's a pharmacy?"], ["머리가 아파요", "meoriga apayo", "I have a headache"], ["감기약 주세요", "gamgiyak juseyo", "cold medicine, please"], ["하루에 몇 번 먹어요?", "harue myeot beon meogeoyo?", "how many times a day do I take it?"], ["식후에 드세요", "sikhue deuseyo", "take it after meals"], ["처방전", "cheobangjeon", "prescription"]]}},
+  {"dlg": [{"who": "A", "ko": "머리가 아파요.", "ro": "meoriga apayo.", "en": "I have a headache."}, {"who": "B", "ko": "이거 하루에 두 번 드세요.", "ro": "igeo harue du beon deuseyo.", "en": "Take this twice a day."}, {"who": "A", "ko": "식후에 먹어요?", "ro": "sikhue meogeoyo?", "en": "After meals?"}, {"who": "B", "ko": "네, 식후에 드세요.", "ro": "ne, sikhue deuseyo.", "en": "Yes, after meals."}]},
+  {"hear": "식후 is after meals and 식전 is before meals. A frequency needs 한 번: once a day is 하루에 한 번, twice a day 하루에 두 번."},
+  {"tip": "약국 signs are everywhere and pharmacies close early evening. Convenience stores sell basic painkillers after that."},
+  {"try": [{"q": "Say \"I have a headache.\"", "ko": "머리가 아파요.", "ro": "meoriga apayo.", "en": "I have a headache."}]}
  ]},
-
 {"title":"Doctor and hospital","tag":"병원","lead":"Say where it hurts, since when, and how bad it is.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["어디가 아프세요?","eodiga apeuseyo?","where does it hurt?"],["배가 아파요","baega apayo","my stomach hurts"],["열이 있어요","yeori isseoyo","I have a fever"],["어제부터 아팠어요","eojebuteo apasseoyo","it has hurt since yesterday"],["보험","boheom","insurance"],["진찰","jinchal","examination"]]}},
-  {"dlg":[{"who":"A","ko":"어디가 아프세요?","ro":"eodiga apeuseyo?","en":"Where does it hurt?"},
-    {"who":"B","ko":"배가 아파요.","ro":"baega apayo.","en":"My stomach hurts."},
-    {"who":"A","ko":"언제부터 아팠어요?","ro":"eonjebuteo apasseoyo?","en":"Since when?"},
-    {"who":"B","ko":"어제부터요.","ro":"eojebuteoyo.","en":"Since yesterday."}]},
-  {"hear":"언제부터 since when. 부터 means from, and it also answers: 어제부터, since yesterday."},
-  {"tip":"Big hospitals have an international clinic with English staff. For something small, a 동네 의원 (neighbourhood clinic) is faster and cheaper."},
-  {"try":[{"q":"Say \"my stomach hurts.\"","ko":"배가 아파요.","ro":"baega apayo.","en":"My stomach hurts."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["어디가 아프세요?", "eodiga apeuseyo?", "where does it hurt?"], ["배가 아파요", "baega apayo", "my stomach hurts"], ["열이 있어요", "yeori isseoyo", "I have a fever"], ["어제부터 아팠어요", "eojebuteo apasseoyo", "it has hurt since yesterday"], ["보험", "boheom", "insurance"], ["진찰", "jinchal", "examination"]]}},
+  {"dlg": [{"who": "A", "ko": "어디가 아프세요?", "ro": "eodiga apeuseyo?", "en": "Where does it hurt?"}, {"who": "B", "ko": "배가 아파요.", "ro": "baega apayo.", "en": "My stomach hurts."}, {"who": "A", "ko": "언제부터 아팠어요?", "ro": "eonjebuteo apasseoyo?", "en": "Since when?"}, {"who": "B", "ko": "어제부터요.", "ro": "eojebuteoyo.", "en": "Since yesterday."}]},
+  {"hear": "언제부터 since when. 부터 means from, and it also answers: 어제부터, since yesterday."},
+  {"tip": "Big hospitals have an international clinic with English staff. For something small, a 동네 의원 (neighbourhood clinic) is faster and cheaper."},
+  {"try": [{"q": "Say \"my stomach hurts.\"", "ko": "배가 아파요.", "ro": "baega apayo.", "en": "My stomach hurts."}]}
  ]},
-
+{"title":"Paying the bill and using insurance","tag":"진료비","lead":"At a Korean clinic you pay at a desk on the way out, and national insurance comes off before you do.",
+ "blocks":[
+  {"p": "If you are covered by 국민건강보험 the discount is applied automatically. Without it you pay the full amount and claim from your travel insurance at home."},
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["진료비 얼마예요?", "jillyobi eolmayeyo?", "how much is the treatment?"], ["건강보험 있어요", "geongangboheom isseoyo", "I have health insurance"], ["보험 카드", "boheom kadeu", "insurance card"], ["영수증 주세요", "yeongsujeung juseyo", "receipt, please"], ["카드로 계산할게요", "kadeuro gyesanhalgeyo", "I'll pay by card"], ["진찰료", "jinchallyo", "consultation fee"]]}},
+  {"dlg": [{"who": "A", "ko": "진료비 얼마예요?", "ro": "jillyobi eolmayeyo?", "en": "How much is it?"}, {"who": "B", "ko": "보험 카드 있어요?", "ro": "boheom kadeu isseoyo?", "en": "Do you have an insurance card?"}, {"who": "A", "ko": "네, 여기요.", "ro": "ne, yeogiyo.", "en": "Yes, here."}, {"who": "B", "ko": "그럼 만 원만 내세요.", "ro": "geureom man wonman naeseyo.", "en": "Then just pay 10,000 won."}]},
+  {"hear": "The bill is paid at a separate 창구, usually after you see the doctor and before you collect medicine."},
+  {"tip": "Keep the 영수증. Travel insurance claims usually ask for it, and the hospital will not print another."},
+  {"try": [{"q": "Ask for a receipt.", "ko": "영수증 주세요.", "ro": "yeongsujeung juseyo.", "en": "A receipt, please."}]}
+ ]},
 {"title":"Emergency: 119 and the police","tag":"긴급","lead":"119 is fire and ambulance, 112 is police. Both are free, and both answer in Korean.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["도와주세요","dowajuseyo","help me"],["일일구에 전화해 주세요","irilgue jeonhwahae juseyo","please call 119"],["경찰","gyeongchal","police"],["구급차","gugupcha","ambulance"],["잃어버렸어요","ireobeoryeosseoyo","I lost it"],["지갑을 도둑맞았어요","jigabeul dodungmajasseoyo","my wallet was stolen"]]}},
-  {"dlg":[{"who":"A","ko":"도와주세요!","ro":"dowajuseyo!","en":"Help me!"},
-    {"who":"B","ko":"무슨 일이에요?","ro":"museun irieyo?","en":"What happened?"},
-    {"who":"A","ko":"지갑을 잃어버렸어요.","ro":"jigabeul ireobeoryeosseoyo.","en":"I lost my wallet."},
-    {"who":"B","ko":"경찰에 신고할게요.","ro":"gyeongchare singohalgeyo.","en":"I'll report it to the police."}]},
-  {"hear":"신고 means a report, and 신고하다 is to report something to the authorities."},
-  {"tip":"On the phone, ask for 영어 하시는 분 (someone who speaks English). Tourist police in Seoul wear a different jacket and speak English."},
-  {"try":[{"q":"Ask for help.","ko":"도와주세요.","ro":"dowajuseyo.","en":"Help me."}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["도와주세요", "dowajuseyo", "help me"], ["일일구에 전화해 주세요", "irilgue jeonhwahae juseyo", "please call 119"], ["경찰", "gyeongchal", "police"], ["구급차", "gugupcha", "ambulance"], ["잃어버렸어요", "ireobeoryeosseoyo", "I lost it"], ["지갑을 도둑맞았어요", "jigabeul dodungmajasseoyo", "my wallet was stolen"]]}},
+  {"dlg": [{"who": "A", "ko": "도와주세요!", "ro": "dowajuseyo!", "en": "Help me!"}, {"who": "B", "ko": "무슨 일이에요?", "ro": "museun irieyo?", "en": "What happened?"}, {"who": "A", "ko": "지갑을 잃어버렸어요.", "ro": "jigabeul ireobeoryeosseoyo.", "en": "I lost my wallet."}, {"who": "B", "ko": "경찰에 신고할게요.", "ro": "gyeongchare singohalgeyo.", "en": "I'll report it to the police."}]},
+  {"hear": "신고 means a report, and 신고하다 is to report something to the authorities."},
+  {"tip": "On the phone, ask for 영어 하시는 분 (someone who speaks English). Tourist police in Seoul wear a different jacket and speak English."},
+  {"try": [{"q": "Ask for help.", "ko": "도와주세요.", "ro": "dowajuseyo.", "en": "Help me."}]}
  ]},
-
 {"title":"Bank and ATM","tag":"은행","lead":"Change money, take out cash, and know the words on the machine.",
  "blocks":[
-  {"table":{"head":["Korean","Sound","Means"],"rows":[["환전하고 싶어요","hwanjeonhago sipeoyo","I'd like to change money"],["ATM이 어디예요?","atimi eodiyeyo?","where's the ATM?"],["현금을 찾고 싶어요","hyeongeumeul chatgo sipeoyo","I want to withdraw cash"],["여권 주세요","yeogwon juseyo","your passport, please"],["송금","songgeum","transfer"],["수수료","susuryo","fee"]]}},
-  {"dlg":[{"who":"A","ko":"환전하고 싶어요.","ro":"hwanjeonhago sipeoyo.","en":"I'd like to change money."},
-    {"who":"B","ko":"어떤 돈으로 바꾸실 거예요?","ro":"eotteon doneuro bakkusil geoyeyo?","en":"Which currency would you like?"},
-    {"who":"A","ko":"달러를 원으로 바꿔 주세요.","ro":"dalleoreul woneuro bakkwo juseyo.","en":"Dollars into won, please."},
-    {"who":"B","ko":"여권 주세요.","ro":"yeogwon juseyo.","en":"Your passport, please."}]},
-  {"hear":"여권 means passport. 외국인 means foreigner, and 외환 is the foreign exchange counter."},
-  {"tip":"ATMs marked Global or 외환 switch to English. Banks close at 4pm on weekdays and are shut at the weekend."},
-  {"try":[{"q":"Ask where the ATM is.","ko":"ATM이 어디예요?","ro":"atimi eodiyeyo?","en":"Where's the ATM?"}]}
+  {"table": {"head": ["Korean", "Sound", "Means"], "rows": [["환전하고 싶어요", "hwanjeonhago sipeoyo", "I'd like to change money"], ["ATM이 어디예요?", "atimi eodiyeyo?", "where's the ATM?"], ["현금을 찾고 싶어요", "hyeongeumeul chatgo sipeoyo", "I want to withdraw cash"], ["여권 주세요", "yeogwon juseyo", "your passport, please"], ["송금", "songgeum", "transfer"], ["수수료", "susuryo", "fee"]]}},
+  {"dlg": [{"who": "A", "ko": "환전하고 싶어요.", "ro": "hwanjeonhago sipeoyo.", "en": "I'd like to change money."}, {"who": "B", "ko": "어떤 돈으로 바꾸실 거예요?", "ro": "eotteon doneuro bakkusil geoyeyo?", "en": "Which currency would you like?"}, {"who": "A", "ko": "달러를 원으로 바꿔 주세요.", "ro": "dalleoreul woneuro bakkwo juseyo.", "en": "Dollars into won, please."}, {"who": "B", "ko": "여권 주세요.", "ro": "yeogwon juseyo.", "en": "Your passport, please."}]},
+  {"hear": "여권 means passport. 외국인 means foreigner, and 외환 is the foreign exchange counter."},
+  {"tip": "ATMs marked Global or 외환 switch to English. Banks close at 4pm on weekdays and are shut at the weekend."},
+  {"try": [{"q": "Ask where the ATM is.", "ko": "ATM이 어디예요?", "ro": "atimi eodiyeyo?", "en": "Where's the ATM?"}]}
  ]}
 ]}
