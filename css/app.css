@@ -600,3 +600,17 @@ body{background:#000}
 .say-lime svg{width:20px;height:20px}
 .say-lime:active{transform:scale(.92)}
 .pcard.top{gap:22px}
+
+/* palette: neutrals do the work, lime is the only accent.
+   Category cards separate by surface level, weight and label, never by hue. */
+.cat{background:var(--surface)}
+.cat-grid .cat:nth-child(3n+2){background:var(--surface-2)}
+.cat-grid .cat:nth-child(3n){background:var(--surface-3)}
+.cat .cname{font-weight:600;letter-spacing:-.2px;color:var(--text)}
+.cat .ccount{color:var(--text-2);font-weight:600;font-variant-numeric:tabular-nums}
+.cbar{background:rgba(255,255,255,.10)}
+.cbar i{background:var(--accent)}
+/* colour only where it means something */
+.grade.p{color:var(--coral)}
+.grade.r{color:var(--amber)}
+.grade.l{color:var(--accent)}

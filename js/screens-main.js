@@ -214,24 +214,9 @@ function catHue(name) {
   for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) % 9973;
   return CAT_HUES[h % CAT_HUES.length];
 }
-function catStyle(name) {
-  const hex = catHue(name), n = parseInt(hex.slice(1), 16);
-  let r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
-  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
-  let h = 0;
-  if (d) h = mx === r ? ((g - b) / d + (g < b ? 6 : 0)) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
-  h /= 6;
-  const light = (document.body.dataset.theme === 'light');
-  const S0 = light ? 0.68 : 0.62, L0 = light ? 0.90 : 0.20;
-  const hue2 = (p2, q2, t) => { if (t < 0) t += 1; if (t > 1) t -= 1;
-    if (t < 1 / 6) return p2 + (q2 - p2) * 6 * t;
-    if (t < 1 / 2) return q2;
-    if (t < 2 / 3) return p2 + (q2 - p2) * (2 / 3 - t) * 6;
-    return p2; };
-  const q = L0 < .5 ? L0 * (1 + S0) : L0 + S0 - L0 * S0, p2 = 2 * L0 - q;
-  const to = t => Math.round(255 * hue2(p2, q, t));
-  const bg = 'rgb(' + to(h + 1 / 3) + ',' + to(h) + ',' + to(h - 1 / 3) + ')';
-  return '--cat:' + hex + ';--cat-ink:' + hex + ';background:' + bg + ';box-shadow:inset 0 0 0 1px rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',.26)';
+function catStyle() {
+  /* no per-category hue: cards are told apart by surface level, weight and label */
+  return '';
 }
 
 /* ---------------- Word detail ---------------- */
