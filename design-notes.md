@@ -1,7 +1,7 @@
 # Kflash design notes (v2)
 
 Audience: teen girls into kdramas. Design is the moat. Playful, tactile,
-never Anki-sterile. Low-fi = grayscale structure only; Orange does branding.
+never Anki-sterile. Low-fi = grayscale structure only; Branding comes later, from the owner.
 
 ## The card stack (core loop, D section)
 
