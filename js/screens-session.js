@@ -40,14 +40,14 @@ function accepted(w, dir, input) {
 function buildQueue(mode, id) {
   const start = S.startRank || 0;
   if (mode === 'trial') {
-    const picks = W.filter(w => w.e && w.eko && w.en && w.en.length < 14 && !/^[pe]\./.test(w.p || '') && w.i > start + 20 && w.i < start + 400).slice(0, 2);
+    const picks = DEAL.filter(w => w.e && w.eko && w.en && w.en.length < 14 && !/^[pe]\./.test(w.p || '') && w.i > start + 20 && w.i < start + 400).slice(0, 2);
     return picks.map(w => w.i);
   }
   if (mode === 'single') return [Number(id)];
   const now = Date.now();
   const due = Object.entries(S.progress).filter(([, p]) => p.seen && p.due <= now && !p.learned).map(([i]) => +i);
-  const usable = w => w.eko && w.e && !/^[pe]\./.test(w.p || '');
-  const fresh = W.slice(start).filter(w => usable(w) && !S.progress[w.i]).slice(0, 40).map(w => w.i);
+  const usable = w => w.eko && w.e && !/^[pe]\./.test(w.p || '') && isDealable(w);
+  const fresh = DEAL.filter(w => w.i >= start && usable(w) && !S.progress[w.i]).slice(0, 40).map(w => w.i);
   const queue = [...due, ...fresh].slice(0, S.goal);
   return queue.length ? queue : fresh.slice(0, S.goal);
 }
@@ -115,6 +115,7 @@ route('session', {
     SESSION.idx = 0; SESSION.phase = 'ask'; SESSION.attempts = 0; SESSION.hints = [];
     SESSION.results = { learned: 0, review: 0, repeat: 0 };
     SESSION.started = Date.now();
+    SESSION.learnedBefore = learnedCount();
     SESSION.startCount = SESSION.queue.length;
     if (!SESSION.queue.length) {
       return `<div class="session" style="align-items:center;justify-content:center;padding:30px">
@@ -327,16 +328,23 @@ route('summary', {
     const r = SESSION.results;
     const mins = Math.max(1, Math.round((Date.now() - SESSION.started) / 60000));
     const trial = SESSION.mode === 'trial';
+    const gained = Math.max(0, learnedCount() - (SESSION.learnedBefore || 0));
     return `<div class="sum-hero">
         <div class="sum-badge">${I.check}</div>
         <h1 class="large-title" style="font-size:28px">${trial ? 'That’s the loop' : 'Session done'}</h1>
-        <p class="sub">${trial ? 'Two cards down. Kflash does this with 5,000.' : `${SESSION.startCount} cards in ${mins} minute${mins > 1 ? 's' : ''}.`}</p>
+        <p class="sub">${trial ? 'Two cards down. k-flash does this with 5,000.' : `${SESSION.startCount} cards in ${mins} minute${mins > 1 ? 's' : ''}.`}</p>
       </div>
+      ${trial ? '' : `<div class="sum-gain">
+        <div class="sum-gain-num">+${fmt(gained)}</div>
+        <div class="sum-gain-label">words moved into the ladder</div>
+      </div>`}
       <div class="sum-stats">
-        <div class="sum-stat"><span class="n accent">${r.learned}</span><span class="l">Learned</span></div>
-        <div class="sum-stat"><span class="n" style="color:var(--review)">${r.review}</span><span class="l">Review</span></div>
-        <div class="sum-stat"><span class="n" style="color:var(--repeat)">${r.repeat}</span><span class="l">Repeat</span></div>
+        <div class="sum-stat"><span class="n accent">${r.learned}</span><span class="l">ㅋㅋㅋ learned</span></div>
+        <div class="sum-stat"><span class="n" style="color:var(--review)">${r.review}</span><span class="l">ㅋㅋ review</span></div>
+        <div class="sum-stat"><span class="n" style="color:var(--repeat)">${r.repeat}</span><span class="l">ㅋ repeat</span></div>
       </div>
+      <div class="section-label"><span class="caption">Your place in the language</span></div>
+      ${ladderHTML({ small: true })}
       <div class="card" style="margin-top:16px;display:flex;align-items:center;gap:14px">
         <span class="row-icon" style="background:var(--accent-wash);color:var(--accent)">${I.flame}</span>
         <div style="flex:1"><div class="headline">${S.streak.count} day streak</div>

@@ -3,9 +3,17 @@
 
 const W = window.KFLASH_WORDS;
 const BY_ID = new Map(W.map(w => [w.i, w]));
+/* entries flagged as duplicates or variants keep their detail page and stay
+   searchable, but they are never dealt as new cards and do not count in a topic */
+const isVariant = w => !!(w && (w.dup || w.var || w.dupOf || w.varOf));
+const isDealable = w => !isVariant(w);
+const isGrammarWord = w => w.c === 'Grammar & Particles';
+const dealRank = w => (isGrammarWord(w) ? 1000000 : 0) + w.i;
+const DEAL = W.filter(isDealable).slice().sort((a, b) => dealRank(a) - dealRank(b));
+
 const CATS = (() => {
   const m = new Map();
-  W.forEach(w => m.set(w.c, (m.get(w.c) || 0) + 1));
+  W.forEach(w => { if (!isVariant(w)) m.set(w.c, (m.get(w.c) || 0) + 1); });
   return [...m.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
 })();
 
@@ -35,13 +43,24 @@ const DEFAULT_STATE = {
   fav: [],               // ids
   streak: { count: 0, last: null },
   days: {},              // dateKey -> cards graded
-  letters: [],           // seen hangul letters
+  letters: [],           // letters opened at least once
+  letterLearned: {},     // letter -> true once the learner marks it learned
   created: todayKey(),
 };
 
 const ONB_VERSION = 2;
 
 let S = load();
+const LETTER_TOTAL = 40;
+function lettersLearnedCount() { return Object.keys(S.letterLearned || {}).length; }
+function isLetterLearned(l) { return !!(S.letterLearned && S.letterLearned[l]); }
+function toggleLetter(l) {
+  S.letterLearned = S.letterLearned || {};
+  if (S.letterLearned[l]) delete S.letterLearned[l]; else S.letterLearned[l] = true;
+  save();
+  return !!S.letterLearned[l];
+}
+
 function load() {
   try {
     const raw = localStorage.getItem('kflash.v1');
@@ -83,6 +102,8 @@ function seedDemo(st) {
   st.days[todayKey()] = 6;
   st.streak = { count: 12, last: todayKey() };
   st.letters = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅏ', 'ㅓ', 'ㅗ'];
+  st.letterLearned = {};
+  ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ'].forEach(l => { st.letterLearned[l] = true; });
   st.fav = W.slice(0, 6).map(w => w.i);
   st.demo = true;
   return st;
@@ -112,7 +133,7 @@ function bumpStreak() {
   S.streak.last = k;
 }
 function catProgress(name) {
-  const words = W.filter(w => w.c === name);
+  const words = W.filter(w => w.c === name && !isVariant(w));
   const done = words.filter(w => (S.progress[w.i] || {}).learned).length;
   return { done, total: words.length, pct: words.length ? done / words.length : 0 };
 }

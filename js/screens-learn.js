@@ -48,11 +48,11 @@ route('learn', {
       <div class="card" data-hangul style="cursor:pointer">
         <div style="display:flex;align-items:center;gap:14px">
           <span class="row-icon" style="width:44px;height:44px;font-family:var(--font-kr);font-size:22px;background:var(--accent-wash);color:var(--accent)">ㄱ</span>
-          <div style="flex:1"><div class="headline">Hangul guide</div><div class="foot">40 letters · sounds · tracing</div></div>
+          <div style="flex:1"><div class="headline">Hangul guide</div><div class="foot">${lettersLearnedCount()} of ${LETTER_TOTAL} letters learned</div></div>
           <span class="chev">${I.chev}</span>
         </div>
         <div class="bar-track" style="margin-top:14px"><i style="width:${Math.round(seen / 40 * 100)}%"></i></div>
-        <div class="foot" style="margin-top:8px">${seen} of 40 letters seen</div>
+        <div class="foot" style="margin-top:8px">${lettersLearnedCount()} of ${LETTER_TOTAL} letters learned</div>
       </div>
       <div class="card" data-grammar style="cursor:pointer;margin-top:12px">
         <div style="display:flex;align-items:center;gap:14px">
@@ -84,14 +84,18 @@ route('hangul', {
   html() {
     return `${navBar({ backTo: true })}
       <h1 class="large-title" style="font-size:28px;line-height:34px;margin-bottom:4px">Hangul</h1>
-      <p class="sub" style="margin-bottom:18px">40 letters. Tap any to hear it and trace it.</p>
+      <p class="sub" style="margin-bottom:14px">40 letters. Tap any to hear it and trace it.</p>
+      <div class="learn-progress">
+        <div class="lp-top"><span class="lp-count">${lettersLearnedCount()} of ${LETTER_TOTAL} letters learned</span><span class="lp-pct">${Math.round(lettersLearnedCount() / LETTER_TOTAL * 100)}%</span></div>
+        <div class="bar-track"><i style="width:${Math.round(lettersLearnedCount() / LETTER_TOTAL * 100)}%"></i></div>
+      </div>
       <div class="section-label" style="padding-top:4px"><span class="caption">Consonants · 19</span></div>
       <div class="hangul-grid" id="cons">
-        ${CONSONANTS.map(([l, r], i) => `<button class="hg ${S.letters.includes(l) ? 'seen' : ''}" data-l="${l}"><span class="l">${l}</span><span class="n">${r}</span></button>`).join('')}
+        ${CONSONANTS.map(([l, r], i) => `<button class="hg ${isLetterLearned(l) ? 'learned' : S.letters.includes(l) ? 'seen' : ''}" data-l="${l}"><span class="l">${l}</span><span class="n">${r}</span>${isLetterLearned(l) ? `<span class="hg-check">${I.check}</span>` : ''}</button>`).join('')}
       </div>
       <div class="section-label"><span class="caption">Vowels · 21</span></div>
       <div class="hangul-grid">
-        ${VOWELS.map(([l, r]) => `<button class="hg ${S.letters.includes(l) ? 'seen' : ''}" data-l="${l}"><span class="l">${l}</span><span class="n">${r}</span></button>`).join('')}
+        ${VOWELS.map(([l, r]) => `<button class="hg ${isLetterLearned(l) ? 'learned' : S.letters.includes(l) ? 'seen' : ''}" data-l="${l}"><span class="l">${l}</span><span class="n">${r}</span>${isLetterLearned(l) ? `<span class="hg-check">${I.check}</span>` : ''}</button>`).join('')}
       </div>
       <div class="section-label"><span class="caption">Batchim · final sounds</span></div>
       <div class="list">
@@ -126,7 +130,7 @@ route('letter', {
       </div>
       <div style="display:flex;gap:10px;margin-top:14px">
         <button class="btn" data-clear>Clear</button>
-        <button class="btn primary" data-done>Mark as learned</button>
+        <button class="btn ${isLetterLearned(it.l) ? '' : 'primary'}" data-done>${isLetterLearned(it.l) ? 'Learned · tap to unmark' : 'Mark as learned'}</button>
       </div>
       <p class="foot" style="text-align:center;margin-top:12px">Trace the letter with your finger or cursor.</p>`;
   },
@@ -145,7 +149,10 @@ route('letter', {
     $('[data-clear]', root).addEventListener('click', () => { ctx.clearRect(0, 0, cv.width, cv.height); strokes = 0; });
     $('[data-done]', root).addEventListener('click', () => {
       if (!S.letters.includes(l)) S.letters.push(l);
-      save(); haptic(10); toast('Letter saved'); setTimeout(() => back(), 350);
+      const on = toggleLetter(l);
+      haptic(10);
+      toast(on ? 'Letter learned' : 'Marked as not learned');
+      go('letter', { l }, { push: false });
     });
   },
 });

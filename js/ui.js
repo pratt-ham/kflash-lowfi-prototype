@@ -128,6 +128,34 @@ function voiceSheet() {
     },
   });
 }
+/* shared number formatting: one definition, visible to every screen file */
+function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
+
+/* ---------- the rank ladder: one component, Today and the summary both use it ---------- */
+const RANKS = [100, 500, 1000, 2000, 4983];
+function rankStats(n) {
+  const rows = W.filter(w => w.i <= n);
+  const done = rows.filter(w => S.progress[w.i] && S.progress[w.i].learned).length;
+  return { total: rows.length, done };
+}
+function ladderHTML(opts) {
+  const small = !!(opts && opts.small);
+  return `<div class="ladder${small ? ' small' : ''}">${RANKS.map((n, i) => {
+    const st = rankStats(n);
+    const pct = st.total ? st.done / st.total : 0;
+    const complete = st.total > 0 && st.done >= st.total;
+    const now = !complete && RANKS.slice(0, i).every(m => { const r = rankStats(m); return r.done >= r.total; });
+    return `<div class="rung ${complete ? 'done' : ''} ${now ? 'now' : ''}" data-rank="${n}">
+      <span class="rung-node"></span>
+      <div class="rung-top">
+        <span class="rung-label">Top ${fmt(n)}${n >= W.length ? ' words' : ''}</span>
+        <span class="rung-count">${fmt(st.done)}<i> / ${fmt(st.total)}</i></span>
+      </div>
+      <div class="rung-bar"><i style="width:${Math.round(pct * 100)}%"></i></div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
 /* ---------- bundled word audio ----------
    One neural-voice file per word id under assets/audio/{id}.mp3. Created on the
    first tap, cached after that, never preloaded. Device speechSynthesis is the

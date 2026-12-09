@@ -1,7 +1,6 @@
 /* Kflash - Today, Deck, Search, Category, Word, Progress, You */
 
 const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-const fmt = n => n.toLocaleString('en-US');
 
 function last7() {
   const out = [];
@@ -21,7 +20,6 @@ function wordRow(w) {
   </div>`;
 }
 
-const RANKS = [100, 500, 1000, 2000, 4983];
 const BANDS = [[1, 100], [101, 500], [501, 1000], [1001, 2000], [2001, 4983]];
 const bandOf = n => BANDS.find(b => n >= b[0] && n <= b[1]) || BANDS[BANDS.length - 1];
 function bandStats(b) {
@@ -84,33 +82,13 @@ route('today', {
       </div>
 
       <div class="section-label"><span class="caption">Your place in the language</span><button class="more" data-tab="deck">Deck</button></div>
-      <div class="ladder">
-        ${RANKS.map((n, i) => {
-          const rows = W.filter(w => w.i <= n);
-          const total = rows.length;
-          const done = rows.filter(w => S.progress[w.i] && S.progress[w.i].learned).length;
-          const pct = total ? done / total : 0;
-          const complete = done >= total && total > 0;
-          const now = !complete && RANKS.slice(0, i).every(m => {
-            const r = W.filter(w => w.i <= m);
-            return r.filter(w => S.progress[w.i] && S.progress[w.i].learned).length >= r.length;
-          });
-          return `<div class="rung ${complete ? 'done' : ''} ${now ? 'now' : ''}" data-rank="${n}">
-            <span class="rung-node"></span>
-            <div class="rung-top">
-              <span class="rung-label">Top ${fmt(n)}${n >= W.length ? ' words' : ''}</span>
-              <span class="rung-count">${fmt(done)}<i> / ${fmt(total)}</i></span>
-            </div>
-            <div class="rung-bar"><i style="width:${Math.round(pct * 100)}%"></i></div>
-          </div>`;
-        }).join('')}
-      </div>
+      ${ladderHTML()}
 
       <div class="section-label"><span class="caption">Learn</span><button class="more" data-tab="learn">Open</button></div>
       <div class="list">
         <div class="row" data-hangul>
           <span class="row-icon" style="font-family:var(--font-kr);font-size:17px">ㄱ</span>
-          <div class="grow"><div class="row-title">Hangul guide</div><div class="row-sub">${S.letters.length} of 40 letters seen</div></div>
+          <div class="grow"><div class="row-title">Hangul guide</div><div class="row-sub">${lettersLearnedCount()} of ${LETTER_TOTAL} letters learned</div></div>
           <span class="chev">${I.chev}</span>
         </div>
         <div class="row" data-grammar>
@@ -358,6 +336,14 @@ route('progress', {
         </div>
       </div>
 
+      <div class="card" style="margin-top:12px;display:flex;align-items:center;gap:14px">
+        <div style="flex:1">
+          <div class="row-title" style="font-size:17px;font-weight:600">Hangul</div>
+          <div class="foot">${lettersLearnedCount()} of ${LETTER_TOTAL} letters learned · words stay the headline</div>
+        </div>
+        <div style="width:84px"><div class="bar-track" style="height:4px"><i style="width:${Math.round(lettersLearnedCount() / LETTER_TOTAL * 100)}%"></i></div></div>
+      </div>
+
       <div class="section-label"><span class="caption">Your map of the language</span><span class="more">${fmt(learned)} of ${fmt(total)}</span></div>
       <div class="rankmap-wrap"><canvas id="rankmap" class="rankmap"></canvas></div>
       <p class="foot" style="margin:8px 0 4px">Every word in rank order, first to last. Lime is learned, faint lime is seen, dark is untouched.</p>
@@ -414,7 +400,7 @@ route('you', {
       <div class="list">
         <div class="row" data-plan>
           <span class="row-icon">${I.bolt}</span>
-          <div class="grow"><div class="row-title"><span class="wm">Kflash</span> Pro</div><div class="row-sub">${S.plan === 'pro' ? 'Yearly · renews Dec 2027' : 'Not subscribed'}</div></div>
+          <div class="grow"><div class="row-title"><span class="wm">k-flash</span> pro</div><div class="row-sub">${S.plan === 'pro' ? 'Yearly · renews Dec 2027' : 'Not subscribed'}</div></div>
           <span class="pill ${S.plan === 'pro' ? 'lime' : ''}">${S.plan === 'pro' ? 'Active' : 'None'}</span>
         </div>
       </div>
@@ -442,7 +428,7 @@ route('you', {
       <div class="section-label"><span class="caption">Data</span></div>
       <div class="list">
         <div class="row" data-reset><span class="row-icon">${I.x}</span><div class="grow"><div class="row-title" style="color:var(--repeat)">Reset progress</div></div></div>
-        <div class="row" data-about><span class="row-icon">ㅋ</span><div class="grow"><div class="row-title">About <span class="wm">Kflash</span></div></div><span class="foot">1.0 (prototype)</span><span class="chev">${I.chev}</span></div>
+        <div class="row" data-about><span class="row-icon">ㅋ</span><div class="grow"><div class="row-title">About <span class="wm">k-flash</span></div></div><span class="foot">1.0 (prototype)</span><span class="chev">${I.chev}</span></div>
       </div>
       ${tabbar('you')}`;
   },
@@ -455,8 +441,8 @@ route('you', {
     $('[data-replay]', root).addEventListener('click', () => { S.onboarded = false; save(); HISTORY.length = 0; go('welcome', {}, { push: false }); });
     $('[data-reminders]', root).addEventListener('click', () => { S.notif = !S.notif; save(); toast(S.notif ? 'Reminders on for 8:00 PM' : 'Reminders off'); go('you', {}, { push: false }); });
     $('[data-about]', root).addEventListener('click', () => sheet(`<div style="text-align:center;padding:10px 0 4px">
-        <div class="appicon" style="margin:0 auto"><img src="assets/icon.svg" alt="Kflash icon"></div>
-        <h2 class="title2 wm" style="margin-top:14px;font-size:24px">Kflash</h2>
+        <div class="appicon" style="margin:0 auto"><img src="assets/icon.svg" alt="k-flash icon"></div>
+        <h2 class="title2 wm" style="margin-top:14px;font-size:24px">k-flash</h2>
         <p class="foot" style="margin-top:6px">Korean vocabulary, one card at a time.<br>4,983 words, 21 categories.</p>
         <p class="foot" style="margin-top:14px">Interactive prototype. Payments and accounts are simulated; nothing is charged and no personal data is collected.</p>
       </div>`));

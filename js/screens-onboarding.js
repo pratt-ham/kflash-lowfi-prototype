@@ -6,8 +6,8 @@ route('splash', {
   cls: 'no-pad',
   html: () => `<div class="splash" id="splash">
       <div class="logo-mark">
-        <img class="mark" src="assets/icon.svg" alt="Kflash">
-        <div class="word">Kflash</div>
+        <img class="mark" src="assets/icon.svg" alt="k-flash">
+        <div class="word">k-flash</div>
       </div>
     </div>`,
   mount: () => {
@@ -41,7 +41,7 @@ const WELCOME = [
   },
   {
     title: 'A few minutes<br>a day.',
-    sub: 'Kflash keeps the queue. You keep the streak. The ring fills, the deck thins out.',
+    sub: 'k-flash keeps the queue. You keep the streak. The ring fills, the deck thins out.',
     art: () => `<div class="onb-ring">${ring(0.68, 168, 12, '68%', 'of today')}</div>`,
   },
 ];
@@ -49,7 +49,7 @@ const WELCOME = [
 route('welcome', {
   cls: 'no-pad',
   html: () => `<div class="onb">
-      <div class="onb-top"><span class="brandmark"><span class="kk">ㅋ</span> Kflash</span>
+      <div class="onb-top"><span class="brandmark"><span class="kk">ㅋ</span> <span class="wm">k-flash</span></span>
         <button class="btn ghost" style="width:auto;height:36px;font-size:15px" data-skip>Skip</button></div>
       <div class="onb-pages">
         ${WELCOME.map((p, i) => `<div class="onb-page ${i === 0 ? 'on' : ''}" data-page="${i}">
@@ -180,7 +180,7 @@ route('reminders', {
     $('[data-on]', root).addEventListener('click', () => {
       // iOS system permission sheet
       sheet(`<div class="sysalert">
-          <div class="sysalert-body"><h3>“Kflash” Would Like to Send You Notifications</h3>
+          <div class="sysalert-body"><h3>“k-flash” Would Like to Send You Notifications</h3>
           <p>Notifications may include alerts, sounds and icon badges. These can be configured in Settings.</p></div>
           <div class="sysalert-actions">
             <button class="sa" data-dont>Don’t Allow</button>
@@ -234,7 +234,7 @@ route('paywall', {
       </div>
       <div class="pw-hero">
         <div class="appicon"><img src="assets/icon.svg" alt="Kflash icon"></div>
-        <h1 class="large-title wm" style="font-size:30px;line-height:36px;text-align:center">Kflash Pro</h1>
+        <h1 class="large-title wm" style="font-size:30px;line-height:36px;text-align:center">k-flash pro</h1>
         <p class="sub" style="text-align:center;max-width:290px">All 5,000 words, every deck, offline audio and the full Hangul course.</p>
       </div>
       <div class="pw-plans" id="plans">
@@ -267,7 +267,7 @@ route('paywall', {
       $('#buybtn', root).textContent = plan === 'year' ? 'Start 3-day free trial' : 'Subscribe for $13 a month';
       haptic(6);
     }));
-    $('[data-close]', root).addEventListener('click', () => toast('Kflash needs a plan to start'));
+    $('[data-close]', root).addEventListener('click', () => toast('k-flash needs a plan to start'));
     $('[data-restore]', root).addEventListener('click', () => toast('Nothing to restore in this prototype'));
     $$('[data-terms]', root).forEach(b => b.addEventListener('click', () => toast('Legal pages open in the real app')));
     $('[data-buy]', root).addEventListener('click', () => {
