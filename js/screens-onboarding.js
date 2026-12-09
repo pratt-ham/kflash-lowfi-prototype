@@ -33,8 +33,8 @@ function onbCardArt() {
 
 function onbLadderArt() {
   return `<div class="onb-live">
-      <div class="onb-ring-live">${ring(0.42, 132, 12, '', '')}</div>
-      <div class="onb-ladder">${ladderHTML({ preview: 0.42 })}</div>
+      <div class="onb-ring-live">${ring(0.42, 116, 11, '', '')}</div>
+      <div class="onb-ladder">${ladderHTML({ preview: 0.42, n: 3 })}</div>
     </div>`;
 }
 
@@ -47,6 +47,15 @@ function onbPileArt() {
   }).join('');
   return `<div class="onb-live onb-pile-live">
       ${deckPile(`<div class="onb-pile-face"><div class="cat-grid">${tiles}</div></div>`, { cls: 'onb-pile' })}
+    </div>`;
+}
+
+function onbPage(i) {
+  const p = WELCOME[i];
+  return `<div class="onb-page on" data-page="${i}">
+      <div class="onb-art">${p.art()}</div>
+      <h1 class="large-title">${p.title}</h1>
+      <p class="sub">${p.sub}</p>
     </div>`;
 }
 
@@ -73,19 +82,14 @@ route('welcome', {
   html: () => `<div class="onb">
       <div class="onb-top">${brandLockup(28)}
         <button class="btn ghost" style="width:auto;height:36px;font-size:15px" data-skip>Skip</button></div>
-      <div class="onb-pages">
-        ${WELCOME.map((p, i) => `<div class="onb-page ${i === 0 ? 'on' : ''}" data-page="${i}">
-            <div class="onb-art">${p.art()}</div>
-            <h1 class="large-title" style="font-size:31px;line-height:37px">${p.title}</h1>
-            <p class="sub" style="font-size:16px;line-height:23px">${p.sub}</p>
-          </div>`).join('')}
-      </div>
+      <div class="onb-pages"><div class="onb-stage" id="onbstage">${onbPage(0)}</div></div>
       <div class="dots">${WELCOME.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>
       <button class="btn primary" data-next>Continue</button>
     </div>`,
   mount(root) {
-    const demo = $('#onbdemo', root);
-    if (demo) {
+    function bindDemo() {
+      const demo = $('#onbdemo', root);
+      if (!demo) return;
       let dragging = false, sx = 0;
       demo.addEventListener('pointerdown', e => {
         if (e.target.closest('input,button')) return;
@@ -108,15 +112,28 @@ route('welcome', {
       demo.addEventListener('pointerup', release);
       demo.addEventListener('pointercancel', release);
     }
-    const pages = $$('.onb-page', root);
+    bindDemo();
+    requestAnimationFrame(fitArt);
+    const stage = $('#onbstage', root);
+    function fitArt() {
+      $$('.onb-art', root).forEach(art => {
+        const live = $('.onb-live', art);
+        if (!live) return;
+        live.style.transform = 'none';
+        const nat = live.getBoundingClientRect().height;
+        const avail = art.clientHeight;
+        if (nat > avail + 1) live.style.transform = `scale(${Math.max(0.5, avail / nat).toFixed(4)})`;
+      });
+    }
+    addEventListener('resize', fitArt);
     const dots = $$('.dots i', root);
     const btn = $('[data-next]', root);
     const show = i => {
       ONB.page = i;
-      pages.forEach((p, k) => {
-        p.classList.toggle('on', k === i);
-        p.classList.toggle('left', k < i);
-      });
+      stage.innerHTML = onbPage(i);
+      stage.classList.remove('swap'); void stage.offsetWidth; stage.classList.add('swap');
+      bindDemo();
+      requestAnimationFrame(fitArt);
       dots.forEach((d, k) => d.classList.toggle('on', k === i));
       btn.textContent = i === WELCOME.length - 1 ? 'Get started' : 'Continue';
       haptic(6);

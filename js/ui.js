@@ -184,7 +184,8 @@ function rankStats(n) {
 function ladderHTML(opts) {
   const small = !!(opts && opts.small);
   const preview = opts && typeof opts.preview === 'number' ? opts.preview : null;
-  return `<div class="ladder${small ? ' small' : ''}">${RANKS.map((n, i) => {
+  const rows = opts && opts.n ? RANKS.slice(0, opts.n) : RANKS;
+  return `<div class="ladder${small ? ' small' : ''}">${rows.map((n, i) => {
     const st = rankStats(n);
     let pct = st.total ? st.done / st.total : 0;
     if (preview !== null) pct = i === 0 ? preview : Math.max(0, preview - i * 0.18);
