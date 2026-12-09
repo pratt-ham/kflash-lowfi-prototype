@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8">
+<style>
+ html,body{margin:0;background:#0A0A0A;width:1200px;height:760px;overflow:hidden;
+   display:grid;place-items:center;color:#89FF00}
+ .stack{text-align:center}
+ .big{font-size:150px;line-height:1;letter-spacing:-.045em;display:flex;align-items:baseline;justify-content:center;gap:.02em}
+ .pro{font-size:40px;letter-spacing:-.02em;margin-top:26px;opacity:.92;display:flex;align-items:baseline;justify-content:center;gap:.05em}
+ .dash{display:inline-block;height:.085em;border-radius:.05em;background:#89FF00;vertical-align:baseline;transform:translateY(-.19em)}
+</style>
+<div class="stack">
+  <div class="big" id="big"></div>
+  <div class="pro" id="pro"></div>
+</div>
+<script>
+const V = new URLSearchParams(location.search).get('v') || '1';
+const cfg = {
+  '1': {fam:'Fredoka', w:600, dash:46},
+  '2': {fam:'Nunito', w:800, dash:52},
+  '3': {fam:'Bricolage Grotesque', w:800, dash:44},
+  '4': {fam:'Outfit', w:700, dash:48},
+}[V];
+const dash = w => `<span class="dash" style="width:${w}px"></span>`;
+document.getElementById('big').style.cssText += `font-family:"${cfg.fam}";font-weight:${cfg.w}`;
+document.getElementById('pro').style.cssText += `font-family:"${cfg.fam}";font-weight:${cfg.w}`;
+document.getElementById('big').innerHTML = `k${dash(cfg.dash)}flash`;
+document.getElementById('pro').innerHTML = `k${dash(Math.round(cfg.dash*0.34))}flash pro`;
+</script>

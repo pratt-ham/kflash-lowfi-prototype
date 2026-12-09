@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8">
+<style>
+ html,body{margin:0;width:1024px;height:1024px;overflow:hidden;background:#89FF00}
+ #c{position:relative;width:1024px;height:1024px;overflow:hidden}
+ .bg{position:absolute;inset:0}
+ .lime{background:#89FF00}.ink{background:#0A0A0A}
+ svg{position:absolute;inset:0;width:1024px;height:1024px}
+ .tile{position:absolute;left:512px;top:512px;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:158px;background:#0A0A0A}
+</style>
+<div id="c"></div>
+<script>
+const P = "M258 207H810V817H686V574H214V450H686V331H258Z";
+const V = new URLSearchParams(location.search).get('v') || 'a';
+const glyph = (fill, extra='') => `<path d="${P}" fill="${fill}" ${extra}/>`;
+const c = document.getElementById('c');
+if (V === 'a') c.innerHTML = `<div class="bg lime"></div><svg viewBox="0 0 1024 1024">${glyph('#0A0A0A')}</svg>`;
+if (V === 'b') c.innerHTML = `<div class="bg ink"></div><svg viewBox="0 0 1024 1024">${glyph('#89FF00')}</svg>`;
+if (V === 'c') c.innerHTML = `<div class="bg lime"></div><div class="tile"></div>
+  <svg viewBox="0 0 1024 1024"><g transform="translate(512,512) scale(.72) translate(-514,-512)">${glyph('#89FF00')}</g></svg>`;
+if (V === 'd') c.innerHTML = `<div class="bg lime"></div><svg viewBox="0 0 1024 1024"><g transform="translate(92,0)">
+  <rect x="30" y="450" width="58" height="124" fill="#0A0A0A"/>
+  <rect x="122" y="450" width="58" height="124" fill="#0A0A0A"/>
+  <path d="${P}" fill="#0A0A0A"/></g></svg>`;
+</script>
