@@ -368,7 +368,7 @@
 ### C16 — Word detail
 - Purpose: Everything we know about a word.
 - Components: Card with emoji, hangul, romanization, IPA, English, audio button; example card; status row; report row.
-- Data: All word fields. Audio: TTS (AVSpeechSynthesizer ko-KR) or bundled mp3 (decision for Orange).
+- Data: All word fields. Audio: TTS (AVSpeechSynthesizer ko-KR) or bundled mp3 (decision for the build).
 - Leads to: C13, C17, C19, C22, B1, C1, D1, E1, F1
 
 ### C17 — Word detail: audio playing
@@ -789,7 +789,7 @@
 ## H. Learn: Hangul & grammar
 
 ### H1 — Learn home
-- Purpose: Learn hub. The owner wants the Hangul guide and grammar tips comprehensive for Orange; the guide becomes a Write It! Korean-like tracing interface in the real build.
+- Purpose: Learn hub. The owner wants the Hangul guide and grammar tips comprehensive for the build; the guide becomes a Write It! Korean-like tracing interface in the real build.
 - Components: Two progress cards + note.
 - Data: learnProgress{lettersSeen[], topicsRead[]}.
 - Leads to: H2, H8, B1, C1, D1, E1, F1
