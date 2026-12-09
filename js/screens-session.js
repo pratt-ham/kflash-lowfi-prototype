@@ -42,7 +42,7 @@ function buildQueue(mode, id) {
   const start = S.startRank || 0;
   if (mode === 'single') return [Number(id)];
   /* due first, oldest interval first, graduated cards included; new cards fill the rest */
-  const due = dueIds();
+  const due = dueToday();
   const usable = w => w.eko && !/^[pe]\./.test(w.p || '') && playable(w);
   const fresh = DEAL.filter(w => w.i >= start && usable(w) && !S.progress[w.i]).slice(0, 40).map(w => w.i);
   /* every due card gets served, then new words fill what is left of the goal */
@@ -78,7 +78,6 @@ function cardHTML(w, dir, count) {
     return `
     <div class="card-body">
       <div class="eyebrow" style="margin-bottom:14px">Grammar</div>
-      ${emojiHTML(w, 64)}
       <div class="hangul" ${hangulStyle(w.h)}>${esc(w.h)}</div>
       <div class="rom-line"><span class="rom">${esc(w.r || '')}</span><button class="say-lime" data-say="${esc(w.h)}" data-id="${w.i}" aria-label="Play pronunciation">${I.speaker}</button></div>
       <div class="card-meta">${esc(w.c)}</div>
@@ -96,7 +95,7 @@ function cardHTML(w, dir, count) {
     <div class="card-body">
     
     <span class="rank-chip">#${fmt(w.i)}</span>
-    ${emojiHTML(w, 64)}
+
     ${isKr2En
       ? `<div class="hangul" ${hangulStyle(w.h)}>${esc(w.h)}</div>
          <div class="rom-line"><span class="rom">${esc(w.r || '')}</span><button class="say-lime" data-say="${esc(w.h)}" data-id="${w.i}" aria-label="Play pronunciation">${I.speaker}</button></div>

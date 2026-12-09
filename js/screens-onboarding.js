@@ -349,7 +349,10 @@ route('paywall', {
       $('#buybtn', root).textContent = plan === 'year' ? 'Subscribe · $99 a year' : 'Subscribe · $13 a month';
       haptic(6);
     }));
-    $('[data-close]', root).addEventListener('click', () => toast('k-flash needs a plan to start'));
+    /* both exits do the same thing: close and leave the app usable */
+    $('[data-close]', root).addEventListener('click', () => {
+      S.onboarded = true; S.onbVersion = ONB_VERSION; save(); go('today', {}, { push: false });
+    });
     $('[data-notnow]', root).addEventListener('click', () => {
       S.onboarded = true; S.onbVersion = ONB_VERSION; save(); go('today', {}, { push: false });
     });

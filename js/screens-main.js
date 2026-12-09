@@ -34,7 +34,7 @@ function bandHeader(b) {
   return `<div class="band"><span class="band-range">${fmt(b[0])}–${fmt(b[1])}</span><span class="band-count">${fmt(st.done)} / ${fmt(st.total)} learned</span></div>`;
 }
 
-/* Every long list pages as you scroll, so the whole 4,983 deck is reachable:
+/* Every long list pages as you scroll, so the whole deck is reachable:
    the first 40 rows are in the DOM, the next 40 arrive a screen before you
    need them. One helper, so the deck, a topic, a filtered list and search all
    behave the same way. */
@@ -150,10 +150,6 @@ route('today', {
         <div class="hero-right">${ring(pct, 118, 11, fmt(done), 'of ' + fmt(goal))}</div>
       </div>
 
-      ${S.hintSeen ? '' : `<div class="install-hint" data-hint>
-        <span>Add k-flash to your home screen: Share, then Add to Home Screen.</span>
-        <button data-hint-close aria-label="Dismiss">✕</button>
-      </div>`}
       <div class="weekstrip">
         ${wk.map(d => `<div class="wd ${d.today ? 'now' : ''}">
             <span class="wl">${d.label}</span>
@@ -187,8 +183,6 @@ route('today', {
   mount(root) {
     const startBtn = $('[data-start]', root);
     if (startBtn) startBtn.addEventListener('click', () => go('session', { mode: 'daily' }));
-    const hc = $('[data-hint-close]', root);
-    if (hc) hc.addEventListener('click', () => { S.hintSeen = true; save(); go('today', {}, { push: false }); });
     const rev = $('[data-review]', root); if (rev) rev.addEventListener('click', () => go('session', { mode: 'daily' }));
     const brw = $('[data-browse]', root); if (brw) brw.addEventListener('click', () => go('deck'));
     $('[data-streak]', root).addEventListener('click', () => go('progress'));
@@ -226,6 +220,7 @@ route('deck', {
         <div class="section-label"><span class="caption" id="listlabel">${bandLabel(start)}</span></div>
         <div class="chips" id="jump" style="margin:0 0 12px">
           ${BAND_STARTS.map((b, i) => `<button class="chip ${b === start ? 'on' : ''}" data-jump="${b}">Top ${fmt(RANKS[i])}${RANKS[i] >= W.length ? ' words' : ''}</button>`).join('')}
+          <button class="chip ${start === WORD_TOTAL - 500 ? 'on' : ''}" data-jump="${WORD_TOTAL - 500}">Last 500</button>
         </div>
         <div class="list" id="wordlist"></div>
       </div>
@@ -257,6 +252,9 @@ route('deck', {
       haptic(6);
     }));
     pageList($('#wordlist', root), DEAL.slice(from), { bands: true });
+    /* the chip for the band you opened is the one you can see */
+    const onChip = $('#jump .chip.on', root);
+    if (onChip && onChip.parentElement) onChip.parentElement.scrollLeft = Math.max(0, onChip.offsetLeft - 16);
     /* a rank is one tap away, not 123 taps of Show more */
     $$('[data-jump]', root).forEach(chip => chip.addEventListener('click', () => {
       from = +chip.dataset.jump;
@@ -427,7 +425,7 @@ route('progress', {
   html() {
     const learned = learnedCount(), seen = seenCount();
     const days = Object.keys(S.days).length;
-    const total = W.length;
+    const total = WORD_TOTAL;
     const cells = [];
     const weeks = 10;
     for (let i = weeks * 7 - 1; i >= 0; i--) {

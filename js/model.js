@@ -160,12 +160,18 @@ function dueIds() {
     .sort((a, b) => a[1].due - b[1].due)
     .map(([i]) => +i);
 }
-function dueCount() { return dueIds().length; }
-/* what is due before the end of today, whether or not it is due this minute */
-function dueTodayCount() {
+/* One definition of "due today" for the whole app: every card whose interval
+   comes round before midnight, whether or not it is due this minute. Today's
+   hero, Progress and the session queue all count the same set. */
+function dueToday() {
   const end = new Date(); end.setHours(23, 59, 59, 999);
-  return Object.values(S.progress).filter(p => p.seen > 0 && p.due <= end.getTime()).length;
+  return Object.entries(S.progress)
+    .filter(([i, p]) => p.seen > 0 && p.due <= end.getTime() && playable(BY_ID.get(+i)))
+    .sort((a, b) => a[1].due - b[1].due)
+    .map(([i]) => +i);
 }
+function dueTodayCount() { return dueToday().length; }
+function dueCount() { return dueTodayCount(); }
 function applyGrade(id, kind) {
   const st = wordState(id);
   st.seen = (st.seen || 0) + 1;
