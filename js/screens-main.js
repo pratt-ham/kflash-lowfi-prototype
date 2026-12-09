@@ -417,7 +417,7 @@ route('progress', {
       <div class="card" style="margin-top:12px;display:flex;align-items:center;gap:14px">
         <div style="flex:1">
           <div class="row-title" style="font-size:17px;font-weight:600">Hangul</div>
-          <div class="foot">${lettersLearnedCount()} of ${LETTER_TOTAL} letters learned · words stay the headline</div>
+          <div class="foot">${lettersLearnedCount()} of ${LETTER_TOTAL} letters learned</div>
         </div>
         <div style="width:84px"><div class="bar-track" style="height:4px"><i style="width:${Math.round(lettersLearnedCount() / LETTER_TOTAL * 100)}%"></i></div></div>
       </div>

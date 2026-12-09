@@ -48,7 +48,7 @@ route('learn', {
       <div class="card" data-hangul style="cursor:pointer">
         <div style="display:flex;align-items:center;gap:14px">
           <span class="row-icon" style="width:44px;height:44px;font-family:var(--font-kr);font-size:22px;background:var(--accent-wash);color:var(--accent)">ㄱ</span>
-          <div style="flex:1"><div class="headline">Hangul guide</div><div class="foot">${lettersLearnedCount()} of ${LETTER_TOTAL} letters learned</div></div>
+          <div style="flex:1"><div class="headline">Hangul guide</div><div class="foot">Read, write and sound out the alphabet</div></div>
           <span class="chev">${I.chev}</span>
         </div>
         <div class="bar-track" style="margin-top:14px"><i style="width:${Math.round(seen / 40 * 100)}%"></i></div>
