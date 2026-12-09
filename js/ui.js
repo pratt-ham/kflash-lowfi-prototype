@@ -296,7 +296,9 @@ function playWord(w, btn) {
   const mark = on => { if (btn) btn.classList.toggle('loading', on); };
   const done = () => { mark(false); a.removeEventListener('error', fail); };
   /* no file for this id: the button goes away rather than inviting a second silent tap */
-  const fail = () => { mark(false); a.removeEventListener('ended', done); if (btn) btn.style.display = 'none'; speak(text); };
+  /* a clip that will not load must not take the button with it: the control stays,
+     and the device voice reads the sentence instead */
+  const fail = () => { mark(false); a.removeEventListener('ended', done); speak(text); };
   a.addEventListener('error', fail, { once: true });
   a.addEventListener('ended', done, { once: true });
   try {
@@ -333,7 +335,9 @@ function playSentence(id, text, btn) {
   if (!a) { speak(text); return; }
   const mark = on => { if (btn) btn.classList.toggle('loading', on); };
   const done = () => { mark(false); a.removeEventListener('error', fail); };
-  const fail = () => { mark(false); a.removeEventListener('ended', done); if (btn) btn.style.display = 'none'; speak(text); };
+  /* a clip that will not load must not take the button with it: the control stays,
+     and the device voice reads the sentence instead */
+  const fail = () => { mark(false); a.removeEventListener('ended', done); speak(text); };
   a.addEventListener('error', fail, { once: true });
   a.addEventListener('ended', done, { once: true });
   try {

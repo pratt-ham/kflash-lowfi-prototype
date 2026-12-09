@@ -14,11 +14,13 @@ function last7() {
 function wordRow(w) {
   const st = S.progress[w.i];
   const mark = st && st.learned ? '<span class="dot" style="margin-left:6px"></span>' : '';
-  return `<button type="button" class="word-row" data-word="${w.i}">
+  return `<div class="word-row" role="button" tabindex="0" data-word="${w.i}">
+    <span class="word-emoji" aria-hidden="true">${emojiHTML(w, 20)}</span>
     ${posGlyph(w)}
     <span class="word-main"><span class="word-h">${esc(w.h)}${mark}</span><span class="word-r">${esc(w.r || w.ipa || '')}</span></span>
     <span class="word-en">${esc(w.en)}</span>
-  </button>`;
+    <button type="button" class="say row-say" data-say="${esc(w.h)}" data-id="${w.i}" aria-label="Play word">${I.speaker}</button>
+  </div>`;
 }
 
 const BANDS = [[1, 100], [101, 500], [501, 1000], [1001, 2000], [2001, WORD_TOTAL]];
@@ -155,7 +157,8 @@ route('today', {
             ? `<button class="btn primary hero-cta" data-review>Review ${due === 1 ? '1 card' : fmt(due) + ' cards'}</button>
                <button class="hero-link" data-browse>Browse the deck<span class="chev">${I.chev}</span></button>`
             : left === 0
-            ? `<button class="btn primary hero-cta" data-browse>Browse the deck</button>`
+            ? `<button class="btn primary hero-cta" data-extra>Keep going</button>
+               <button class="hero-link" data-browse>Browse the deck<span class="chev">${I.chev}</span></button>`
             : `<button class="btn primary" style="margin-top:16px" data-start>${done ? 'Continue' : 'Start session'}</button>`}
         </div>
         <div class="hero-right">${ring(Math.min(pct, 1), 118, 11, fmt(Math.min(done, goal)), over ? 'goal met' : 'of ' + fmt(goal))}</div>
@@ -196,6 +199,7 @@ route('today', {
     if (startBtn) startBtn.addEventListener('click', () => go('session', { mode: 'daily' }));
     const rev = $('[data-review]', root); if (rev) rev.addEventListener('click', () => go('session', { mode: 'daily' }));
     const brw = $('[data-browse]', root); if (brw) brw.addEventListener('click', () => go('deck'));
+    const extra = $('[data-extra]', root); if (extra) extra.addEventListener('click', () => go('session', { mode: 'extra' }));
     $('[data-streak]', root).addEventListener('click', () => go('progress'));
     bindLadder(root);
     const dl = $('[data-deck-band]', root);
@@ -303,7 +307,14 @@ function bindWords(root) {
   $$('[data-word]', root).forEach(el => {
     if (el.dataset.bound) return;
     el.dataset.bound = '1';
-    el.addEventListener('click', () => openWord(+el.dataset.word));
+    el.addEventListener('click', (ev) => {
+      /* the row's speaker plays the word without opening the sheet */
+      if (ev.target.closest('[data-say]')) return;
+      openWord(+el.dataset.word);
+    });
+    el.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openWord(+el.dataset.word); }
+    });
   });
 }
 

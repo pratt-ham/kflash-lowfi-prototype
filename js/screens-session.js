@@ -50,6 +50,15 @@ function accepted(w, dir, input) {
 function buildQueue(mode, id) {
   const start = S.startRank || 0;
   if (mode === 'single') return [Number(id)];
+  /* keep going after the daily goal: the goal stays met, and this hands out the
+     next cards anyway, due ones first, then the next new words */
+  if (mode === 'extra') {
+    const usableX = w => w.eko && !/^[pe]\./.test(w.p || '') && playable(w);
+    const dueX = dueToday();
+    const freshX = DEAL.filter(w => w.i >= start && usableX(w) && !S.progress[w.i]).slice(0, 10).map(w => w.i);
+    const qX = [...dueX, ...freshX].slice(0, Math.max(10, dueX.length));
+    return qX.length ? qX : freshX;
+  }
   /* due first, oldest interval first, graduated cards included; new cards fill the rest */
   const due = dueToday();
   const usable = w => w.eko && !/^[pe]\./.test(w.p || '') && playable(w);
@@ -292,7 +301,7 @@ function revealCard(root, correct) {
     <div class="reveal">
       <div class="ans">${esc(isGrammarCard(w) ? w.en : dir === 'kr2en' ? w.en : w.h)}</div>
       ${dir === 'kr2en' ? '' : `<div class="rom" style="margin-top:2px">${esc(w.r || '')}</div>`}
-      ${w.eko ? `<div class="ex say-line">${w.nosay ? '' : `<button class="say" data-say="${esc(w.eko)}" data-sentence-id="${w.i}" aria-label="Play example">${I.speaker}</button>`}<div><span class="kr">${esc(w.eko)}</span>${esc(w.een || '')}</div></div>` : ''}
+      ${w.eko ? `<div class="ex say-line">${w.nosay ? '' : `<button class="say" data-say="${esc(w.eko)}" data-sentence-id="${w.i}" aria-label="Play example">${I.speaker}</button>`}<div class="ex-text"><span class="kr">${esc(w.eko)}</span>${w.ero ? `<div class="ex-rom">${esc(w.ero)}</div>` : ''}${w.een ? `<div class="ex-en">${esc(w.een)}</div>` : ''}</div></div>` : ''}
       <div class="grades">
         ${passive ? '' : `<button class="grade p" data-grade="repeat"><span>Repeat</span></button>
         <button class="grade r" data-grade="review"><span>Review</span></button>`}
