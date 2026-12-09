@@ -1604,7 +1604,8 @@ button.word-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2p
 /* the You list needs a little more air between a card and its group label */
 .screen[data-screen="you"] .section-label{margin-top:14px !important}
 
-/* a chip row that runs off the edge fades instead of being cut */
+/* a chip row that runs off the edge fades instead of being cut: the mask only
+   exists while there is more to scroll, so a row that fits reads as complete */
 .chips{-webkit-mask-image:none;mask-image:none}
 .chips.more{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%);
   mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%)}
@@ -1624,10 +1625,27 @@ button.word-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2p
 /* the band chips scroll with snap, and the fade says there is more */
 .chips{scroll-snap-type:x proximity;scroll-padding-left:var(--pad)}
 .chips .chip{scroll-snap-align:start}
-#jump{padding-right:28px}
-
-/* ---------- fade behind the floating tab bar: keeps list content from reading
-   through the gutters beside the capsule on a narrow phone ---------- */
+#jump{padding-right:calc(var(--pad) + 28px)}
+/* content fades out behind the floating tab bar instead of reading through the
+   gutters beside the capsule on narrow phones */
 .tabbar-fade{position:fixed;left:0;right:0;bottom:0;height:calc(var(--sab,0px) + 92px);z-index:79;
   pointer-events:none;background:linear-gradient(to top,var(--bg) 64%,rgba(13,13,13,0) 100%)}
 [data-theme="light"] .tabbar-fade{background:linear-gradient(to top,var(--bg) 64%,rgba(233,233,230,0) 100%)}
+.bandmap{display:flex;flex-direction:column;gap:11px;padding:4px 2px 2px}
+.bm-row{display:grid;grid-template-columns:98px 1fr auto;align-items:center;gap:10px}
+.bm-label{font-size:12px;font-weight:600;color:var(--text-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bm-row.now .bm-label{color:var(--text)}
+.bm-row.now .bm-bar{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.bm-bar{position:relative;display:block;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.bm-bar i{position:absolute;left:0;top:0;bottom:0;display:block;border-radius:3px}
+.bm-bar i.seen{background:rgba(137,255,0,.22)}
+.bm-bar i.done{background:var(--accent)}
+.bm-count{font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bm-count i{font-style:normal}
+.word-row .pos-glyph{width:18px;height:18px;flex:none;color:var(--text-3);margin-right:2px}
+.paywall .pw-perks{flex:1 1 auto;justify-content:space-between;padding:24px 0 0}
+.bandmap-legend{font-size:12px;line-height:17px;color:var(--text-3);margin:10px 2px 4px;font-weight:400;letter-spacing:0}
+/* the paywall always clears the home indicator, and on a short phone the perks
+   tighten a little so the button and the legal links stay on screen */
+.paywall{padding-bottom:calc(var(--sab,0px) + 10px)}
+@media (max-height:700px){.paywall .pw-perks{padding:8px 0 0}}

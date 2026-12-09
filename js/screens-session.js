@@ -333,7 +333,13 @@ function grade(kind, root) {
   if (undoBtn) undoBtn.disabled = false;
   SESSION.timer = setTimeout(() => {
     SESSION.idx++;
-    if (SESSION.idx >= SESSION.queue.length) { go('summary', {}, { push: false }); return; }
+    if (SESSION.idx >= SESSION.queue.length) {
+      /* a session where nothing was graded has nothing to summarise */
+      const r = SESSION.results;
+      if (r.learned + r.review + r.repeat === 0) { go('today', {}, { push: false }); return; }
+      go('summary', {}, { push: false });
+      return;
+    }
     const stack = $('#stack', root);
     if (stack) renderStack(root);
   }, 320);

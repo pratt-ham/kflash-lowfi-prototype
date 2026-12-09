@@ -56,6 +56,43 @@ function brandLockup(size) {
 
 /* the only way an emoji reaches a screen: one component, five sizes */
 const EMOJI_SIZES = [64, 56, 24, 20, 16];
+/* ---------- deck row icons: one monochrome glyph per part of speech ----------
+   Drawn at the UI's own stroke weight, so a row reads as one system. */
+const POS_GROUP = w => {
+  const p = String((w && w.p) || '');
+  if (p === 'v.' || p === 'aux.') return 'verb';
+  if (p === 'a.') return 'adjective';
+  if (p === 'adv.') return 'adverb';
+  if (p === 'n.' || p === 'n.b.') return 'noun';
+  if (p === 'pron.') return 'pronoun';
+  if (p.indexOf('p.') === 0) return 'particle';
+  if (p.indexOf('e.') === 0 || p === 's.') return 'ending';
+  if (p === 'c.') return 'copula';
+  if (p === 'adn.') return 'determiner';
+  if (p === 'exc.') return 'exclamation';
+  if (p === 'conj.') return 'conjunction';
+  return 'other';
+};
+const POS_SHAPE = {
+  noun: '<circle cx="12" cy="12" r="6"/>',
+  verb: '<path d="M5 12h12M12.5 7.2L17.5 12l-5 4.8"/>',
+  adjective: '<path d="M12 4.5l3 7.5-3 7.5-3-7.5z"/>',
+  adverb: '<path d="M5 8.5h9M5 12h13M5 15.5h6"/>',
+  pronoun: '<circle cx="12" cy="9" r="3.2"/><path d="M6.2 19a5.9 5.9 0 0111.6 0"/>',
+  particle: '<path d="M9.5 12h5"/><circle cx="7" cy="12" r="2"/><circle cx="17" cy="12" r="2"/>',
+  ending: '<path d="M9 5.5v13M9 5.5h8M9 18.5h8"/>',
+  copula: '<path d="M7 12h10M12 7v10"/>',
+  determiner: '<path d="M6 6.5h12M6 12h8M6 17.5h12"/>',
+  exclamation: '<path d="M12 6.5v7.5M12 18h.01"/>',
+  conjunction: '<path d="M6.5 8c3.2 0 2.4 8 5.5 8s2.3-8 5.5-8"/>',
+  other: '<circle cx="12" cy="12" r="2.4"/>',
+};
+function posGlyph(w) {
+  const g = POS_GROUP(w);
+  return `<svg class="pos-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${POS_SHAPE[g]}</svg>`;
+}
+
 function emojiHTML(w, size) {
   const glyph = emojiGlyph(w);
   if (!glyph) return '';                   /* no emoji: no space reserved */
@@ -353,12 +390,12 @@ function go(name, params = {}, opts = {}) {
     try { def.mount(screen, params); }
     catch (err) { console.error('[kflash] mount failed on', name, err); }
   }
-  syncChips(screen);
   /* status bar sits on its own blur layer, never on raw content */
   let sb = app.querySelector(':scope > .statusblur');
   if (!sb) { sb = document.createElement('div'); sb.className = 'statusblur'; app.appendChild(sb); }
   screen.querySelectorAll('.hangul,.word-h,.hg,.mini-card span,.wd-hero .hangul').forEach(el => el.setAttribute('lang', 'ko'));
   screen.scrollTop = 0;
+  syncChipFades();
   /* failsafe: whatever the animation did, the screen is fully visible shortly after mount */
   setTimeout(() => {
     document.querySelectorAll('.screen').forEach(el => {
@@ -508,15 +545,12 @@ function searchWords(q, limit = 60) {
   document.addEventListener('pointercancel', end);
 })();
 
-/* the chip fade only means something while there is more to scroll */
-function syncChipRow(el) {
-  el.classList.toggle('more', el.scrollWidth - el.clientWidth - el.scrollLeft > 1);
+/* a chip row only carries the edge fade while it still has somewhere to scroll */
+function syncChipFades() {
+  document.querySelectorAll('.chips').forEach(el => {
+    const more = el.scrollWidth - el.clientWidth - el.scrollLeft > 4;
+    el.classList.toggle('more', more);
+  });
 }
-function syncChips(root) {
-  (root || document).querySelectorAll('.chips').forEach(syncChipRow);
-}
-document.addEventListener('scroll', e => {
-  const t = e.target;
-  if (t && t.classList && t.classList.contains('chips')) syncChipRow(t);
-}, true);
-window.addEventListener('resize', () => syncChips(document));
+document.addEventListener('scroll', syncChipFades, true);
+window.addEventListener('resize', syncChipFades);

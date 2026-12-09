@@ -19,6 +19,9 @@ const GRAMMAR_SLOTS = new Map(
 );
 const dealRank = w => (GRAMMAR_SLOTS.has(w.i) ? GRAMMAR_SLOTS.get(w.i) : w.i);
 const DEAL = W.filter(playable).slice().sort((a, b) => dealRank(a) - dealRank(b));
+/* the browsable deck is strictly rank order, rank 1 to the last word, no gaps.
+   DEAL is the teaching order (grammar pulled forward) and only the session uses it. */
+const DECK = W.filter(playable).slice().sort((a, b) => a.i - b.i);
 /* the one number every screen counts: the words a reader can actually learn */
 const WORD_TOTAL = DEAL.length;
 

@@ -15,7 +15,7 @@ function wordRow(w) {
   const st = S.progress[w.i];
   const mark = st && st.learned ? '<span class="dot" style="margin-left:6px"></span>' : '';
   return `<button type="button" class="word-row" data-word="${w.i}">
-    ${emojiHTML(w, 20)}
+    ${posGlyph(w)}
     <span class="word-main"><span class="word-h">${esc(w.h)}${mark}</span><span class="word-r">${esc(w.r || w.ipa || '')}</span></span>
     <span class="word-en">${esc(w.en)}</span>
   </button>`;
@@ -49,7 +49,15 @@ function pageList(listEl, words, opts = {}) {
     let html = '';
     for (const w of slice) {
       if (opts.bands) {
-        const b = bandOf(w.i), key = b[0] + '-' + b[1];
+        const nat = bandOf(w.i);
+        let b = nat;
+        /* the band you opened wins over the ladder band it happens to sit in,
+           for every row inside that band, so the header above the list and the
+           header inside it agree and no second header cuts in mid-band */
+        if (opts.bandStart != null && opts.bandStart + 1 >= nat[0] && opts.bandStart + 1 <= nat[1]) {
+          b = [opts.bandStart + 1, Math.min(bandEndOf(opts.bandStart), WORD_TOTAL)];
+        }
+        const key = b[0] + '-' + b[1];
         if (key !== lastBand) { html += bandHeader(b); lastBand = key; }
       }
       html += wordRow(w);
@@ -251,7 +259,7 @@ route('deck', {
       $('#topicview', root).style.display = rank ? 'none' : '';
       haptic(6);
     }));
-    pageList($('#wordlist', root), DEAL.slice(from), { bands: true });
+    pageList($('#wordlist', root), DECK.slice(from), { bands: true, bandStart: from });
     /* the chip for the band you opened is the one you can see */
     const onChip = $('#jump .chip.on', root);
     if (onChip && onChip.parentElement) onChip.parentElement.scrollLeft = Math.max(0, onChip.offsetLeft - 16);
@@ -261,7 +269,7 @@ route('deck', {
       $$('[data-jump]', root).forEach(c => c.classList.toggle('on', c === chip));
       $$('[data-filter]', root).forEach(c => c.classList.toggle('on', c.dataset.filter === 'all'));
       setBand(from);
-      pageList($('#wordlist', root), DEAL.slice(from), { bands: true });
+      pageList($('#wordlist', root), DECK.slice(from), { bands: true, bandStart: from });
       const scr = $('#wordlist', root).closest('.screen');
       if (scr) scr.scrollTop = 0;
       const row = chip.parentElement;
@@ -274,12 +282,13 @@ route('deck', {
       const f = chip.dataset.filter;
       $('#listlabel', root).textContent = labels[f];
       let list = [];
-      if (f === 'all') { list = DEAL.slice(from); setBand(from); }
+      if (f === 'all') { list = DECK.slice(from); setBand(from); }
       if (f === 'learning') list = Object.entries(S.progress).filter(([, p]) => p.seen && !p.learned).map(([id]) => BY_ID.get(+id)).filter(w => w && playable(w));
       if (f === 'learned') list = Object.entries(S.progress).filter(([, p]) => p.learned).map(([id]) => BY_ID.get(+id)).filter(w => w && playable(w));
       if (f === 'fav') list = S.fav.map(id => BY_ID.get(id)).filter(w => w && playable(w));
       pageList($('#wordlist', root), list, {
         bands: f === 'all',
+        bandStart: f === 'all' ? from : null,
         empty: `<div class="empty"><div class="sub">${f === 'fav' ? 'No favorites yet. Tap the star on a word.' : 'Nothing here yet'}</div></div>`,
       });
       haptic(6);
@@ -458,8 +467,22 @@ route('progress', {
       </div>
 
       <div class="section-label"><span class="caption">Your map of the language</span><span class="more">${fmt(learned)} of ${fmt(total)}</span></div>
-      <div class="rankmap-wrap"><canvas id="rankmap" class="rankmap"></canvas></div>
-      <p class="foot" style="margin:8px 0 4px">Every word in rank order, first to last. Lime is learned, faint lime is seen, dark is untouched.</p>
+      <div class="bandmap">
+        ${(() => { const cur = nowBandStart(); return BAND_STARTS.map((s, i) => {
+          const b = [s + 1, RANKS[i]];
+          const st = bandStats(b);
+          const seen = W.filter(w => w.i >= b[0] && w.i <= b[1] && playable(w) && S.progress[w.i] && S.progress[w.i].seen).length;
+          const pct = st.total ? Math.round((st.done / st.total) * 100) : 0;
+          const seenPct = st.total ? Math.round((seen / st.total) * 100) : 0;
+          const w = (n, p) => n ? `width:max(3px,${p}%)` : 'width:0';
+          return `<div class="bm-row${s === cur ? ' now' : ''}">
+            <span class="bm-label">${fmt(b[0])}–${fmt(b[1])}</span>
+            <span class="bm-bar"><i class="seen" style="${w(seen, seenPct)}"></i><i class="done" style="${w(st.done, pct)}"></i></span>
+            <span class="bm-count">${fmt(st.done)}<i> learned · </i>${fmt(seen)}<i> seen</i></span>
+          </div>`;
+        }).join(''); })()}
+      </div>
+      <p class="bandmap-legend">One bar per band, first to last. Lime is learned, pale lime is seen.</p>
 
       <div class="section-label"><span class="caption">Last 10 weeks</span></div>
       <div class="heat">${cells.join('')}</div>
@@ -490,7 +513,7 @@ route('progress', {
       </div>
       ${tabbar('progress')}`;
   },
-  mount(root) { drawRankMap($('#rankmap', root)); },
+  mount(root) {},
 });
 
 /* ---------------- You ---------------- */
