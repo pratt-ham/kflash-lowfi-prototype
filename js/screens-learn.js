@@ -189,15 +189,23 @@ route('builder', {
   },
   mount(root) {
     const state = { init: 0, med: 0, fin: 0 };
-    const rom = { init: CONSONANTS.map(c => c[1].split(' / ')[0]), med: VOWELS.map(v => v[1]) };
+    /* CONSONANTS is in dictionary order, but a Hangul syllable block is composed
+       with the Unicode initial index, which puts the doubled letters right after
+       their base letter. Without this map every initial from ㅅ onward composed
+       the wrong block. */
+    const INIT_INDEX = { 'ㄱ':0,'ㄲ':1,'ㄴ':2,'ㄷ':3,'ㄸ':4,'ㄹ':5,'ㅁ':6,'ㅂ':7,'ㅃ':8,'ㅅ':9,'ㅆ':10,'ㅇ':11,'ㅈ':12,'ㅉ':13,'ㅊ':14,'ㅋ':15,'ㅌ':16,'ㅍ':17,'ㅎ':18 };
+    const INIT_ROM = { 'ㄱ':'g','ㄲ':'kk','ㄴ':'n','ㄷ':'d','ㄸ':'tt','ㄹ':'r','ㅁ':'m','ㅂ':'b','ㅃ':'pp','ㅅ':'s','ㅆ':'ss','ㅇ':'','ㅈ':'j','ㅉ':'jj','ㅊ':'ch','ㅋ':'k','ㅌ':'t','ㅍ':'p','ㅎ':'h' };
+    const FIN_ROM = { '':'','ㄱ':'k','ㄲ':'k','ㄴ':'n','ㄷ':'t','ㄹ':'l','ㅁ':'m','ㅂ':'p','ㅅ':'t','ㅆ':'t','ㅇ':'ng','ㅈ':'t','ㅊ':'t','ㅋ':'k','ㅌ':'t','ㅍ':'p','ㅎ':'t' };
     const draw = () => {
-      const code = 0xAC00 + state.init * 21 * 28 + state.med * 28 + state.fin;
+      const initGlyph = CONSONANTS[state.init][0];
+      const finGlyph = state.fin ? FINALS[state.fin] : '';
+      const code = 0xAC00 + INIT_INDEX[initGlyph] * 21 * 28 + state.med * 28 + state.fin;
       const ch = String.fromCharCode(code);
       $('#s-init', root).innerHTML = `<small>initial</small>${CONSONANTS[state.init][0]}`;
       $('#s-med', root).innerHTML = `<small>vowel</small>${VOWELS[state.med][0]}`;
       $('#s-fin', root).innerHTML = `<small>final</small>${state.fin ? FINALS[state.fin] : '—'}`;
       $('#out', root).textContent = ch;
-      $('#outrom', root).textContent = (rom.init[state.init] || '') + (rom.med[state.med] || '');
+      $('#outrom', root).textContent = (INIT_ROM[initGlyph] || '') + (VOWELS[state.med][1] || '') + (FIN_ROM[finGlyph] || '');
       haptic(4);
     };
     const cycle = (slot) => {
