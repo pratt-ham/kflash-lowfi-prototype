@@ -611,13 +611,15 @@ function reminderSheet(opts = {}) {
       const input = el.querySelector('#rt');
       const row = el.querySelector('[data-toggle]');
       const sw = el.querySelector('.switch');
-      row.addEventListener('click', () => { S.notif = !S.notif; sw.classList.toggle('on', S.notif); haptic(6); });
+      /* the sheet edits a copy: nothing is committed until Save, and Save keeps
+         whatever the switch says, including off */
+      let on = !!S.notif;
+      row.addEventListener('click', () => { on = !on; sw.classList.toggle('on', on); haptic(6); });
       el.querySelector('[data-save]').addEventListener('click', () => {
-        const v = input.value || '20:00';
-        S.remindAt = v;
-        if (!S.notif) S.notif = true;
+        S.remindAt = input.value || '20:00';
+        S.notif = on;
         save(); closeSheet(); haptic(10);
-        toast(`Reminder set for ${fmtTime(S.remindAt)}`);
+        toast(on ? `Reminder set for ${fmtTime(S.remindAt)}` : 'Reminders off');
         setTimeout(() => go(back, {}, { push: false }), 220);
       });
     },
