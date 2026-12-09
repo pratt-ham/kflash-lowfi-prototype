@@ -1,0 +1,298 @@
+/* Kflash - onboarding, level, goal, reminders, account, paywall */
+
+const ONB = { page: 0 };
+
+route('splash', {
+  cls: 'no-pad',
+  html: () => `<div class="splash" id="splash">
+      <div class="logo-mark">
+        <img class="mark" src="assets/icon.svg" alt="Kflash">
+        <div class="word">Kflash</div>
+      </div>
+    </div>`,
+  mount: () => {
+    setTimeout(() => {
+      const sp = document.getElementById('splash');
+      if (sp) sp.classList.add('out');
+      go(S.onboarded ? 'today' : 'welcome', {}, { push: false });
+    }, 900);
+  },
+});
+
+const WELCOME = [
+  {
+    title: '5,000 words.<br>One deck.',
+    sub: 'The Korean words people actually use, ranked by how often they show up. Learn them a card at a time.',
+    art: () => `<div class="onb-stack">
+        <div class="mini-card b2"><span>있다</span></div>
+        <div class="mini-card b1"><span>사랑</span></div>
+        <div class="mini-card b0"><span class="emoji">${emojiImg("🍜")}</span><span>먹다</span><small>meokda</small></div>
+      </div>`,
+  },
+  {
+    title: 'Type it.<br>Then grade it.',
+    sub: 'Every card asks for the answer. Miss it and the card walks you in with hints. Get it and you decide how well it stuck.',
+    art: () => `<div class="onb-card">
+        <span class="emoji">${emojiImg("☕")}</span>
+        <span class="hangul">커피</span>
+        <span class="rom">keopi</span>
+        <div class="fake-input">Type the meaning</div>
+        <div class="fake-grades"><i style="background:rgba(137,255,0,.16);color:#89FF00">Learned</i><i style="background:rgba(255,214,10,.16);color:#FFD60A">Review</i><i style="background:rgba(255,69,58,.16);color:#FF453A">Repeat</i></div>
+      </div>`,
+  },
+  {
+    title: 'A few minutes<br>a day.',
+    sub: 'Kflash keeps the queue. You keep the streak. The ring fills, the deck thins out.',
+    art: () => `<div class="onb-ring">${ring(0.68, 168, 12, '68%', 'of today')}</div>`,
+  },
+];
+
+route('welcome', {
+  cls: 'no-pad',
+  html: () => `<div class="onb">
+      <div class="onb-top"><span class="brandmark"><span class="kk">ㅋ</span> Kflash</span>
+        <button class="btn ghost" style="width:auto;height:36px;font-size:15px" data-skip>Skip</button></div>
+      <div class="onb-pages">
+        ${WELCOME.map((p, i) => `<div class="onb-page ${i === 0 ? 'on' : ''}" data-page="${i}">
+            <div class="onb-art">${p.art()}</div>
+            <h1 class="large-title" style="font-size:31px;line-height:37px">${p.title}</h1>
+            <p class="sub" style="font-size:16px;line-height:23px">${p.sub}</p>
+          </div>`).join('')}
+      </div>
+      <div class="dots">${WELCOME.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>
+      <button class="btn primary" data-next>Continue</button>
+    </div>`,
+  mount(root) {
+    const pages = $$('.onb-page', root);
+    const dots = $$('.dots i', root);
+    const btn = $('[data-next]', root);
+    const show = i => {
+      ONB.page = i;
+      pages.forEach((p, k) => {
+        p.classList.toggle('on', k === i);
+        p.classList.toggle('left', k < i);
+      });
+      dots.forEach((d, k) => d.classList.toggle('on', k === i));
+      btn.textContent = i === WELCOME.length - 1 ? 'Get started' : 'Continue';
+      haptic(6);
+    };
+    btn.addEventListener('click', () => {
+      if (ONB.page < WELCOME.length - 1) show(ONB.page + 1);
+      else go('level');
+    });
+    $('[data-skip]', root).addEventListener('click', () => go('level'));
+
+    // swipe between pages
+    let x0 = null;
+    const area = $('.onb-pages', root);
+    area.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    area.addEventListener('pointerup', e => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      if (dx < -40 && ONB.page < WELCOME.length - 1) show(ONB.page + 1);
+      if (dx > 40 && ONB.page > 0) show(ONB.page - 1);
+      x0 = null;
+    });
+  },
+});
+
+const LEVELS = [
+  ['beginner', 'New to Korean', 'Start at the very top of the frequency list'],
+  ['hangul', 'I can read Hangul', 'Skip the alphabet, start at word 400'],
+  ['inter', 'I know some words', 'Start around word 1,500'],
+  ['adv', 'Comfortable already', 'Start around word 3,000'],
+];
+const LEVEL_RANK = { beginner: 0, hangul: 400, inter: 1500, adv: 3000 };
+
+route('level', {
+  html: () => `<div class="onb">
+      <div class="onb-top"><button class="icon-btn plain" data-back>${I.back}</button></div>
+      <h1 class="large-title" style="margin:14px 0 8px">Where are you<br>with Korean?</h1>
+      <p class="sub" style="margin-bottom:22px">This sets where your deck starts. You can change it later.</p>
+      <div class="list" id="levels">
+        ${LEVELS.map(([id, t, s], i) => `<div class="row" data-level="${id}">
+          <div class="grow"><div class="row-title">${t}</div><div class="row-sub">${s}</div></div>
+          <span class="radio" data-r="${id}"></span>
+        </div>`).join('')}
+      </div>
+      <div style="flex:1"></div>
+      <button class="btn primary" data-continue disabled>Continue</button>
+    </div>`,
+  mount(root) {
+    let pick = null;
+    const btn = $('[data-continue]', root);
+    $$('[data-level]', root).forEach(row => row.addEventListener('click', () => {
+      pick = row.dataset.level;
+      $$('[data-level]', root).forEach(r => r.classList.toggle('picked', r === row));
+      btn.disabled = false;
+      haptic(6);
+    }));
+    btn.addEventListener('click', () => {
+      if (!pick) return;
+      S.level = pick;
+      S.startRank = LEVEL_RANK[pick];
+      save();
+      go('goal');
+    });
+  },
+});
+
+const GOALS = [5, 10, 20, 30];
+
+route('goal', {
+  html: () => `<div class="onb">
+      <div class="onb-top"><button class="icon-btn plain" data-back>${I.back}</button></div>
+      <h1 class="large-title" style="margin:14px 0 8px">Pick a daily goal</h1>
+      <p class="sub" style="margin-bottom:26px">Small and steady beats a big day followed by a week off.</p>
+      <div class="goal-ring">${ring(0.4, 190, 14, '10', 'cards a day')}</div>
+      <div class="chips" style="justify-content:center;margin:24px 0 0;padding:0">
+        ${GOALS.map(g => `<button class="chip ${g === 10 ? 'on' : ''}" data-goal="${g}">${g}</button>`).join('')}
+      </div>
+      <p class="foot" id="goal-time" style="text-align:center;margin-top:14px">About 4 minutes a day</p>
+      <div style="flex:1"></div>
+      <button class="btn primary" data-continue>Continue</button>
+    </div>`,
+  mount(root) {
+    let goal = 10;
+    const timeFor = g => `About ${Math.max(2, Math.round(g * 0.4))} minutes a day`;
+    $$('[data-goal]', root).forEach(c => c.addEventListener('click', () => {
+      goal = +c.dataset.goal;
+      $$('[data-goal]', root).forEach(x => x.classList.toggle('on', x === c));
+      $('.goal-ring', root).innerHTML = ring(goal / 30, 190, 14, String(goal), 'cards a day');
+      $('#goal-time', root).textContent = timeFor(goal);
+      haptic(6);
+    }));
+    $('[data-continue]', root).addEventListener('click', () => { S.goal = goal; save(); go('reminders'); });
+  },
+});
+
+route('reminders', {
+  html: () => `<div class="onb">
+      <div class="onb-top"><button class="icon-btn plain" data-back>${I.back}</button></div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px">
+        <div class="reminder-art">${I.clock.replace('<svg', '<svg width="42" height="42"')}</div>
+        <h1 class="large-title" style="font-size:29px;line-height:35px">A nudge at the<br>right time?</h1>
+        <p class="sub">One reminder a day, at a time you pick. Nothing else, ever.</p>
+      </div>
+      <button class="btn primary" data-on>Turn on reminders</button>
+      <button class="btn ghost" data-later style="margin-top:4px">Not now</button>
+    </div>`,
+  mount(root) {
+    $('[data-on]', root).addEventListener('click', () => {
+      // iOS system permission sheet
+      sheet(`<div class="sysalert">
+          <div class="sysalert-body"><h3>“Kflash” Would Like to Send You Notifications</h3>
+          <p>Notifications may include alerts, sounds and icon badges. These can be configured in Settings.</p></div>
+          <div class="sysalert-actions">
+            <button class="sa" data-dont>Don’t Allow</button>
+            <button class="sa strong" data-allow>Allow</button>
+          </div>
+        </div>`, {
+        onMount(el) {
+          el.querySelector('[data-allow]').addEventListener('click', () => {
+            S.notif = true; save(); closeSheet(); haptic(10);
+            setTimeout(() => go('account'), 260);
+          });
+          el.querySelector('[data-dont]').addEventListener('click', () => {
+            S.notif = false; save(); closeSheet();
+            setTimeout(() => go('account'), 260);
+          });
+        },
+      });
+    });
+    $('[data-later]', root).addEventListener('click', () => { S.notif = false; save(); go('account'); });
+  },
+});
+
+route('account', {
+  html: () => `<div class="onb">
+      <div class="onb-top"><button class="icon-btn plain" data-back>${I.back}</button></div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
+        <div class="appicon" style="margin-bottom:6px"><img src="assets/icon.svg" alt="Kflash icon"></div>
+        <h1 class="large-title" style="font-size:29px;line-height:35px">Keep your progress<br>on every device</h1>
+        <p class="sub">Your deck, streak and audio live with your account. No account, no sync.</p>
+      </div>
+      <button class="btn apple-btn" data-apple><span class="apple"></span> Continue with Apple</button>
+      <button class="btn ghost" data-skip>Continue without an account</button>
+      <p class="foot" style="text-align:center;margin-top:10px">Prototype: no real sign-in happens here.</p>
+    </div>`,
+  mount(root) {
+    const done = (who) => {
+      S.account = who; save();
+      toast(who === 'apple' ? 'Signed in with Apple' : 'Continuing without an account');
+      setTimeout(() => go('trial'), 500);
+    };
+    $('[data-apple]', root).addEventListener('click', () => done('apple'));
+    $('[data-skip]', root).addEventListener('click', () => done(null));
+  },
+});
+
+route('paywall', {
+  cls: 'no-pad',
+  html: () => `<div class="paywall">
+      <div class="pw-top">
+        <button class="icon-btn plain" data-close>${I.x}</button>
+      </div>
+      <div class="pw-hero">
+        <div class="appicon"><img src="assets/icon.svg" alt="Kflash icon"></div>
+        <h1 class="large-title" style="font-size:30px;line-height:36px;text-align:center">Kflash Pro</h1>
+        <p class="sub" style="text-align:center;max-width:290px">All 5,000 words, every deck, offline audio and the full Hangul course.</p>
+      </div>
+      <div class="pw-plans" id="plans">
+        <div class="plan on" data-plan="year">
+          <div class="badge">Save 36%</div>
+          <div class="pname">Yearly</div>
+          <div class="pprice"><b>$99</b> / year · $8.25 a month</div>
+        </div>
+        <div class="plan" data-plan="month">
+          <div class="pname">Monthly</div>
+          <div class="pprice"><b>$13</b> / month</div>
+        </div>
+      </div>
+      <div class="pw-perks">
+        <div class="perk">${I.check}<span>3 days free, cancel anytime</span></div>
+        <div class="perk">${I.check}<span>Every category, plus new decks</span></div>
+        <div class="perk">${I.check}<span>Native audio for every word</span></div>
+      </div>
+      <div style="flex:1"></div>
+      <button class="btn primary" data-buy id="buybtn">Start 3-day free trial</button>
+      <div class="pw-links">
+        <button data-restore>Restore purchases</button><span>·</span><button data-terms>Terms</button><span>·</span><button data-terms>Privacy</button>
+      </div>
+    </div>`,
+  mount(root) {
+    let plan = 'year';
+    $$('[data-plan]', root).forEach(p => p.addEventListener('click', () => {
+      plan = p.dataset.plan;
+      $$('[data-plan]', root).forEach(x => x.classList.toggle('on', x === p));
+      $('#buybtn', root).textContent = plan === 'year' ? 'Start 3-day free trial' : 'Subscribe for $13 a month';
+      haptic(6);
+    }));
+    $('[data-close]', root).addEventListener('click', () => toast('Kflash needs a plan to start'));
+    $('[data-restore]', root).addEventListener('click', () => toast('Nothing to restore in this prototype'));
+    $$('[data-terms]', root).forEach(b => b.addEventListener('click', () => toast('Legal pages open in the real app')));
+    $('[data-buy]', root).addEventListener('click', () => {
+      const btn = $('#buybtn', root);
+      btn.textContent = 'Confirming…';
+      btn.style.pointerEvents = 'none';
+      haptic(12);
+      setTimeout(() => {
+        S.plan = 'pro'; S.trialUsed = true; save();
+        sheet(`<div style="text-align:center;padding:14px 6px 4px">
+            <div class="tick">${I.check}</div>
+            <h2 class="title2" style="margin-top:14px">You’re in</h2>
+            <p class="sub" style="margin-top:6px">3 days free, then ${plan === 'year' ? '$99 a year' : '$13 a month'}.</p>
+            <button class="btn primary" style="margin-top:22px" data-go>Start learning</button>
+          </div>`, {
+          onMount(el) {
+            el.querySelector('[data-go]').addEventListener('click', () => {
+              closeSheet(); S.onboarded = true; save();
+              HISTORY.length = 0;
+              setTimeout(() => go('today', {}, { push: true }), 220);
+            });
+          },
+        });
+      }, 1100);
+    });
+  },
+});

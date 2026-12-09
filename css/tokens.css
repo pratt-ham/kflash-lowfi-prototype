@@ -1,0 +1,107 @@
+/* Kflash design tokens - single source for colour, type, radius, motion.
+   Mirrored in docs/tokens.json for codegen into SwiftUI.
+
+   Colour: a layered surface stack (bg -> surface -> surface-2 -> surface-3)
+   plus five semantic hues. Each hue means something: lime = learned / primary
+   action, violet = progress and arc, amber = review, coral = repeat / miss,
+   sky = new / info, pink = streak. No decorative colour, no gradients. */
+
+:root{
+  /* brand */
+  --accent:#89FF00;
+  --accent-ink:#0A1400;
+  --accent-wash:rgba(137,255,0,.16);
+
+  /* semantic hues */
+  --lime:#89FF00;   --lime-wash:rgba(137,255,0,.16);
+  --violet:#A78BFA; --violet-wash:rgba(167,139,250,.18);
+  --amber:#FFC24B;  --amber-wash:rgba(255,194,75,.18);
+  --coral:#FF6B6B;  --coral-wash:rgba(255,107,107,.18);
+  --sky:#6EC1FF;    --sky-wash:rgba(110,193,255,.18);
+  --pink:#FF8FCB;   --pink-wash:rgba(255,143,203,.18);
+
+  /* legacy names kept so old rules resolve to the same meanings */
+  --learned:#89FF00;
+  --review:#FFC24B;
+  --repeat:#FF6B6B;
+  --blue:#6EC1FF;
+
+  /* shape */
+  --r-card:30px;
+  --r-row:24px;
+  --r-btn:20px;
+  --r-pill:999px;
+
+  /* motion */
+  --spring:cubic-bezier(.32,.72,0,1);
+  --spring-soft:cubic-bezier(.34,1.2,.44,1);
+
+  /* spacing */
+  --pad:20px;
+  --safe-top:59px;
+  --safe-bottom:34px;
+
+  /* type families */
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;
+  --font-kr:"Apple SD Gothic Neo","SF Pro Text","Noto Sans KR","Malgun Gothic",var(--font);
+  --font-num:"SF Pro Display","SF Pro Text",var(--font);
+
+  /* display scale - the hero number is the loudest thing on a screen */
+  --fs-hero:68px;   --lh-hero:.92;  --tr-hero:-2.6px;
+  --fs-hero-sm:46px;--lh-hero-sm:.96;--tr-hero-sm:-1.6px;
+
+  /* text scale: Apple's default Dynamic Type table */
+  --fs-largetitle:34px; --lh-largetitle:41px;
+  --fs-title1:28px;     --lh-title1:34px;
+  --fs-title2:22px;     --lh-title2:28px;
+  --fs-title3:20px;     --lh-title3:25px;
+  --fs-headline:17px;   --lh-headline:22px;
+  --fs-body:17px;       --lh-body:22px;
+  --fs-callout:16px;    --lh-callout:21px;
+  --fs-subhead:15px;    --lh-subhead:20px;
+  --fs-footnote:13px;   --lh-footnote:18px;
+  --fs-caption1:12px;   --lh-caption1:16px;
+  --fs-caption2:11px;   --lh-caption2:13px;
+
+  /* elevation */
+  --sh-1:0 2px 10px rgba(0,0,0,.40);
+  --sh-2:0 14px 34px rgba(0,0,0,.50);
+  --sh-3:0 34px 80px rgba(0,0,0,.62);
+}
+
+body[data-theme="dark"]{
+  --bg:#07070B;
+  --bg-2:#0C0C12;
+  --surface:#12121A;
+  --surface-2:#1B1B25;
+  --surface-3:#272733;
+  --text:#FFFFFF;
+  --text-2:rgba(235,235,245,.66);
+  --text-3:rgba(235,235,245,.40);
+  --sep:rgba(255,255,255,.08);
+  --glass:rgba(22,22,30,.72);
+  --glass-strong:rgba(14,14,20,.88);
+  --glass-edge:rgba(255,255,255,.10);
+  --glass-sheen:rgba(255,255,255,.08);
+  --shadow:0 30px 70px rgba(0,0,0,.65);
+}
+
+body[data-theme="light"]{
+  --bg:#F1F1EE;
+  --bg-2:#FFFFFF;
+  --surface:#FFFFFF;
+  --surface-2:#F4F4F1;
+  --surface-3:#E7E7E2;
+  --text:#08080A;
+  --text-2:rgba(60,60,67,.62);
+  --text-3:rgba(60,60,67,.38);
+  --sep:rgba(0,0,0,.08);
+  --glass:rgba(255,255,255,.74);
+  --glass-strong:rgba(255,255,255,.92);
+  --glass-edge:rgba(0,0,0,.06);
+  --glass-sheen:rgba(255,255,255,.6);
+  --shadow:0 24px 60px rgba(0,0,0,.16);
+  --sh-1:0 2px 10px rgba(0,0,0,.06);
+  --sh-2:0 12px 30px rgba(0,0,0,.10);
+  --sh-3:0 30px 70px rgba(0,0,0,.16);
+}

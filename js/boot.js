@@ -1,0 +1,27 @@
+/* Kflash - boot */
+
+syncChrome();
+loadVoices();
+
+function startRoute() {
+  const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
+  if (hash) {
+    const [name, qs] = hash.split('?');
+    const params = {};
+    (qs || '').split('&').filter(Boolean).forEach(kv => { const [k, v] = kv.split('='); params[k] = v; });
+    if (ROUTES[name]) { go(name, params, { push: false }); return; }
+  }
+  go('splash', {}, { push: false });
+}
+
+window.addEventListener('DOMContentLoaded', startRoute);
+window.addEventListener('hashchange', startRoute);
+
+setInterval(() => {
+  const el = document.querySelector('.sb-time');
+  if (!el) return;
+  const d = new Date();
+  el.textContent = `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`;
+}, 20000);
+
+window.KFLASH = { state: () => S, go, words: W, cats: CATS, routes: ROUTES };
