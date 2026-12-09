@@ -59,7 +59,7 @@ function seriesScreen(s) {
       <span class="foot">${done} done</span>
     </div>
     <div class="bar-track"><i style="width:${Math.round(done / ser.lessons.length * 100)}%"></i></div>
-    <div style="display:flex;gap:10px;margin-top:16px">
+    <div class="gbtnrow">
       <button class="btn primary" data-resume>${done ? 'Continue lesson' : 'Start lesson'} ${next ? next.n : 1}</button>
       <button class="btn" data-contents>Contents</button>
     </div>

@@ -1847,3 +1847,27 @@ html[data-ts="largest"] .answer-field input::placeholder{font-size:.66em}
    width under them. Default, Large and Larger keep the three-track row. */
 html[data-ts="largest"] .grades{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 html[data-ts="largest"] .grades .grade{flex:1 1 auto;min-width:0}
+
+
+/* ---------- fixes25 ----------
+   The course index buttons are 100%-wide flex children, so at the big text sizes
+   they squeezed under their own labels and "Continue lesson 1" wrapped inside a
+   50px pill and spilled out of it. The row now lets a button size to its label and
+   take a second line when the two no longer fit side by side. */
+.gbtnrow{display:flex;gap:10px;margin-top:16px}
+html[data-ts="larger"] .gbtnrow{flex-wrap:wrap}
+html[data-ts="larger"] .gbtnrow .btn{width:auto;flex:1 1 auto;min-width:max-content;white-space:nowrap}
+/* at Largest the pair cannot share a line without breaking a word in half, so the
+   buttons take the full width, one above the other, and labels break at spaces */
+html[data-ts="largest"] .gbtnrow{flex-direction:column}
+html[data-ts="largest"] .gbtnrow .btn{width:100%;overflow-wrap:normal}
+/* the paywall on a 360x640 phone at Largest: Subscribe sat 6px under the fold with
+   80px of scroll. The brand mark steps out at that size and the vertical rhythm
+   tightens, so the button lands on screen with no scroll and no type change. */
+html[data-ts="largest"] .paywall .pw-icon{display:none}
+html[data-ts="largest"] .paywall .pw-head{padding:0 0 4px}
+html[data-ts="largest"] .paywall .pw-math{margin-top:4px}
+html[data-ts="largest"] .paywall .pw-foot{padding-top:8px}
+html[data-ts="largest"] .paywall .pw-notnow{padding:6px}
+html[data-ts="largest"] .paywall .pw-links{margin-top:4px}
+html[data-ts="largest"] .paywall{padding-bottom:calc(var(--sab,0px) + 2px)}
