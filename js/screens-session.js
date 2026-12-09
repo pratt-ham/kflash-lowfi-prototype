@@ -75,6 +75,7 @@ function cardHTML(w, dir, count) {
     return `
     <div class="card-body">
       <div class="eyebrow" style="margin-bottom:14px">Grammar</div>
+      ${emojiHTML(w, 64)}
       <div class="hangul" ${hangulStyle(w.h)}>${esc(w.h)}</div>
       <div class="rom-line"><span class="rom">${esc(w.r || '')}</span><button class="say-lime" data-say="${esc(w.h)}" data-id="${w.i}" aria-label="Play pronunciation">${I.speaker}</button></div>
       <div class="card-meta">grammar · ${esc(w.c)}</div>
