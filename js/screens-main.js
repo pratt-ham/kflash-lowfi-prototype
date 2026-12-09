@@ -386,7 +386,7 @@ function openWord(id) {
       <button class="btn" data-fav style="height:46px;width:56px;flex:none">${fav ? I.heartFill : I.heart}</button>
     </div>
     ${w.eko ? `<div class="wd-ex">
-        <div class="say-line" style="margin-bottom:6px">${w.nosay ? '' : `<button class="say" data-say="${esc(w.eko)}" aria-label="Play example">${I.speaker}</button>`}<div class="kr">${esc(w.eko)}</div></div>
+        <div class="say-line" style="margin-bottom:6px">${w.nosay ? '' : `<button class="say" data-say="${esc(w.eko)}" data-sentence-id="${w.i}" aria-label="Play example">${I.speaker}</button>`}<div class="kr">${esc(w.eko)}</div></div>
         ${w.ero ? `<div class="rom">${esc(w.ero)}</div>` : ''}
         ${w.een ? `<div class="en">${esc(w.een)}</div>` : ''}
       </div>` : ''}
