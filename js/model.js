@@ -132,7 +132,7 @@ function applyTypeScale() {
   const sc = S.textScale || 1;
   document.documentElement.style.setProperty('--dt', String(sc));
   /* the largest steps get their own layout rules: rows reflow, nothing clips */
-  document.documentElement.dataset.ts = sc >= 2 ? 'largest' : sc >= 1.5 ? 'larger' : '';
+  document.documentElement.dataset.ts = sc >= 2 ? 'largest' : sc >= 1.3 ? 'larger' : '';
 }
 function save() { try { localStorage.setItem('kflash.v1', JSON.stringify(S)); } catch (e) { } }
 function resetProgress() {
