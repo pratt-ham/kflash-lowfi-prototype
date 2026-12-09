@@ -193,12 +193,17 @@ route('builder', {
        Unicode initial index, which puts doubled letters after their base letter.
        Without this map every initial from ㅅ onward composed the wrong block. */
     const INIT_INDEX = { 'ㄱ':0,'ㄲ':1,'ㄴ':2,'ㄷ':3,'ㄸ':4,'ㄹ':5,'ㅁ':6,'ㅂ':7,'ㅃ':8,'ㅅ':9,'ㅆ':10,'ㅇ':11,'ㅈ':12,'ㅉ':13,'ㅊ':14,'ㅋ':15,'ㅌ':16,'ㅍ':17,'ㅎ':18 };
+    /* the vowel's place in the Unicode medial table, which is not the order the
+       guide lists them in: ㅐ is medial 1 and ㅑ is medial 2. Indexing this array
+       positionally taught 개 as 갸 and 갸 as 개. */
+    const VOWEL_INDEX = { 'ㅏ':0,'ㅐ':1,'ㅑ':2,'ㅒ':3,'ㅓ':4,'ㅔ':5,'ㅕ':6,'ㅖ':7,'ㅗ':8,'ㅘ':9,'ㅙ':10,'ㅚ':11,'ㅛ':12,'ㅜ':13,'ㅝ':14,'ㅞ':15,'ㅟ':16,'ㅠ':17,'ㅡ':18,'ㅢ':19,'ㅣ':20 };
     const INIT_ROM = { 'ㄱ':'g','ㄲ':'kk','ㄴ':'n','ㄷ':'d','ㄸ':'tt','ㄹ':'r','ㅁ':'m','ㅂ':'b','ㅃ':'pp','ㅅ':'s','ㅆ':'ss','ㅇ':'','ㅈ':'j','ㅉ':'jj','ㅊ':'ch','ㅋ':'k','ㅌ':'t','ㅍ':'p','ㅎ':'h' };
     const FIN_ROM = { '':'','ㄱ':'k','ㄲ':'k','ㄴ':'n','ㄷ':'t','ㄹ':'l','ㅁ':'m','ㅂ':'p','ㅅ':'t','ㅆ':'t','ㅇ':'ng','ㅈ':'t','ㅊ':'t','ㅋ':'k','ㅌ':'t','ㅍ':'p','ㅎ':'t' };
     const draw = () => {
       const initGlyph = CONSONANTS[state.init][0];
       const finGlyph = state.fin ? FINALS[state.fin] : '';
-      const code = 0xAC00 + INIT_INDEX[initGlyph] * 21 * 28 + state.med * 28 + state.fin;
+      const medGlyph = VOWELS[state.med][0];
+      const code = 0xAC00 + INIT_INDEX[initGlyph] * 21 * 28 + VOWEL_INDEX[medGlyph] * 28 + state.fin;
       const ch = String.fromCharCode(code);
       $('#s-init', root).innerHTML = `<small>initial</small>${CONSONANTS[state.init][0]}`;
       $('#s-med', root).innerHTML = `<small>vowel</small>${VOWELS[state.med][0]}`;

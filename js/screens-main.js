@@ -24,7 +24,7 @@ function wordRow(w) {
 const BANDS = [[1, 100], [101, 500], [501, 1000], [1001, 2000], [2001, WORD_TOTAL]];
 const bandOf = n => BANDS.find(b => n >= b[0] && n <= b[1]) || BANDS[BANDS.length - 1];
 function bandStats(b) {
-  const rows = W.filter(w => w.i >= b[0] && w.i <= b[1] && playable(w));
+  const rows = DECK.slice(b[0] - 1, Math.min(b[1], WORD_TOTAL));
   const done = rows.filter(w => S.progress[w.i] && S.progress[w.i].learned).length;
   return { total: rows.length, done };
 }
@@ -49,7 +49,7 @@ function pageList(listEl, words, opts = {}) {
     let html = '';
     for (const w of slice) {
       if (opts.bands) {
-        const nat = bandOf(w.i);
+        const nat = bandOf(rankOf(w));
         let b = nat;
         /* the band you opened wins over the ladder band it happens to sit in,
            for every row inside that band, so the header above the list and the
@@ -128,8 +128,11 @@ route('today', {
        cards that are due, or, on a clear day, what is left of the goal. The
        goal itself lives in the ring, so the two never argue. */
     const ready = due || left || done;
+    const over = done > goal;
     const eyebrow = due ? 'Due today' : left ? 'New today' : 'Goal met';
-    const subline = left || due ? `${fmt(done)} of ${fmt(goal)} today` : 'cards done';
+    /* past the goal the ring stays full and the extra cards are said in words,
+       so it never reads "31 of 10" */
+    const subline = over ? `${fmt(done)} cards · goal met` : (left || due ? `${fmt(done)} of ${fmt(goal)} today` : 'cards done');
     const wk = last7();
     const top = CATS.slice(0, 4);
     return `
@@ -139,7 +142,7 @@ route('today', {
           <h1 class="large-title">Today</h1>
         </div>
         <button class="streak-chip" data-streak>
-          ${I.flame}<b>${S.streak.count}</b>
+          ${I.flame}<b>${currentStreak()}</b>
         </button>
       </div>
 
@@ -155,7 +158,7 @@ route('today', {
             ? `<button class="btn primary hero-cta" data-browse>Browse the deck</button>`
             : `<button class="btn primary" style="margin-top:16px" data-start>${done ? 'Continue' : 'Start session'}</button>`}
         </div>
-        <div class="hero-right">${ring(pct, 118, 11, fmt(done), 'of ' + fmt(goal))}</div>
+        <div class="hero-right">${ring(Math.min(pct, 1), 118, 11, fmt(Math.min(done, goal)), over ? 'goal met' : 'of ' + fmt(goal))}</div>
       </div>
 
       <div class="weekstrip">
@@ -307,11 +310,11 @@ function bindWords(root) {
 /* ---------------- Search ---------------- */
 route('search', {
   html: () => `
-    <div class="nav" style="padding-bottom:8px">
-      <div class="searchbar" style="flex:1">
+    <div class="nav searchnav" style="padding-bottom:8px">
+      <div class="searchbar">
         ${I.search}<input id="q" placeholder="Korean, romaja or English" autocomplete="off" autocapitalize="off" spellcheck="false">
       </div>
-      <button class="btn ghost" style="width:auto;height:40px;padding:0 8px" data-back>Cancel</button>
+      <button class="btn ghost cancel" data-back>Cancel</button>
     </div>
     <div id="results"><div class="empty"><div class="sub">Try 먹다, meokda, or eat</div></div></div>`,
   mount(root) {
@@ -394,7 +397,7 @@ function openWord(id) {
         <span class="foot wrap">${esc(w.c)}</span><span class="chev">${I.chev}</span></div>
     </div>
     <button class="btn primary" style="margin-top:16px" data-practice>Practise this word</button>
-    <p class="foot" style="text-align:center;margin-top:12px">Word ${w.i} of ${fmt(WORD_TOTAL)} · ${esc(w.p || '')}</p>
+    <p class="foot" style="text-align:center;margin-top:12px">Word ${fmt(rankOf(w))} of ${fmt(WORD_TOTAL)} · ${esc(w.p || '')}</p>
   `, {
     onMount(el) {
       el.querySelector('[data-fav]').addEventListener('click', (e) => {
@@ -451,9 +454,9 @@ route('progress', {
           <div class="foot">words learned</div>
           <div class="stat-row">
             <div><div class="headline">${fmt(dueTodayCount())}</div><div class="foot">due today</div></div>
-            <div><div class="headline">${S.streak.count}</div><div class="foot">day streak</div></div>
+            <div><div class="headline">${currentStreak()}</div><div class="foot">day streak</div></div>
             <div><div class="headline">${fmt(seen)}</div><div class="foot">seen</div></div>
-            <div><div class="headline">${days}</div><div class="foot">active days</div></div>
+            <div><div class="headline">${days}</div><div class="foot">active ${days === 1 ? 'day' : 'days'}</div></div>
           </div>
         </div>
       </div>
@@ -471,7 +474,7 @@ route('progress', {
         ${(() => { const cur = nowBandStart(); return BAND_STARTS.map((s, i) => {
           const b = [s + 1, RANKS[i]];
           const st = bandStats(b);
-          const seen = W.filter(w => w.i >= b[0] && w.i <= b[1] && playable(w) && S.progress[w.i] && S.progress[w.i].seen).length;
+          const seen = DECK.slice(b[0] - 1, Math.min(b[1], WORD_TOTAL)).filter(w => S.progress[w.i] && S.progress[w.i].seen).length;
           const pct = st.total ? Math.round((st.done / st.total) * 100) : 0;
           const seenPct = st.total ? Math.round((seen / st.total) * 100) : 0;
           const w = (n, p) => n ? `width:max(3px,${p}%)` : 'width:0';
@@ -536,7 +539,7 @@ route('you', {
       <div class="list">
         <button type="button" class="row" data-plan>
           <span class="row-icon">${I.bolt}</span>
-          <div class="grow"><div class="row-title">Kflash Pro</div><div class="row-sub">${S.plan === 'pro' ? 'Yearly · renews Dec 2027' : 'Not subscribed'}</div></div>
+          <div class="grow"><div class="row-title">Kflash Pro</div><div class="row-sub">${planRowText()}</div></div>
           ${S.plan === 'pro' ? '<span class="pill lime">Active</span>' : '<span class="foot">Free</span>'}<span class="chev">${I.chev}</span>
         </button>
       </div>
@@ -546,7 +549,7 @@ route('you', {
         <button type="button" class="row" data-goal><span class="row-icon">${I.today}</span>
           <div class="grow"><div class="row-title">Daily goal</div></div><span class="foot">${S.goal} cards</span><span class="chev">${I.chev}</span></button>
         <button type="button" class="row" data-level><span class="row-icon">${I.chart}</span>
-          <div class="grow"><div class="row-title">Deck start</div></div><span class="foot">Word ${fmt((S.startRank || 0) + 1)}</span><span class="chev">${I.chev}</span></button>
+          <div class="grow"><div class="row-title">Deck start</div><div class="row-sub">${levelTitle(S.level)}</div></div><span class="foot">Word ${fmt((S.startRank || 0) + 1)}</span><span class="chev">${I.chev}</span></button>
         <button type="button" class="row" data-replay><span class="row-icon">${I.book}</span>
           <div class="grow"><div class="row-title">Replay onboarding</div><div class="row-sub">The intro, level and goal, start to finish</div></div><span class="chev">${I.chev}</span></button>
         <button type="button" class="row" data-reminders><span class="row-icon">${I.clock}</span>
@@ -573,6 +576,7 @@ route('you', {
   mount(root) {
     $('[data-plan]', root).addEventListener('click', () => go('paywall'));
     $('[data-goal]', root).addEventListener('click', () => goalSheet());
+    $('[data-level]', root).addEventListener('click', () => levelSheet());
     $('[data-theme]', root).addEventListener('click', () => themeSheet());
     $('[data-type]', root).addEventListener('click', () => typeSheet());
     $('[data-reset]', root).addEventListener('click', () => resetSheet());
@@ -580,8 +584,8 @@ route('you', {
     $('[data-replay]', root).addEventListener('click', () => { S.onboarded = false; save(); HISTORY.length = 0; go('welcome', {}, { push: false }); });
     $('[data-reminders]', root).addEventListener('click', () => reminderSheet());
     $('[data-about]', root).addEventListener('click', () => sheet(`<div style="text-align:center;padding:10px 0 4px">
-        <div class="appicon" style="margin:0 auto"><img src="assets/icon.svg" alt="k-flash icon"></div>
-        <h2 class="title2 wm" style="margin-top:14px;font-size:24px">k-flash</h2>
+        <div class="appicon" style="margin:0 auto"><img src="assets/icon.svg" alt="Kflash icon"></div>
+        <h2 class="title2 wm" style="margin-top:14px;font-size:24px">Kflash</h2>
         <p class="foot" style="margin-top:6px">Korean vocabulary, one card at a time.<br>${fmt(WORD_TOTAL)} words, ${CATS.length} categories.</p>
         <p class="foot" style="margin-top:14px">Interactive prototype. Payments and accounts are simulated; nothing is charged and no personal data is collected.</p>
       </div>`));
@@ -636,6 +640,42 @@ function goalSheet() {
 }
 
 const TYPE_STEPS = [[1, 'Default'], [1.35, 'Large'], [1.7, 'Larger'], [2.2, 'Largest']];
+/* the plan row tells the truth about what was bought and when it renews */
+function planRowText() {
+  if (S.plan !== 'pro') return 'Not subscribed';
+  const bought = S.planBought === 'month' ? 'month' : 'year';
+  const since = S.planSince || Date.now();
+  const d = new Date(since);
+  d.setDate(d.getDate() + 3);                       /* the three free days come first */
+  if (bought === 'month') d.setMonth(d.getMonth() + 1); else d.setFullYear(d.getFullYear() + 1);
+  const when = d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  return `${bought === 'month' ? 'Monthly' : 'Yearly'} · renews ${when}`;
+}
+function levelTitle(id) {
+  const l = (typeof LEVELS !== 'undefined' ? LEVELS : []).find(x => x[0] === id);
+  return l ? l[1] : 'New to Korean';
+}
+/* the same four choices the intro offers, reachable from You for good */
+function levelSheet() {
+  const cur = S.level || 'beginner';
+  sheet(`<h2 class="title2">Deck start</h2>
+    <p class="sub" style="margin-top:6px">Where your deck begins. The same four choices as the intro.</p>
+    <div class="list" style="margin-top:14px">
+      ${LEVELS.map(([id, t, s]) => `<div class="row" data-lv="${id}">
+        <div class="grow"><div class="row-title">${t}</div><div class="row-sub">${s}</div></div>
+        ${id === cur ? `<span class="accent">${I.check}</span>` : ''}
+      </div>`).join('')}
+    </div>`, {
+    onMount(el) {
+      el.querySelectorAll('[data-lv]').forEach(r => r.addEventListener('click', () => {
+        S.level = r.dataset.lv;
+        S.startRank = LEVEL_RANK[r.dataset.lv] || 0;
+        save(); haptic(6); closeSheet();
+        setTimeout(() => go('you', {}, { push: false }), 180);
+      }));
+    },
+  });
+}
 function typeLabel() { const f = TYPE_STEPS.find(t => Math.abs(t[0] - (S.textScale || 1)) < 0.01); return f ? f[1] : 'Default'; }
 function typeSheet() {
   sheet(`<h2 class="title2">Text size</h2>

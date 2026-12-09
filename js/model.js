@@ -22,6 +22,10 @@ const DEAL = W.filter(playable).slice().sort((a, b) => dealRank(a) - dealRank(b)
 /* the browsable deck is strictly rank order, rank 1 to the last word, no gaps.
    DEAL is the teaching order (grammar pulled forward) and only the session uses it. */
 const DECK = W.filter(playable).slice().sort((a, b) => a.i - b.i);
+/* rank is the card's place in the deck, 1..WORD_TOTAL: the only number the app
+   ever shows a reader. w.i is an internal id and must never be printed as one. */
+const RANK_OF = new Map(DECK.map((w, k) => [w.i, k + 1]));
+const rankOf = w => RANK_OF.get(w && w.i != null ? w.i : w) || 0;
 /* the one number every screen counts: the words a reader can actually learn */
 const WORD_TOTAL = DEAL.length;
 
@@ -125,7 +129,10 @@ function seedDemo(st) {
   return st;
 }
 function applyTypeScale() {
-  document.documentElement.style.setProperty('--dt', String(S.textScale || 1));
+  const sc = S.textScale || 1;
+  document.documentElement.style.setProperty('--dt', String(sc));
+  /* the largest steps get their own layout rules: rows reflow, nothing clips */
+  document.documentElement.dataset.ts = sc >= 2 ? 'largest' : sc >= 1.5 ? 'larger' : '';
 }
 function save() { try { localStorage.setItem('kflash.v1', JSON.stringify(S)); } catch (e) { } }
 function resetProgress() {
@@ -186,6 +193,14 @@ function applyGrade(id, kind) {
   return st;
 }
 function todayDone() { return S.days[todayKey()] || 0; }
+/* the streak a reader actually has today: a missed day ends it now, not when
+   the next card is graded */
+function currentStreak() {
+  const s = S.streak || {};
+  if (!s.last) return 0;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  return s.last === todayKey() || s.last === todayKey(y) ? (s.count || 0) : 0;
+}
 function bumpStreak() {
   const k = todayKey();
   if (S.streak.last === k) return;

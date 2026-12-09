@@ -1642,7 +1642,8 @@ button.word-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2p
 .bm-bar i.done{background:var(--accent)}
 .bm-count{font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums;white-space:nowrap}
 .bm-count i{font-style:normal}
-.word-row .pos-glyph{width:18px;height:18px;flex:none;color:var(--text-3);margin-right:2px}
+.word-row .pos-glyph{width:calc(20px * var(--dt));height:calc(20px * var(--dt));max-width:26px;max-height:26px;
+  flex:none;color:var(--text-2);margin-right:2px}
 .paywall .pw-perks{flex:1 1 auto;justify-content:space-between;padding:24px 0 0}
 .bandmap-legend{font-size:12px;line-height:17px;color:var(--text-3);margin:10px 2px 4px;font-weight:400;letter-spacing:0}
 /* the paywall always clears the home indicator, and on a short phone the perks
@@ -1659,3 +1660,74 @@ button.word-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2p
   .paywall .pw-notnow{padding:10px}
   .paywall .pw-links{margin-top:4px}
 }
+
+/* ---------- batch 12: legibility, wrapping, and the largest text size ---------- */
+/* the deck gloss never dies mid-phrase: two lines, then an ellipsis */
+.word-row .word-en{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  overflow:hidden;white-space:normal;text-overflow:ellipsis;max-width:46%;word-break:normal;overflow-wrap:break-word}
+/* search: the field shrinks, Cancel never leaves the screen */
+.searchnav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.searchnav .searchbar{min-width:0;height:auto;min-height:44px;padding:6px 12px}
+.searchnav .searchbar input{min-width:0}
+.searchnav .btn.cancel{width:auto;height:auto;min-height:40px;padding:0 10px;flex:none;white-space:nowrap}
+/* the two course buttons stack instead of pushing past the edge */
+.gbtns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.gbtns .btn{flex:1 1 auto;min-width:0}
+/* a lesson number badge grows with the text instead of clipping its digits */
+.gnum{width:auto;min-width:26px;height:auto;min-height:26px;padding:2px 6px;border-radius:999px}
+.row-title,.row-sub,.foot,.headline,.sub,.caption,.band-count,.rung-label{overflow-wrap:break-word}
+.nav-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* at the two largest sizes every row reflows: labels wrap, rows grow, nothing clips */
+html[data-ts="larger"] .row,
+html[data-ts="largest"] .row{height:auto;min-height:var(--r-row,56px)}
+html[data-ts="largest"] .row .foot,
+html[data-ts="largest"] .row-sub{white-space:normal;text-align:right;max-width:48%}
+html[data-ts="largest"] .row-sub{text-align:left;max-width:100%}
+html[data-ts="largest"] .btn{white-space:normal;height:auto;min-height:48px;padding:12px 18px}
+html[data-ts="largest"] .nav{flex-wrap:wrap;row-gap:8px}
+html[data-ts="largest"] .nav-title{white-space:normal;overflow:visible;text-overflow:clip}
+html[data-ts="largest"] .word-row{flex-wrap:wrap;row-gap:6px}
+html[data-ts="largest"] .word-row .word-main{flex:1 1 60%}
+html[data-ts="largest"] .word-row .word-en{max-width:100%;text-align:left}
+html[data-ts="largest"] .gbtns{flex-direction:column}
+html[data-ts="largest"] .gbtns .btn{width:100%}
+html[data-ts="largest"] .section-label{flex-wrap:wrap;row-gap:6px}
+html[data-ts="largest"] .hero-left,html[data-ts="largest"] .grow{min-width:0}
+html[data-ts="largest"] .row-icon{flex:none}
+html[data-ts="largest"] .segmented{flex-wrap:wrap}
+html[data-ts="largest"] .stat-row{grid-template-columns:minmax(0,1fr)}
+/* a band header wraps instead of cutting "learned" off the count */
+.band{flex-wrap:wrap;row-gap:2px}
+.band-count{white-space:normal}
+/* the hero card and the series header stack at the largest size instead of
+   squeezing a button or a count into a column that no longer fits */
+html[data-ts="largest"] .hero-card{flex-direction:column;align-items:stretch;gap:14px}
+html[data-ts="largest"] .hero-card .hero-right{align-self:center}
+html[data-ts="largest"] .hero-cta{width:100%}
+html[data-ts="largest"] .hero-number{line-height:1.02}
+html[data-ts="largest"] .gbar{flex-wrap:wrap;row-gap:4px}
+html[data-ts="largest"] .btn{overflow-wrap:anywhere}
+html[data-ts="largest"] .card,html[data-ts="largest"] .list{overflow:visible}
+
+/* ---------- batch 12b ---------- */
+/* the chosen plan is unmistakable: accent ring, accent wash, and a tick */
+.pw-tile{position:relative}
+.pw-tile.on{background:var(--surface-2);box-shadow:inset 0 0 0 2px var(--accent) !important}
+.pw-tile.on .t-label{color:var(--accent-text)}
+.pw-tile.on .t-price{color:var(--text)}
+.pw-tile .t-check{display:none;position:absolute;top:9px;right:9px;width:18px;height:18px;color:var(--accent-text)}
+.pw-tile .t-check svg{width:18px;height:18px;display:block}
+.pw-tile.on .t-check{display:block}
+[data-theme="light"] .pw-tile.on{box-shadow:inset 0 0 0 2px var(--accent) !important}
+/* a hero button keeps its label on one line until the text size demands more room */
+.hero-card .btn{white-space:nowrap}
+html[data-ts="largest"] .hero-card .btn{white-space:normal}
+/* the deck gloss grows instead of being cut */
+.word-row .word-en{display:block;-webkit-line-clamp:unset;-webkit-box-orient:horizontal;
+  white-space:normal;overflow:visible;text-overflow:clip;max-width:46%;overflow-wrap:break-word}
+/* the lesson table reads left to right with no dead column */
+.gtab{text-align:left}
+.gtrow{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;text-align:left}
+.gt1{flex:0 0 auto;min-width:0}
+.gtrest{flex:1 1 auto;min-width:0;text-align:left}

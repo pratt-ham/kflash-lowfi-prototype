@@ -1,5 +1,5 @@
 /* k-flash service worker: fresh HTML and JS, instant audio and emoji */
-const VERSION = 'kflash-v9';
+const VERSION = 'kflash-v10';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './css/tokens.css', './css/app.css'];
 const ASSET_CACHE = VERSION + '-assets';
 

@@ -51,7 +51,7 @@ function emojiGlyph(w) {
 /* the brand: the ㅋ speech bubble and the wordmark are one lockup, everywhere */
 function brandLockup(size) {
   const px = size || 30;
-  return `<span class="lockup"><img class="lockup-mark" src="assets/icon.svg" alt="" style="width:${px}px;height:${px}px"><span class="lockup-word wm">k-flash</span></span>`;
+  return `<span class="lockup"><img class="lockup-mark" src="assets/icon.svg" alt="" style="width:${px}px;height:${px}px"><span class="lockup-word wm">Kflash</span></span>`;
 }
 
 /* the only way an emoji reaches a screen: one component, five sizes */
@@ -74,23 +74,25 @@ const POS_GROUP = w => {
   return 'other';
 };
 const POS_SHAPE = {
-  noun: '<circle cx="12" cy="12" r="6"/>',
-  verb: '<path d="M5 12h12M12.5 7.2L17.5 12l-5 4.8"/>',
-  adjective: '<path d="M12 4.5l3 7.5-3 7.5-3-7.5z"/>',
-  adverb: '<path d="M5 8.5h9M5 12h13M5 15.5h6"/>',
-  pronoun: '<circle cx="12" cy="9" r="3.2"/><path d="M6.2 19a5.9 5.9 0 0111.6 0"/>',
-  particle: '<path d="M9.5 12h5"/><circle cx="7" cy="12" r="2"/><circle cx="17" cy="12" r="2"/>',
-  ending: '<path d="M9 5.5v13M9 5.5h8M9 18.5h8"/>',
-  copula: '<path d="M7 12h10M12 7v10"/>',
-  determiner: '<path d="M6 6.5h12M6 12h8M6 17.5h12"/>',
-  exclamation: '<path d="M12 6.5v7.5M12 18h.01"/>',
-  conjunction: '<path d="M6.5 8c3.2 0 2.4 8 5.5 8s2.3-8 5.5-8"/>',
-  other: '<circle cx="12" cy="12" r="2.4"/>',
+  /* one shape per part of speech, built to be told apart at a glance: solid
+     silhouettes against line shapes, never two near-identical outlines */
+  noun:       '<circle cx="12" cy="12" r="6.2" fill="currentColor" stroke="none"/>',
+  verb:       '<path d="M6.5 5.5l12 6.5-12 6.5z" fill="currentColor" stroke="none"/>',
+  adjective:  '<path d="M12 4.6l7.4 7.4-7.4 7.4-7.4-7.4z" fill="currentColor" stroke="none"/>',
+  adverb:     '<path d="M5 7.5h14M5 12h14M5 16.5h9" stroke-width="2.6"/>',
+  pronoun:    '<circle cx="12" cy="8.6" r="3.4" fill="currentColor" stroke="none"/><path d="M5.6 19.2a6.4 6.4 0 0112.8 0z" fill="currentColor" stroke="none"/>',
+  particle:   '<circle cx="8" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="2.6" fill="currentColor" stroke="none"/>',
+  ending:     '<rect x="6.2" y="6.2" width="11.6" height="11.6" rx="2" fill="currentColor" stroke="none"/>',
+  copula:     '<path d="M12 5.6v12.8M5.6 12h12.8" stroke-width="2.8"/>',
+  determiner: '<rect x="5.8" y="5.8" width="12.4" height="12.4" rx="2.4" stroke-width="2.4"/>',
+  exclamation:'<path d="M12 5.4v9.4" stroke-width="3"/><circle cx="12" cy="18.4" r="1.7" fill="currentColor" stroke="none"/>',
+  conjunction:'<path d="M5.6 8.4L12 15.6l6.4-7.2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  other:      '<circle cx="12" cy="12" r="5.6" stroke-width="2.4"/>',
 };
 function posGlyph(w) {
   const g = POS_GROUP(w);
-  return `<svg class="pos-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${POS_SHAPE[g]}</svg>`;
+  return `<svg class="pos-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${POS_SHAPE[g]}</svg>`;
 }
 
 function emojiHTML(w, size) {
@@ -215,7 +217,8 @@ function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
 /* ---------- the rank ladder: one component, Today and the summary both use it ---------- */
 const RANKS = [100, 500, 1000, 2000, WORD_TOTAL];
 function rankStats(n) {
-  const rows = W.filter(w => w.i <= n && playable(w));
+  /* by rank, not by id: the last rung has to hold every card in the deck */
+  const rows = DECK.slice(0, Math.min(n, WORD_TOTAL));
   const done = rows.filter(w => S.progress[w.i] && S.progress[w.i].learned).length;
   return { total: rows.length, done };
 }
@@ -412,7 +415,9 @@ function go(name, params = {}, opts = {}) {
 function back() {
   HISTORY.pop();
   const prev = HISTORY[HISTORY.length - 1];
-  if (!prev) { go('today', {}, { push: false }); return; }
+  /* never drop an unfinished intro on Today: with nothing behind this screen,
+     the way back is the start of the intro */
+  if (!prev) { go(S.onboarded ? 'today' : 'welcome', {}, { push: false }); return; }
   HISTORY.pop();
   go(prev.name, prev.params, { dir: 'back', push: true });
 }

@@ -78,7 +78,7 @@ const WELCOME = [
   },
   {
     title: 'One deck,<br>twenty-one topics.',
-    sub: 'Frequency order by default, topics when you want them. k-flash keeps the queue, you keep the streak.',
+    sub: 'Frequency order by default, topics when you want them. Kflash keeps the queue, you keep the streak.',
     art: onbPileArt,
   },
 ];
@@ -173,8 +173,9 @@ const LEVELS = [
 const LEVEL_RANK = { beginner: 0, hangul: 400, inter: 1500, adv: 3000 };
 
 route('level', {
+  /* the first step of the intro: there is nothing behind it, so no back control */
   html: () => `<div class="onb">
-      <div class="onb-top"><button class="icon-btn plain" data-back>${I.back}</button></div>
+      <div class="onb-top"></div>
       <h1 class="large-title" style="margin:14px 0 8px">Where are you<br>with Korean?</h1>
       <p class="sub" style="margin-bottom:22px">This sets where your deck starts. You can change it later.</p>
       <div class="list" id="levels">
@@ -255,7 +256,7 @@ route('reminders', {
     $('[data-on]', root).addEventListener('click', () => {
       // iOS system permission sheet
       sheet(`<div class="sysalert">
-          <div class="sysalert-body"><h3>“k-flash” Would Like to Send You Notifications</h3>
+          <div class="sysalert-body"><h3>“Kflash” Would Like to Send You Notifications</h3>
           <p>Notifications may include alerts, sounds and icon badges. These can be configured in Settings.</p></div>
           <div class="sysalert-actions">
             <button class="sa" data-dont>Don’t Allow</button>
@@ -308,18 +309,20 @@ route('paywall', {
         <button class="icon-btn plain" data-close>${I.x}</button>
       </div>
       <div class="pw-head">
-        <div class="pw-icon"><img src="assets/icon.svg" alt="k-flash"></div>
+        <div class="pw-icon"><img src="assets/icon.svg" alt="Kflash"></div>
         <h1 class="pw-title">Kflash Pro</h1>
         <p class="pw-sub">All ${fmt(WORD_TOTAL)} words, every deck, native audio and the full Hangul course.</p>
       </div>
       <div class="pw-plans" id="plans" role="radiogroup" aria-label="Plan">
         <div class="pw-tile on" data-plan="year" role="radio" aria-checked="true" tabindex="0">
+          <span class="t-check">${I.check}</span>
           <span class="t-label">Yearly</span>
           <span class="t-price">$99</span>
           <span class="t-per">per year</span>
           <span class="t-trial">3 days free</span>
         </div>
         <div class="pw-tile" data-plan="month" role="radio" aria-checked="false" tabindex="0">
+          <span class="t-check">${I.check}</span>
           <span class="t-label">Monthly</span>
           <span class="t-price">$13</span>
           <span class="t-per">per month</span>
@@ -364,7 +367,7 @@ route('paywall', {
       btn.style.pointerEvents = 'none';
       haptic(12);
       setTimeout(() => {
-        S.plan = 'pro'; save();
+        S.plan = 'pro'; S.planBought = plan; S.planSince = Date.now(); save();
         sheet(`<div style="text-align:center;padding:14px 6px 4px">
             <div class="tick">${I.check}</div>
             <h2 class="title2" style="margin-top:14px">You’re in</h2>
