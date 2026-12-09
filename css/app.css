@@ -1954,3 +1954,27 @@ html[data-ts="largest"] .hero-card{padding:14px 16px;gap:2px 10px}
 html[data-ts="largest"] .hero-card .hero-number{font-size:min(calc(64px * var(--dt)), 88px);line-height:1.02}
 html[data-ts="largest"] .hero-card{padding:12px 16px}
 html[data-ts="largest"] .hero-card .sub{font-size:min(calc(15px * var(--dt)), 26px);line-height:1.28}
+
+/* ---------- fixes30: the Today CTA label stays on one line at every text size ----------
+   fixes27 let the hero button wrap so a big label would not be clipped, and at
+   Largest on a 360 phone "Start session" took two lines, grew the button to 121px
+   and pushed its bottom 73px behind the tab bar. The label is now capped and kept
+   on one line at the two big sizes, and the button keeps its 46px height, so the
+   card never grows into the bar. If a label cannot fit at 16px the cap is what
+   gives, never the bar. */
+.hero-card .btn{white-space:nowrap}
+html[data-ts="larger"] .hero-card .btn,
+html[data-ts="largest"] .hero-card .btn{grid-column:1/-1;grid-row:4;width:100%;
+  white-space:nowrap;overflow-wrap:normal;font-size:16px !important;line-height:1.1;
+  height:46px;min-height:46px;padding:0 14px}
+@media (max-width:380px){
+  html[data-ts="larger"] .hero-card .btn,
+  html[data-ts="largest"] .hero-card .btn{font-size:15px !important;padding:0 12px}
+}
+
+/* the 46px button cleared the bar by 2px at 360 Largest, which reads as touching;
+   the number gives up 12px on that phone so the CTA keeps a real gap */
+@media (max-width:380px){
+  html[data-ts="largest"] .hero-card .hero-number{font-size:min(calc(64px * var(--dt)), 76px)}
+  html[data-ts="largest"] .hero-card{padding:10px 14px}
+}
