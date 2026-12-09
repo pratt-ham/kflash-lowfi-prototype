@@ -28,6 +28,13 @@
   --sky:#6EC1FF;    --sky-wash:rgba(110,193,255,.18);
   --pink:#FF8FCB;   --pink-wash:rgba(255,143,203,.18);
 
+  /* text-safe hues: the same meaning, at a weight that passes contrast on the
+     current background. Fills and dots keep the bright hue; text uses these. */
+  --accent-text:#89FF00;
+  --lime-text:#89FF00; --violet-text:#A78BFA; --amber-text:#FFC24B;
+  --coral-text:#FF6B6B; --sky-text:#6EC1FF; --pink-text:#FF8FCB;
+  --review-text:#FFC24B; --repeat-text:#FF6B6B;
+
   /* legacy names kept so old rules resolve to the same meanings */
   --learned:#89FF00;
   --review:#FFC24B;
@@ -46,6 +53,7 @@
 
   /* spacing */
   --pad:20px;
+  --dt:1;
   --safe-top:59px;
   --safe-bottom:34px;
 
@@ -56,21 +64,21 @@
   --font-brand:"Fredoka",var(--font);
 
   /* display scale - the hero number is the loudest thing on a screen */
-  --fs-hero:68px;   --lh-hero:.92;  --tr-hero:-2.6px;
-  --fs-hero-sm:46px;--lh-hero-sm:.96;--tr-hero-sm:-1.6px;
+  --fs-hero:calc(68px * var(--dt));   --lh-hero:.92;  --tr-hero:-2.6px;
+  --fs-hero-sm:calc(46px * var(--dt));--lh-hero-sm:.96;--tr-hero-sm:-1.6px;
 
   /* text scale: Apple's default Dynamic Type table */
-  --fs-largetitle:34px; --lh-largetitle:41px;
-  --fs-title1:28px;     --lh-title1:34px;
-  --fs-title2:22px;     --lh-title2:28px;
-  --fs-title3:20px;     --lh-title3:25px;
-  --fs-headline:17px;   --lh-headline:22px;
-  --fs-body:17px;       --lh-body:22px;
-  --fs-callout:16px;    --lh-callout:21px;
-  --fs-subhead:15px;    --lh-subhead:20px;
-  --fs-footnote:13px;   --lh-footnote:18px;
-  --fs-caption1:12px;   --lh-caption1:16px;
-  --fs-caption2:11px;   --lh-caption2:13px;
+  --fs-largetitle:calc(34px * var(--dt)); --lh-largetitle:calc(41px * var(--dt));
+  --fs-title1:calc(28px * var(--dt));     --lh-title1:calc(34px * var(--dt));
+  --fs-title2:calc(22px * var(--dt));     --lh-title2:calc(28px * var(--dt));
+  --fs-title3:calc(20px * var(--dt));     --lh-title3:calc(25px * var(--dt));
+  --fs-headline:calc(17px * var(--dt));   --lh-headline:calc(22px * var(--dt));
+  --fs-body:calc(17px * var(--dt));       --lh-body:calc(22px * var(--dt));
+  --fs-callout:calc(16px * var(--dt));    --lh-callout:calc(21px * var(--dt));
+  --fs-subhead:calc(15px * var(--dt));    --lh-subhead:calc(20px * var(--dt));
+  --fs-footnote:calc(13px * var(--dt));   --lh-footnote:calc(18px * var(--dt));
+  --fs-caption1:calc(12px * var(--dt));   --lh-caption1:calc(16px * var(--dt));
+  --fs-caption2:calc(11px * var(--dt));   --lh-caption2:calc(13px * var(--dt));
 
   /* elevation */
   --sh-1:0 2px 10px rgba(0,0,0,.40);
@@ -103,13 +111,18 @@ body[data-theme="light"]{
   --surface-3:#E7E7E2;
   --text:#08080A;
   --text-2:rgba(60,60,67,.72);
-  --text-3:rgba(60,60,67,.38);
+  --text-3:#6B6B70;
   --sep:rgba(0,0,0,.08);
   --glass:rgba(255,255,255,.74);
   --glass-strong:rgba(255,255,255,.92);
   --glass-edge:rgba(0,0,0,.06);
   --glass-sheen:rgba(255,255,255,.6);
   --shadow:0 24px 60px rgba(0,0,0,.16);
+  /* lime is unreadable as text on white: darken the ink, keep the fill */
+  --accent-text:#3F7A00;
+  --lime-text:#3F7A00; --violet-text:#5A3EC8; --amber-text:#8A5B00;
+  --coral-text:#C0392B; --sky-text:#1A6BA6; --pink-text:#A3266F;
+  --review-text:#8A5B00; --repeat-text:#C0392B;
   --sh-1:0 2px 10px rgba(0,0,0,.06);
   --sh-2:0 12px 30px rgba(0,0,0,.10);
   --sh-3:0 30px 70px rgba(0,0,0,.16);

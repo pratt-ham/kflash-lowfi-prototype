@@ -1,6 +1,7 @@
 /* Kflash - boot */
 
 syncChrome();
+applyTypeScale();
 loadVoices();
 
 function startRoute() {
@@ -26,3 +27,8 @@ setInterval(() => {
 }, 20000);
 
 window.KFLASH = { state: () => S, go, words: W, cats: CATS, routes: ROUTES };
+
+/* installable: the app works from the home screen, and audio and emoji are instant */
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}

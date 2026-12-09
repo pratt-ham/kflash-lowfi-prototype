@@ -39,21 +39,18 @@ function accepted(w, dir, input) {
 
 function buildQueue(mode, id) {
   const start = S.startRank || 0;
-  if (mode === 'trial') {
-    const picks = DEAL.filter(w => w.eko && w.en && w.en.length < 14 && !/^[pe]\./.test(w.p || '') && w.i > start + 20 && w.i < start + 400).slice(0, 2);
-    return picks.map(w => w.i);
-  }
   if (mode === 'single') return [Number(id)];
   const now = Date.now();
   const due = Object.entries(S.progress).filter(([, p]) => p.seen && p.due <= now && !p.learned).map(([i]) => +i);
-  const usable = w => w.eko && !/^[pe]\./.test(w.p || '') && isDealable(w);
+  const usable = w => w.eko && !/^[pe]\./.test(w.p || '') && playable(w);
   const fresh = DEAL.filter(w => w.i >= start && usable(w) && !S.progress[w.i]).slice(0, 40).map(w => w.i);
   const queue = [...due, ...fresh].slice(0, S.goal);
   return queue.length ? queue : fresh.slice(0, S.goal);
 }
 
 function currentCard() { return BY_ID.get(SESSION.queue[SESSION.idx]); }
-function cardDir(i) { return i % 2 === 0 ? 'kr2en' : 'en2kr'; }
+/* Korean in, English out: the reader has an English keyboard, not a Korean one. */
+function cardDir() { return 'kr2en'; }
 
 const POS = { 'v.': 'verb', 'a.': 'adjective', 'adv.': 'adverb', 'n.': 'noun', 'n.b.': 'noun',
   'pron.': 'pronoun', 'p.case': 'particle', 'p.sub.': 'particle', 'p.conj.': 'conjunction',
@@ -77,7 +74,6 @@ function cardHTML(w, dir, count) {
   if (isGrammarCard(w)) {
     return `
     <div class="card-body">
-      <div class="swipe-pill" id="swipepill"><span></span></div>
       <div class="eyebrow" style="margin-bottom:14px">Grammar</div>
       <div class="hangul" ${hangulStyle(w.h)}>${esc(w.h)}</div>
       <div class="rom-line"><span class="rom">${esc(w.r || '')}</span><button class="say-lime" data-say="${esc(w.h)}" data-id="${w.i}" aria-label="Play pronunciation">${I.speaker}</button></div>
@@ -89,11 +85,14 @@ function cardHTML(w, dir, count) {
     </div>`;
   }
   const isKr2En = dir === 'kr2en';
+  /* first sight is passive: look, flip, then Learned. Only a card seen before asks for typing. */
+  const seenBefore = !!(S.progress[w.i] && S.progress[w.i].seen);
+  const passive = !seenBefore;
   return `
     <div class="card-body">
     
     <span class="rank-chip">#${fmt(w.i)}</span>
-    ${emojiImg(w) ? `<div class="emoji">${emojiImg(w)}</div>` : ''}
+    ${emojiHTML(w, 64)}
     ${isKr2En
       ? `<div class="hangul" ${hangulStyle(w.h)}>${esc(w.h)}</div>
          <div class="rom-line"><span class="rom">${esc(w.r || '')}</span><button class="say-lime" data-say="${esc(w.h)}" data-id="${w.i}" aria-label="Play pronunciation">${I.speaker}</button></div>
@@ -102,11 +101,13 @@ function cardHTML(w, dir, count) {
          <div class="rom">${esc(w.e ? '' : '')}type it in Korean</div>`}
     </div>
     <div class="card-foot">
-    <div class="answer-field">
-      <input id="ans" placeholder="${isKr2En ? 'Type the meaning' : 'Type it in Korean'}" autocomplete="off" autocapitalize="off" spellcheck="false">
+    ${passive
+      ? `<button class="btn primary" data-reveal-card>Show the meaning</button>`
+      : `<div class="answer-field">
+      <input id="ans" placeholder="Type the meaning" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button class="send" data-submit aria-label="Check answer">${I.arrow}</button>
     </div>
-    <div class="hints" id="hints"></div></div>`;
+    <div class="hints" id="hints"></div>`}</div>`;
 }
 
 route('session', {
@@ -128,10 +129,13 @@ route('session', {
     return `<div class="session">
       <div class="session-head">
         <button class="icon-btn plain" data-quit>${I.x}</button>
-        <div class="session-progress"><i id="pbar" style="width:${100 / SESSION.queue.length}%"></i></div>
+        <div class="session-progress"><i id="pbar" style="width:${(1 / SESSION.queue.length) * 100}%"></i></div>
         <span class="foot mono-num" id="scount">1/${SESSION.queue.length}</span>
       </div>
-      <div class="stack-wrap"><div class="stack" id="stack"></div></div>
+      <div class="stack-wrap">
+        <div class="swipe-pill" id="swipepill"><span></span></div>
+        <div class="stack" id="stack"></div>
+      </div>
     </div>`;
   },
   mount(root) {
@@ -163,21 +167,26 @@ function renderStack(root) {
   const w = currentCard();
   const dir = cardDir(SESSION.idx);
   const count = `${SESSION.idx + 1}/${SESSION.queue.length}`;
-  const behind = [2, 1].map(k => {
-    if (SESSION.idx + k >= SESSION.queue.length) return '';
-    return `<div class="pcard behind" style="transform:translateY(${k * 9}px) scale(${1 - k * 0.045}) rotate(${k % 2 ? 2.2 : -1.8}deg);opacity:${1 - k * 0.25}"></div>`;
-  }).join('');
-  stack.innerHTML = `${behind}
-    <div class="pcard top" id="topcard">
-      <div class="swipe-pill" id="swipepill"><span></span></div>
+  stack.innerHTML = deckPile(`<div class="pcard top" id="topcard">
       ${cardHTML(w, dir, count)}
-    </div>`;
+    </div>`, { id: 'pile' });
   SESSION.phase = 'ask';
   SESSION.attempts = 0;
   const input = $('#ans', stack);
   if (input) {
     input.focus({ preventScroll: true });
     input.addEventListener('keydown', e => { if (e.key === 'Enter') submitAnswer(root); });
+    input.addEventListener('focus', () => {
+      setTimeout(() => {
+        const vv = window.visualViewport, wrap = document.querySelector('.stack-wrap');
+        if (vv && wrap) wrap.style.paddingBottom = Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + 'px';
+        input.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 260);
+    });
+    input.addEventListener('blur', () => {
+      const wrap = document.querySelector('.stack-wrap');
+      if (wrap) wrap.style.paddingBottom = '';
+    });
     $('#topcard [data-submit]', stack).addEventListener('click', () => submitAnswer(root));
     const send = $('#topcard .send', stack);
     if (send) {
@@ -189,7 +198,7 @@ function renderStack(root) {
     const rev = $('#topcard [data-reveal-card]', stack);
     if (rev) rev.addEventListener('click', () => revealCard(root, true));
   }
-  $('#pbar', root || document).style.width = `${(SESSION.idx / SESSION.queue.length) * 100}%`;
+  $('#pbar', root || document).style.width = `${((SESSION.idx + 1) / SESSION.queue.length) * 100}%`;
   const sc = $('#scount', root || document);
   if (sc) sc.textContent = count;
   bindDrag(root);
@@ -240,16 +249,15 @@ function revealCard(root, correct) {
       ${dir === 'kr2en' ? '' : `<div class="rom" style="margin-top:2px">${esc(w.r || '')}</div>`}
       ${w.eko ? `<div class="ex say-line"><button class="say" data-say="${esc(w.eko)}" aria-label="Play example">${I.speaker}</button><div><span class="kr">${esc(w.eko)}</span>${esc(w.een || '')}</div></div>` : ''}
       <div class="grades">
-        <button class="grade p" data-grade="repeat"><i></i><span>Repeat</span></button>
-        <button class="grade r" data-grade="review"><i></i><span>Review</span></button>
-        <button class="grade l" data-grade="learned"><i></i><span>Learned</span></button>
+        ${passive ? '' : `<button class="grade p" data-grade="repeat"><span>Repeat</span></button>
+        <button class="grade r" data-grade="review"><span>Review</span></button>`}
+        <button class="grade l" data-grade="learned"><span>Learned</span></button>
       </div>
     </div>`);
   if (!correct) {
-    // third miss: answer shown, card is a Repeat
-    const stamp = $('.stamp.p', card);
-    stamp.style.opacity = 1;
-    setTimeout(() => grade('repeat', root), 1600);
+    /* third miss: the answer stays until the reader chooses. Nothing auto-advances. */
+    card.querySelectorAll('[data-grade]').forEach(b => b.addEventListener('click', () => grade(b.dataset.grade, root)));
+    bindDrag(root);
     return;
   }
   card.querySelectorAll('[data-grade]').forEach(b => b.addEventListener('click', () => grade(b.dataset.grade, root)));
@@ -293,7 +301,7 @@ function bindDrag(root) {
   if (!card || card.dataset.drag) return;
   card.dataset.drag = '1';
   let sx = 0, sy = 0, dragging = false, moved = false;
-  const pill = $('#swipepill', card);
+  const pill = $('#swipepill', document);
   const pillText = pill ? $('span', pill) : null;
   const showPill = (label, color, t) => {
     if (!pill) return;
@@ -302,7 +310,7 @@ function bindDrag(root) {
     pill.style.borderColor = color;
     pill.style.opacity = t * 0.35 > 0.05 ? Math.min(1, t) : 0;
   };
-  const edge = (color, t) => { card.style.boxShadow = t > 0.05 ? `inset 0 0 0 1px ${color}` : ''; card.style.opacity = 1; };
+  const edge = (color, t) => { card.style.boxShadow = ''; card.style.opacity = String(1 - Math.min(0.05, t * 0.05)); };
   card.addEventListener('pointerdown', e => {
     if (e.target.closest('input,button')) return;
     dragging = true; moved = false; sx = e.clientX; sy = e.clientY;
@@ -314,6 +322,8 @@ function bindDrag(root) {
     const dx = e.clientX - sx, dy = e.clientY - sy;
     if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
     card.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx * 0.045}deg)`;
+    const pile = $('#pile', document);
+    if (pile) pile.style.setProperty('--pull', String(clamp(Math.max(Math.abs(dx) / 130, dy / 150), 0, 1)));
     const right = clamp((dx - 30) / 70, 0, 1), left = clamp((-dx - 30) / 70, 0, 1), down = clamp((dy - 40) / 70, 0, 1);
     if (right >= left && right >= down) { showPill('Learned', 'rgba(137,255,0,.9)', right); edge('rgba(137,255,0,.35)', right); }
     else if (left >= down) { showPill('Repeat', 'rgba(255,107,107,.9)', left); edge('rgba(255,107,107,.35)', left); }
@@ -324,10 +334,12 @@ function bindDrag(root) {
     dragging = false;
     const dx = e.clientX - sx, dy = e.clientY - sy;
     card.style.transition = 'transform .45s cubic-bezier(.32,.72,0,1)';
-    if (SESSION.phase !== 'reveal' || !moved) { card.style.transform = ''; showPill('', 'transparent', 0); edge('transparent', 0); return; }
-    if (dx > 80) grade('learned', root);
-    else if (dx < -80) grade('repeat', root);
-    else if (dy > 90) grade('review', root);
+    const pileEl = $('#pile', document);
+    if (pileEl) pileEl.style.setProperty('--pull', '0');
+    if (!moved) { card.style.transform = ''; showPill('', 'transparent', 0); edge('transparent', 0); return; }
+    if (dx > 60) grade('learned', root);
+    else if (dx < -60) grade('repeat', root);
+    else if (dy > 70) grade('review', root);
     else { card.style.transform = ''; showPill('', 'transparent', 0); edge('transparent', 0); }
   };
   card.addEventListener('pointerup', end);
@@ -339,14 +351,13 @@ route('summary', {
   html() {
     const r = SESSION.results;
     const mins = Math.max(1, Math.round((Date.now() - SESSION.started) / 60000));
-    const trial = SESSION.mode === 'trial';
     const gained = Math.max(0, learnedCount() - (SESSION.learnedBefore || 0));
     return `<div class="sum-hero">
         <div class="sum-badge">${I.check}</div>
-        <h1 class="large-title" style="font-size:28px">${trial ? 'That’s the loop' : 'Session done'}</h1>
-        <p class="sub">${trial ? 'Two cards down. k-flash does this with 5,000.' : `${SESSION.startCount} cards in ${mins} minute${mins > 1 ? 's' : ''}.`}</p>
+        <h1 class="large-title">Session done</h1>
+        <p class="sub">${SESSION.startCount} cards in ${mins} minute${mins > 1 ? 's' : ''}.</p>
       </div>
-      ${trial ? '' : `<div class="sum-gain">
+      ${`<div class="sum-gain">
         <div class="sum-gain-num">+${fmt(gained)}</div>
         <div class="sum-gain-label">words moved into the ladder</div>
       </div>`}
@@ -363,20 +374,13 @@ route('summary', {
         <div class="foot">${todayDone()} cards today · goal ${S.goal}</div></div>
       </div>
       <div style="height:22px"></div>
-      <button class="btn primary" data-done>${trial ? 'Continue' : 'Done'}</button>`;
+      <button class="btn primary" data-done>Done</button>`;
   },
   mount(root) {
     $('[data-done]', root).addEventListener('click', () => {
-      if (SESSION.mode === 'trial') { go('paywall'); return; }
       HISTORY.length = 0;
       go('today', {}, { push: true });
     });
   },
 });
 
-/* trial entry: 2 cards, then paywall */
-route('trial', {
-  cls: 'no-pad',
-  html() { return ROUTES.session.html({ mode: 'trial' }); },
-  mount(root) { ROUTES.session.mount(root); },
-});

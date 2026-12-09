@@ -46,6 +46,15 @@ function emojiCode(e) {
   if (![...first].some(c => c.codePointAt(0) > 0x2000)) return '';   /* plain text, not an emoji */
   return [...first].map(c => c.codePointAt(0).toString(16).padStart(4, '0')).join('-');
 }
+/* the only way an emoji reaches a screen: one component, five sizes */
+const EMOJI_SIZES = [64, 56, 24, 20, 16];
+function emojiHTML(w, size) {
+  const img = emojiImg(w);
+  if (!img) return '';                     /* no emoji: no space reserved */
+  if (!EMOJI_SIZES.includes(size)) console.warn('emoji size not on the scale:', size);
+  return `<span class="emoji emoji-${size}" aria-hidden="true">${img}</span>`;
+}
+
 function emojiImg(w) {
   const isObj = w && typeof w === 'object';
   const e = isObj ? (w.e || '') : (w || '');
@@ -128,21 +137,37 @@ function voiceSheet() {
     },
   });
 }
+/* one deck pile, used by onboarding, the session card and anywhere a deck shows */
+const PILE_LAYERS = [
+  { y: 8, s: .962, r: -.35, o: .85 },
+  { y: 15, s: .925, r: .3, o: .7 },
+  { y: 23, s: .888, r: -.2, o: .55 },
+];
+function deckPile(inner, opts) {
+  const id = opts && opts.id ? ` id="${opts.id}"` : '';
+  const cls = (opts && opts.cls) || '';
+  const layers = PILE_LAYERS.map((l, i) =>
+    `<div class="pile-layer" style="--y:${l.y}px;--s:${l.s};--r:${l.r}deg;--o:${l.o};z-index:${9 - i}"></div>`).join('');
+  return `<div class="deckpile ${cls}"${id}>${layers}<div class="pile-top" style="z-index:20">${inner}</div></div>`;
+}
+
 /* shared number formatting: one definition, visible to every screen file */
 function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
 
 /* ---------- the rank ladder: one component, Today and the summary both use it ---------- */
 const RANKS = [100, 500, 1000, 2000, 4983];
 function rankStats(n) {
-  const rows = W.filter(w => w.i <= n);
+  const rows = W.filter(w => w.i <= n && playable(w));
   const done = rows.filter(w => S.progress[w.i] && S.progress[w.i].learned).length;
   return { total: rows.length, done };
 }
 function ladderHTML(opts) {
   const small = !!(opts && opts.small);
+  const preview = opts && typeof opts.preview === 'number' ? opts.preview : null;
   return `<div class="ladder${small ? ' small' : ''}">${RANKS.map((n, i) => {
     const st = rankStats(n);
-    const pct = st.total ? st.done / st.total : 0;
+    let pct = st.total ? st.done / st.total : 0;
+    if (preview !== null) pct = i === 0 ? preview : Math.max(0, preview - i * 0.18);
     const complete = st.total > 0 && st.done >= st.total;
     const now = !complete && RANKS.slice(0, i).every(m => { const r = rankStats(m); return r.done >= r.total; });
     return `<div class="rung ${complete ? 'done' : ''} ${now ? 'now' : ''}" data-rank="${n}">
@@ -239,7 +264,16 @@ function go(name, params = {}, opts = {}) {
   /* status bar sits on its own blur layer, never on raw content */
   let sb = app.querySelector(':scope > .statusblur');
   if (!sb) { sb = document.createElement('div'); sb.className = 'statusblur'; app.appendChild(sb); }
+  screen.querySelectorAll('.hangul,.word-h,.hg,.mini-card span,.wd-hero .hangul').forEach(el => el.setAttribute('lang', 'ko'));
   screen.scrollTop = 0;
+  /* failsafe: whatever the animation did, the screen is fully visible shortly after mount */
+  setTimeout(() => {
+    document.querySelectorAll('.screen').forEach(el => {
+      el.style.opacity = '';
+      if (getComputedStyle(el).opacity !== '1') el.style.opacity = '1';
+      el.style.transform = '';
+    });
+  }, 500);
   if (opts.push !== false) HISTORY.push({ name, params });
   syncChrome();
   return screen;
@@ -313,7 +347,9 @@ function ring(pct, size = 132, stroke = 10, label = '', sub = '') {
 /* sheets */
 function sheet(html, { onMount } = {}) {
   const layer = $('#sheet-layer');
-  layer.innerHTML = `<div class="sheet-backdrop" data-sheet-close></div><div class="sheet"><div class="grabber"></div>${html}</div>`;
+  layer.innerHTML = `<div class="sheet-backdrop" data-sheet-close></div><div class="sheet">
+    <div class="grabber" data-grab aria-hidden="true"></div>
+    <button class="sheet-close" data-sheet-close aria-label="Close">✕</button>${html}</div>`;
   layer.classList.add('on');
   requestAnimationFrame(() => layer.classList.add('shown'));
   if (onMount) onMount(layer.querySelector('.sheet'));
@@ -333,7 +369,7 @@ function searchWords(q, limit = 60) {
   if (!s) return [];
   const out = [];
   for (const w of W) {
-    if (w.hide) continue;
+    if (!playable(w)) continue;
     const h = w.h.toLowerCase(), r = (w.r || '').toLowerCase(), en = w.en.toLowerCase();
     if (h.startsWith(s) || en.startsWith(s)) out.unshift(w);
     else if (h.includes(s) || en.includes(s) || r.includes(s)) out.push(w);
@@ -341,3 +377,32 @@ function searchWords(q, limit = 60) {
   }
   return out.slice(0, limit);
 }
+
+/* the grabber drags the sheet, and letting go past 80pt dismisses it */
+(function sheetDrag() {
+  let sheetEl = null, startY = 0, dy = 0, active = false;
+  document.addEventListener('pointerdown', e => {
+    const g = e.target.closest('[data-grab]');
+    if (!g) return;
+    sheetEl = g.closest('.sheet');
+    if (!sheetEl) return;
+    active = true; startY = e.clientY; dy = 0;
+    sheetEl.style.transition = 'none';
+    try { g.setPointerCapture(e.pointerId); } catch (err) { }
+  });
+  document.addEventListener('pointermove', e => {
+    if (!active || !sheetEl) return;
+    dy = Math.max(0, e.clientY - startY);
+    sheetEl.style.transform = `translateY(${dy}px)`;
+  });
+  const end = () => {
+    if (!active || !sheetEl) return;
+    active = false;
+    sheetEl.style.transition = 'transform .28s cubic-bezier(.32,.72,0,1)';
+    if (dy > 80) { closeSheet(); sheetEl = null; return; }
+    sheetEl.style.transform = '';
+    sheetEl = null;
+  };
+  document.addEventListener('pointerup', end);
+  document.addEventListener('pointercancel', end);
+})();

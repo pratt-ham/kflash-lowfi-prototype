@@ -15,6 +15,7 @@ function wordRow(w) {
   const st = S.progress[w.i];
   const mark = st && st.learned ? '<span class="dot" style="margin-left:6px"></span>' : '';
   return `<div class="word-row" data-word="${w.i}">
+    ${emojiHTML(w, 20)}
     <div class="word-main"><div class="word-h">${esc(w.h)}${mark}</div><div class="word-r">${esc(w.r || w.ipa || '')}</div></div>
     <div class="word-en">${esc(w.en)}</div>
   </div>`;
@@ -23,7 +24,7 @@ function wordRow(w) {
 const BANDS = [[1, 100], [101, 500], [501, 1000], [1001, 2000], [2001, 4983]];
 const bandOf = n => BANDS.find(b => n >= b[0] && n <= b[1]) || BANDS[BANDS.length - 1];
 function bandStats(b) {
-  const rows = W.filter(w => w.i >= b[0] && w.i <= b[1]);
+  const rows = W.filter(w => w.i >= b[0] && w.i <= b[1] && playable(w));
   const done = rows.filter(w => S.progress[w.i] && S.progress[w.i].learned).length;
   return { total: rows.length, done };
 }
@@ -69,11 +70,18 @@ route('today', {
           <div class="eyebrow">${left === 0 ? 'Goal met' : 'Left today'}</div>
           <div class="hero-number">${left === 0 ? fmt(done) : fmt(left)}</div>
           <div class="sub" style="margin-top:6px">${left === 0 ? 'cards done' : 'cards to go'}${due ? ' · ' + due + ' due' : ''}</div>
-          <button class="btn primary" style="height:48px;margin-top:16px;padding:0 22px;font-size:15px" data-start>${done ? 'Continue' : 'Start session'}</button>
+          ${left === 0
+            ? `<button class="btn primary" style="margin-top:16px" data-review>Review ${Math.min(S.goal, learned || 10)} cards</button>
+               <button class="btn ghost" style="margin-top:4px;height:40px" data-browse>Browse the deck</button>`
+            : `<button class="btn primary" style="margin-top:16px" data-start>${done ? 'Continue' : 'Start session'}</button>`}
         </div>
         <div class="hero-right">${ring(pct, 118, 11, '', '')}</div>
       </div>
 
+      ${S.hintSeen ? '' : `<div class="install-hint" data-hint>
+        <span>Add k-flash to your home screen: Share, then Add to Home Screen.</span>
+        <button data-hint-close aria-label="Dismiss">✕</button>
+      </div>`}
       <div class="weekstrip">
         ${wk.map(d => `<div class="wd ${d.today ? 'now' : ''}">
             <span class="wl">${d.label}</span>
@@ -101,6 +109,10 @@ route('today', {
   },
   mount(root) {
     $('[data-start]', root).addEventListener('click', () => go('session', { mode: 'daily' }));
+    const hc = $('[data-hint-close]', root);
+    if (hc) hc.addEventListener('click', () => { S.hintSeen = true; save(); go('today', {}, { push: false }); });
+    const rev = $('[data-review]', root); if (rev) rev.addEventListener('click', () => go('session', { mode: 'daily' }));
+    const brw = $('[data-browse]', root); if (brw) brw.addEventListener('click', () => go('deck'));
     $('[data-streak]', root).addEventListener('click', () => go('progress'));
     $$('[data-rank]', root).forEach(el => el.addEventListener('click', () => go('deck')));
     $('[data-hangul]', root).addEventListener('click', () => go('hangul'));
@@ -166,9 +178,9 @@ route('deck', {
       $('#listlabel', root).textContent = labels[f];
       let list = [];
       if (f === 'all') list = DEAL.slice(S.startRank || 0, (S.startRank || 0) + 40);
-      if (f === 'learning') list = Object.entries(S.progress).filter(([, p]) => p.seen && !p.learned).slice(0, 60).map(([id]) => BY_ID.get(+id)).filter(Boolean);
-      if (f === 'learned') list = Object.entries(S.progress).filter(([, p]) => p.learned).slice(0, 60).map(([id]) => BY_ID.get(+id)).filter(Boolean);
-      if (f === 'fav') list = S.fav.map(id => BY_ID.get(id)).filter(Boolean);
+      if (f === 'learning') list = Object.entries(S.progress).filter(([, p]) => p.seen && !p.learned).slice(0, 60).map(([id]) => BY_ID.get(+id)).filter(w => w && playable(w));
+      if (f === 'learned') list = Object.entries(S.progress).filter(([, p]) => p.learned).slice(0, 60).map(([id]) => BY_ID.get(+id)).filter(w => w && playable(w));
+      if (f === 'fav') list = S.fav.map(id => BY_ID.get(id)).filter(w => w && playable(w));
       const box = $('#wordlist', root);
       box.innerHTML = list.length ? (f === 'all' ? deckList(list) : list.map(wordRow).join(''))
         : `<div class="empty"><div class="sub">Nothing here yet</div></div>`;
@@ -221,7 +233,7 @@ route('category', {
   html: ({ name }) => {
     name = name || CATS[0].name;
     const p = catProgress(name);
-    const words = W.filter(w => w.c === name && !isVariant(w));
+    const words = W.filter(w => w.c === name && playable(w));
     return `
       ${navBar({ backTo: true })}
       <h1 class="large-title" style="font-size:28px;line-height:34px;margin-bottom:6px">${esc(name)}</h1>
@@ -253,6 +265,7 @@ function openWord(id) {
   const fav = S.fav.includes(id);
   sheet(`
     <div class="wd-hero">
+      ${emojiHTML(w, 56)}
       <span class="hangul">${esc(w.h)}</span>
       <span class="rom">${esc(w.r || '')} ${w.ipa ? '· ' + esc(w.ipa) : ''}</span>
       <span class="en">${esc(w.en)}</span>
@@ -410,7 +423,7 @@ route('you', {
         <div class="row" data-goal><span class="row-icon">${I.today}</span>
           <div class="grow"><div class="row-title">Daily goal</div></div><span class="foot">${S.goal} cards</span><span class="chev">${I.chev}</span></div>
         <div class="row" data-level><span class="row-icon">${I.chart}</span>
-          <div class="grow"><div class="row-title">Deck start</div></div><span class="foot">Word ${fmt((S.startRank || 0) + 1)}</span><span class="chev">${I.chev}</span></div>
+          <div class="grow"><div class="row-title">Deck start</div></div><span class="foot">Word ${fmt((S.startRank || 0) + 1)}</span></div>
         <div class="row" data-replay><span class="row-icon">${I.book}</span>
           <div class="grow"><div class="row-title">Replay onboarding</div><div class="row-sub">The intro, level and goal, start to finish</div></div><span class="chev">${I.chev}</span></div>
         <div class="row" data-reminders><span class="row-icon">${I.clock}</span>
@@ -423,6 +436,8 @@ route('you', {
       <div class="list">
         <div class="row" data-theme><span class="row-icon">${S.theme === 'light' ? I.sun : I.moon}</span>
           <div class="grow"><div class="row-title">Theme</div></div><span class="foot">${S.theme === 'system' ? 'System' : S.theme === 'light' ? 'Light' : 'Dark'}</span><span class="chev">${I.chev}</span></div>
+        <div class="row" data-type><span class="row-icon" style="font-size:15px;font-weight:600">Aa</span>
+          <div class="grow"><div class="row-title">Text size</div></div><span class="foot">${typeLabel()}</span><span class="chev">${I.chev}</span></div>
       </div>
 
       <div class="section-label"><span class="caption">Data</span></div>
@@ -436,6 +451,7 @@ route('you', {
     $('[data-plan]', root).addEventListener('click', () => go('paywall'));
     $('[data-goal]', root).addEventListener('click', () => goalSheet());
     $('[data-theme]', root).addEventListener('click', () => themeSheet());
+    $('[data-type]', root).addEventListener('click', () => typeSheet());
     $('[data-reset]', root).addEventListener('click', () => resetSheet());
     $('[data-voice]', root).addEventListener('click', () => voiceSheet());
     $('[data-replay]', root).addEventListener('click', () => { S.onboarded = false; save(); HISTORY.length = 0; go('welcome', {}, { push: false }); });
@@ -465,6 +481,22 @@ function goalSheet() {
   });
 }
 
+const TYPE_STEPS = [[1, 'Default'], [1.35, 'Large'], [1.7, 'Larger'], [2.2, 'Largest']];
+function typeLabel() { const f = TYPE_STEPS.find(t => Math.abs(t[0] - (S.textScale || 1)) < 0.01); return f ? f[1] : 'Default'; }
+function typeSheet() {
+  sheet(`<h2 class="title2">Text size</h2>
+    <p class="sub" style="margin-top:6px">Follows the system text size. Layouts reflow instead of clipping.</p>
+    <div class="list" style="margin-top:14px">
+      ${TYPE_STEPS.map(([v, l]) => `<div class="row" data-ts="${v}"><div class="grow"><div class="row-title">${l}</div></div>${Math.abs((S.textScale || 1) - v) < 0.01 ? `<span class="accent">${I.check}</span>` : ''}</div>`).join('')}
+    </div>`, {
+    onMount(el) {
+      el.querySelectorAll('[data-ts]').forEach(r => r.addEventListener('click', () => {
+        S.textScale = parseFloat(r.dataset.ts); save(); applyTypeScale(); closeSheet();
+        setTimeout(() => go('you', {}, { push: false }), 200);
+      }));
+    },
+  });
+}
 function themeSheet() {
   sheet(`<h2 class="title2">Theme</h2>
     <div class="list" style="margin-top:14px">

@@ -19,30 +19,55 @@ route('splash', {
   },
 });
 
+const ONB_WORD = (() => {
+  return W.find(w => playable(w) && w.e && w.eko && w.en && w.i > 5 && w.i < 400) || W[0];
+})();
+
+function onbCardArt() {
+  return `<div class="onb-live onb-card-live">
+      <div class="pcard onb-pcard" id="onbdemo">${cardHTML(ONB_WORD, 'kr2en', '1/10')}</div>
+      <div class="grades onb-grades">
+        <button class="grade p" tabindex="-1"><span>Repeat</span></button>
+        <button class="grade r" tabindex="-1"><span>Review</span></button>
+        <button class="grade l" tabindex="-1"><span>Learned</span></button>
+      </div>
+    </div>`;
+}
+
+function onbLadderArt() {
+  return `<div class="onb-live">
+      <div class="onb-ring-live">${ring(0.42, 132, 12, '', '')}</div>
+      <div class="onb-ladder">${ladderHTML({ preview: 0.42 })}</div>
+    </div>`;
+}
+
+function onbPileArt() {
+  const tiles = CATS.slice(0, 4).map(c => {
+    const p = catProgress(c.name);
+    return `<div class="cat"><div class="cname">${esc(c.name)}</div>
+      <div class="ccount">${fmt(c.count)} words</div>
+      <div class="cbar">${p.pct > 0.005 ? `<i style="width:${Math.round(p.pct * 100)}%"></i>` : ''}</div></div>`;
+  }).join('');
+  return `<div class="onb-live onb-pile-live">
+      ${deckPile(`<div class="onb-pile-face"><div class="cat-grid">${tiles}</div></div>`, { cls: 'onb-pile' })}
+    </div>`;
+}
+
 const WELCOME = [
   {
     title: '5,000 words.<br>One deck.',
-    sub: 'The Korean words people actually use, ranked by how often they show up. Learn them a card at a time.',
-    art: () => `<div class="onb-stack">
-        <div class="mini-card b2"><span>있다</span></div>
-        <div class="mini-card b1"><span>사랑</span></div>
-        <div class="mini-card b0"><span>먹다</span><small>meokda</small></div>
-      </div>`,
+    sub: 'The Korean words people actually use, ranked by how often they show up. Drag the card, it is the real one.',
+    art: onbCardArt,
   },
   {
-    title: 'Type it.<br>Then grade it.',
-    sub: 'Every card asks for the answer. Miss it and the card walks you in with hints. Get it and you decide how well it stuck.',
-    art: () => `<div class="onb-card">
-        <span class="hangul">커피</span>
-        <span class="rom">keopi</span>
-        <div class="fake-input">Type the meaning</div>
-        <div class="fake-grades"><i style="background:rgba(137,255,0,.16);color:#89FF00">Learned</i><i style="background:rgba(255,214,10,.16);color:#FFD60A">Review</i><i style="background:rgba(255,69,58,.16);color:#FF453A">Repeat</i></div>
-      </div>`,
+    title: 'Your place<br>in the language.',
+    sub: 'Every rank you clear fills the bar. The deck only ever deals the next card you have not learned.',
+    art: onbLadderArt,
   },
   {
-    title: 'A few minutes<br>a day.',
-    sub: 'k-flash keeps the queue. You keep the streak. The ring fills, the deck thins out.',
-    art: () => `<div class="onb-ring">${ring(0.68, 168, 12, '68%', 'of today')}</div>`,
+    title: 'One deck,<br>twenty-one topics.',
+    sub: 'Frequency order by default, topics when you want them. k-flash keeps the queue, you keep the streak.',
+    art: onbPileArt,
   },
 ];
 
@@ -62,6 +87,30 @@ route('welcome', {
       <button class="btn primary" data-next>Continue</button>
     </div>`,
   mount(root) {
+    const demo = $('#onbdemo', root);
+    if (demo) {
+      let dragging = false, sx = 0;
+      demo.addEventListener('pointerdown', e => {
+        if (e.target.closest('input,button')) return;
+        dragging = true; sx = e.clientX; demo.style.transition = 'none';
+        try { demo.setPointerCapture(e.pointerId); } catch (err) { }
+      });
+      demo.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - sx;
+        demo.style.transform = `translate(${dx}px,0) rotate(${dx * 0.04}deg)`;
+        if (Math.abs(dx) > 90) demo.classList.add('revealed');
+      });
+      const release = () => {
+        if (!dragging) return;
+        dragging = false;
+        demo.style.transition = 'transform .4s var(--spring)';
+        demo.style.transform = '';
+        setTimeout(() => { demo.classList.remove('revealed'); }, 900);
+      };
+      demo.addEventListener('pointerup', release);
+      demo.addEventListener('pointercancel', release);
+    }
     const pages = $$('.onb-page', root);
     const dots = $$('.dots i', root);
     const btn = $('[data-next]', root);
@@ -219,7 +268,7 @@ route('account', {
     const done = (who) => {
       S.account = who; save();
       toast(who === 'apple' ? 'Signed in with Apple' : 'Continuing without an account');
-      setTimeout(() => go('trial'), 500);
+      setTimeout(() => go('paywall'), 500);
     };
     $('[data-apple]', root).addEventListener('click', () => done('apple'));
     $('[data-skip]', root).addEventListener('click', () => done(null));
@@ -235,7 +284,7 @@ route('paywall', {
       <div class="pw-hero">
         <div class="appicon"><img src="assets/icon.svg" alt="Kflash icon"></div>
         <h1 class="large-title wm" style="font-size:30px;line-height:36px;text-align:center">k-flash pro</h1>
-        <p class="sub" style="text-align:center;max-width:290px">All 5,000 words, every deck, offline audio and the full Hangul course.</p>
+        <p class="sub" style="text-align:center;max-width:290px">All 5,000 words, every deck, native audio and the full Hangul course.</p>
       </div>
       <div class="pw-plans" id="plans">
         <div class="plan on" data-plan="year">
@@ -249,12 +298,13 @@ route('paywall', {
         </div>
       </div>
       <div class="pw-perks">
-        <div class="perk">${I.check}<span>3 days free, cancel anytime</span></div>
+        <div class="perk">${I.check}<span>Cancel anytime</span></div>
         <div class="perk">${I.check}<span>Every category, plus new decks</span></div>
         <div class="perk">${I.check}<span>Native audio for every word</span></div>
       </div>
       <div style="flex:1"></div>
-      <button class="btn primary" data-buy id="buybtn">Start 3-day free trial</button>
+      <button class="btn primary" data-buy id="buybtn">Subscribe · $99 a year</button>
+      <button class="btn ghost" data-notnow style="margin-top:2px">Not now</button>
       <div class="pw-links">
         <button data-restore>Restore purchases</button><span>·</span><button data-terms>Terms</button><span>·</span><button data-terms>Privacy</button>
       </div>
@@ -264,10 +314,13 @@ route('paywall', {
     $$('[data-plan]', root).forEach(p => p.addEventListener('click', () => {
       plan = p.dataset.plan;
       $$('[data-plan]', root).forEach(x => x.classList.toggle('on', x === p));
-      $('#buybtn', root).textContent = plan === 'year' ? 'Start 3-day free trial' : 'Subscribe for $13 a month';
+      $('#buybtn', root).textContent = plan === 'year' ? 'Subscribe · $99 a year' : 'Subscribe · $13 a month';
       haptic(6);
     }));
     $('[data-close]', root).addEventListener('click', () => toast('k-flash needs a plan to start'));
+    $('[data-notnow]', root).addEventListener('click', () => {
+      S.onboarded = true; S.onbVersion = ONB_VERSION; save(); go('today', {}, { push: false });
+    });
     $('[data-restore]', root).addEventListener('click', () => toast('Nothing to restore in this prototype'));
     $$('[data-terms]', root).forEach(b => b.addEventListener('click', () => toast('Legal pages open in the real app')));
     $('[data-buy]', root).addEventListener('click', () => {
@@ -276,7 +329,7 @@ route('paywall', {
       btn.style.pointerEvents = 'none';
       haptic(12);
       setTimeout(() => {
-        S.plan = 'pro'; S.trialUsed = true; save();
+        S.plan = 'pro'; save();
         sheet(`<div style="text-align:center;padding:14px 6px 4px">
             <div class="tick">${I.check}</div>
             <h2 class="title2" style="margin-top:14px">You’re in</h2>
