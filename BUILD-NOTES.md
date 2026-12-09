@@ -1,4 +1,4 @@
-# Build notes & incomplete-items checklist (for Orange)
+# Build notes & incomplete-items checklist (for the build)
 
 Every screen in the prototype has a **Build notes** block in the right-hand panel:
 what is real vs mocked, behaviors, and data needed. This file is the global
