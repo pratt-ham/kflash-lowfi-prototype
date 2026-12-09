@@ -220,6 +220,7 @@ function go(name, params = {}, opts = {}) {
   const app = $('#app');
   const prev = CURRENT;
   CURRENT = name;
+  app.querySelectorAll(':scope > .tabbar').forEach(el => el.remove());
 
   const STATIC = /static/.test(location.search);
   const screen = document.createElement('div');
@@ -232,6 +233,12 @@ function go(name, params = {}, opts = {}) {
     if (old && old !== screen) setTimeout(() => old.remove(), 60);
   }
   if (def.mount) def.mount(screen, params);
+  /* the tab bar is its own layer: it must not scroll with the screen */
+  const tb = screen.querySelector('.tabbar');
+  if (tb) app.appendChild(tb);
+  /* status bar sits on its own blur layer, never on raw content */
+  let sb = app.querySelector(':scope > .statusblur');
+  if (!sb) { sb = document.createElement('div'); sb.className = 'statusblur'; app.appendChild(sb); }
   screen.scrollTop = 0;
   if (opts.push !== false) HISTORY.push({ name, params });
   syncChrome();
@@ -258,7 +265,7 @@ function tabbar(active) {
   const items = [
     ['today', 'Today', I.today],
     ['deck', 'Deck', I.deck],
-    ['progress', 'Progress', I.chart],
+    ['progress', 'Stats', I.chart],
     ['learn', 'Learn', I.book],
     ['you', 'You', I.person],
   ];

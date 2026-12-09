@@ -689,3 +689,97 @@ body{background:#000}
 .hg.learned .l{color:var(--text)}
 .hg-check{position:absolute;top:5px;right:5px;width:14px;height:14px;color:var(--accent);display:grid;place-items:center}
 .hg-check svg{width:13px;height:13px}
+
+/* ---------- tab bar: standard iOS bar, one component ---------- */
+:root{ --tabbar-h:49px; --tabbar-inset:calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); }
+.tabbar{
+  position:absolute;left:0;right:0;bottom:0;transform:none;width:auto;border-radius:0;
+  padding:0 4px env(safe-area-inset-bottom, 0px);gap:0;
+  background:var(--glass-strong);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
+  box-shadow:none;border-top:.5px solid var(--sep);z-index:50;
+}
+.tab{height:var(--tabbar-h);flex:1;gap:2px;font-size:10px;letter-spacing:0}
+.tab svg{width:24px;height:24px}
+.tab.active::after{top:6px;width:44px;height:28px;border-radius:10px}
+.screen.with-tabs{padding-bottom:calc(var(--tabbar-inset) + 20px)}
+.sheet .sheet-body{padding-bottom:calc(var(--safe-bottom) + 8px)}
+
+.tabbar{position:fixed;background:rgba(13,13,13,.88);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%)}
+[data-theme="light"] .tabbar{background:rgba(255,255,255,.92)}
+
+/* ---------- quiet grading + swipe feedback ---------- */
+.grade{display:flex;align-items:center;justify-content:center;gap:7px;height:52px;border-radius:14px;
+  border:none;background:var(--surface-2);color:#fff;font-family:var(--font);font-size:15px;font-weight:600;letter-spacing:-.1px}
+.grade i{width:6px;height:6px;border-radius:50%;background:var(--text-3);flex:none}
+.grade.p i{background:var(--repeat)}
+.grade.r i{background:var(--review)}
+.grade.l i{background:var(--learned)}
+.grade:active{background:var(--surface-3)}
+.grade b,.grade small{display:none}
+.swipe-pill{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);opacity:0;
+  border:.5px solid transparent;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;
+  letter-spacing:.1px;background:rgba(0,0,0,.4);pointer-events:none;transition:opacity .1s linear;z-index:3}
+.stamp{display:none}
+#app{position:relative}
+.tabbar{position:absolute;left:0;right:0;bottom:0}
+
+/* ---------- quiet sweep: colour as a cue, never as a block ---------- */
+.row-icon{background:none !important;color:var(--text-2) !important;width:26px;height:26px;border-radius:0}
+.row-icon svg{width:22px;height:22px}
+.pill.lime{background:none;color:var(--accent);box-shadow:inset 0 0 0 .5px rgba(137,255,0,.45)}
+.sum-badge{background:none;box-shadow:inset 0 0 0 1px rgba(137,255,0,.45);color:var(--accent);width:44px;height:44px}
+.sum-badge svg{width:22px;height:22px}
+.tab.active::after{display:none}
+.tab.active{color:var(--accent)}
+.tab.active::before{content:"";position:absolute;top:2px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.hg.learned{background:none;box-shadow:inset 2px 0 0 var(--accent)}
+.hg.learned .n{color:var(--text-2)}
+.plan.on{box-shadow:inset 0 0 0 1px rgba(137,255,0,.5);background:var(--surface)}
+.cat{box-shadow:none}
+.card,.list,.hero-card{box-shadow:none}
+.tick{background:none !important;box-shadow:inset 0 0 0 1px rgba(137,255,0,.45);color:var(--accent)}
+.say.accent{background:none;color:var(--accent);box-shadow:inset 0 0 0 .5px rgba(137,255,0,.4)}
+
+/* tab cells: equal width, centred, labels never collide */
+.tabbar{display:flex;align-items:stretch}
+.tab{flex:1 1 0;min-width:0;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0;padding:0 2px;overflow:hidden}
+.tab span{display:block;max-width:100%;font-size:10px;line-height:12px;padding-top:2px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;text-align:center}
+
+/* status bar: a blur layer content scrolls under, so nothing collides with 9:41 */
+.statusblur{position:absolute;left:0;right:0;top:0;height:var(--safe-top);z-index:60;pointer-events:none;
+  background:rgba(13,13,13,.82);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+[data-theme="light"] .statusblur{background:rgba(250,250,250,.86)}
+
+/* labels live inside their own cell, never across the bar */
+.tab span{position:static !important;left:auto !important;right:auto !important;bottom:auto !important;transform:none !important}
+#statusbar{z-index:70}
+.swipe-pill{position:absolute;left:50%;bottom:96px;transform:translateX(-50%)}
+
+/* swipe pill: clear of the answer field, edge tint one hairline */
+.swipe-pill{bottom:150px;background:rgba(20,20,22,.92)}
+
+/* five equal cells, guaranteed */
+.tabbar{display:flex;justify-content:space-between;align-items:stretch}
+.tab{flex:0 0 20%;width:20%;max-width:20%;padding:0}
+.tab span{font-size:10px;line-height:12px;padding-top:2px;max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap}
+
+/* no horizontal overflow anywhere: it was painting a scrollbar over the tab bar */
+html,body{overflow-x:hidden;max-width:100%}
+#app,.phone,.screen{overflow-x:hidden}
+.tabbar{overflow:hidden;z-index:80}
+
+/* swipe: the pill is the only obvious signal */
+.swipe-pill{bottom:auto;top:auto;margin:0;padding:6px 14px;font-size:13px}
+.pcard .card-body{padding-bottom:0}
+.pcard .swipe-pill{position:absolute;left:50%;bottom:132px;transform:translateX(-50%);
+  background:rgba(20,20,22,.92);border:.5px solid transparent}
+
+/* rows: one-line titles, two-line subtitles, value never crushed */
+.row .grow{min-width:0}
+.row-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row .foot{flex:none;max-width:44%;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .swipe-pill{bottom:176px;border-width:.5px}
+.pcard .swipe-pill{bottom:auto;top:54px}

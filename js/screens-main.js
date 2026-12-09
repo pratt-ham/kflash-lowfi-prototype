@@ -113,7 +113,7 @@ route('deck', {
   cls: 'with-tabs',
   html() {
     const start = S.startRank || 0;
-    const words = W.slice(start, start + 40);
+    const words = DEAL.slice(start, start + 40);
     return `
       <h1 class="large-title" style="margin-bottom:14px">Deck</h1>
       <div class="searchbar" data-search>
@@ -165,7 +165,7 @@ route('deck', {
       const f = chip.dataset.filter;
       $('#listlabel', root).textContent = labels[f];
       let list = [];
-      if (f === 'all') list = W.slice(S.startRank || 0, (S.startRank || 0) + 40);
+      if (f === 'all') list = DEAL.slice(S.startRank || 0, (S.startRank || 0) + 40);
       if (f === 'learning') list = Object.entries(S.progress).filter(([, p]) => p.seen && !p.learned).slice(0, 60).map(([id]) => BY_ID.get(+id)).filter(Boolean);
       if (f === 'learned') list = Object.entries(S.progress).filter(([, p]) => p.learned).slice(0, 60).map(([id]) => BY_ID.get(+id)).filter(Boolean);
       if (f === 'fav') list = S.fav.map(id => BY_ID.get(id)).filter(Boolean);
@@ -221,7 +221,7 @@ route('category', {
   html: ({ name }) => {
     name = name || CATS[0].name;
     const p = catProgress(name);
-    const words = W.filter(w => w.c === name);
+    const words = W.filter(w => w.c === name && !isVariant(w));
     return `
       ${navBar({ backTo: true })}
       <h1 class="large-title" style="font-size:28px;line-height:34px;margin-bottom:6px">${esc(name)}</h1>
@@ -416,7 +416,7 @@ route('you', {
         <div class="row" data-reminders><span class="row-icon">${I.clock}</span>
           <div class="grow"><div class="row-title">Reminders</div></div><span class="foot">${S.notif ? 'On · 8:00 PM' : 'Off'}</span><span class="chev">${I.chev}</span></div>
         <div class="row" data-voice><span class="row-icon">${I.speaker}</span>
-          <div class="grow"><div class="row-title">Voice fallback</div><div class="row-sub">Used only when a word has no recording</div></div><span class="foot">${esc(voiceLabel())}</span><span class="chev">${I.chev}</span></div>
+          <div class="grow"><div class="row-title">Voice</div><div class="row-sub">Fallback when a word has no recording</div></div><span class="foot">${esc(voiceLabel())}</span><span class="chev">${I.chev}</span></div>
       </div>
 
       <div class="section-label"><span class="caption">Appearance</span></div>

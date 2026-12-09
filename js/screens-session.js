@@ -40,13 +40,13 @@ function accepted(w, dir, input) {
 function buildQueue(mode, id) {
   const start = S.startRank || 0;
   if (mode === 'trial') {
-    const picks = DEAL.filter(w => w.e && w.eko && w.en && w.en.length < 14 && !/^[pe]\./.test(w.p || '') && w.i > start + 20 && w.i < start + 400).slice(0, 2);
+    const picks = DEAL.filter(w => w.eko && w.en && w.en.length < 14 && !/^[pe]\./.test(w.p || '') && w.i > start + 20 && w.i < start + 400).slice(0, 2);
     return picks.map(w => w.i);
   }
   if (mode === 'single') return [Number(id)];
   const now = Date.now();
   const due = Object.entries(S.progress).filter(([, p]) => p.seen && p.due <= now && !p.learned).map(([i]) => +i);
-  const usable = w => w.eko && w.e && !/^[pe]\./.test(w.p || '') && isDealable(w);
+  const usable = w => w.eko && !/^[pe]\./.test(w.p || '') && isDealable(w);
   const fresh = DEAL.filter(w => w.i >= start && usable(w) && !S.progress[w.i]).slice(0, 40).map(w => w.i);
   const queue = [...due, ...fresh].slice(0, S.goal);
   return queue.length ? queue : fresh.slice(0, S.goal);
@@ -77,6 +77,7 @@ function cardHTML(w, dir, count) {
   if (isGrammarCard(w)) {
     return `
     <div class="card-body">
+      <div class="swipe-pill" id="swipepill"><span></span></div>
       <div class="eyebrow" style="margin-bottom:14px">Grammar</div>
       <div class="hangul" ${hangulStyle(w.h)}>${esc(w.h)}</div>
       <div class="rom-line"><span class="rom">${esc(w.r || '')}</span><button class="say-lime" data-say="${esc(w.h)}" data-id="${w.i}" aria-label="Play pronunciation">${I.speaker}</button></div>
@@ -90,8 +91,9 @@ function cardHTML(w, dir, count) {
   const isKr2En = dir === 'kr2en';
   return `
     <div class="card-body">
+    
     <span class="rank-chip">#${fmt(w.i)}</span>
-    <div class="emoji">${emojiImg(w)}</div>
+    ${emojiImg(w) ? `<div class="emoji">${emojiImg(w)}</div>` : ''}
     ${isKr2En
       ? `<div class="hangul" ${hangulStyle(w.h)}>${esc(w.h)}</div>
          <div class="rom-line"><span class="rom">${esc(w.r || '')}</span><button class="say-lime" data-say="${esc(w.h)}" data-id="${w.i}" aria-label="Play pronunciation">${I.speaker}</button></div>
@@ -167,7 +169,7 @@ function renderStack(root) {
   }).join('');
   stack.innerHTML = `${behind}
     <div class="pcard top" id="topcard">
-      <div class="stamp l">Learned</div><div class="stamp p">Repeat</div><div class="stamp r">Review</div>
+      <div class="swipe-pill" id="swipepill"><span></span></div>
       ${cardHTML(w, dir, count)}
     </div>`;
   SESSION.phase = 'ask';
@@ -238,9 +240,9 @@ function revealCard(root, correct) {
       ${dir === 'kr2en' ? '' : `<div class="rom" style="margin-top:2px">${esc(w.r || '')}</div>`}
       ${w.eko ? `<div class="ex say-line"><button class="say" data-say="${esc(w.eko)}" aria-label="Play example">${I.speaker}</button><div><span class="kr">${esc(w.eko)}</span>${esc(w.een || '')}</div></div>` : ''}
       <div class="grades">
-        <button class="grade p" data-grade="repeat"><b>ㅋ</b><small>Repeat</small></button>
-        <button class="grade r" data-grade="review"><b>ㅋㅋ</b><small>Review</small></button>
-        <button class="grade l" data-grade="learned"><b>ㅋㅋㅋ</b><small>Learned</small></button>
+        <button class="grade p" data-grade="repeat"><i></i><span>Repeat</span></button>
+        <button class="grade r" data-grade="review"><i></i><span>Review</span></button>
+        <button class="grade l" data-grade="learned"><i></i><span>Learned</span></button>
       </div>
     </div>`);
   if (!correct) {
@@ -291,32 +293,42 @@ function bindDrag(root) {
   if (!card || card.dataset.drag) return;
   card.dataset.drag = '1';
   let sx = 0, sy = 0, dragging = false, moved = false;
-  const sl = $('.stamp.l', card), sp = $('.stamp.p', card), sr = $('.stamp.r', card);
+  const pill = $('#swipepill', card);
+  const pillText = pill ? $('span', pill) : null;
+  const showPill = (label, color, t) => {
+    if (!pill) return;
+    pillText.textContent = label;
+    pill.style.color = color;
+    pill.style.borderColor = color;
+    pill.style.opacity = t * 0.35 > 0.05 ? Math.min(1, t) : 0;
+  };
+  const edge = (color, t) => { card.style.boxShadow = t > 0.05 ? `inset 0 0 0 1px ${color}` : ''; card.style.opacity = 1; };
   card.addEventListener('pointerdown', e => {
     if (e.target.closest('input,button')) return;
     dragging = true; moved = false; sx = e.clientX; sy = e.clientY;
     card.style.transition = 'none';
-    card.setPointerCapture(e.pointerId);
+    try { card.setPointerCapture(e.pointerId); } catch (err) { }
   });
   card.addEventListener('pointermove', e => {
     if (!dragging) return;
     const dx = e.clientX - sx, dy = e.clientY - sy;
     if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
     card.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx * 0.045}deg)`;
-    if (sl) sl.style.opacity = clamp((dx - 30) / 70, 0, 1);
-    if (sp) sp.style.opacity = clamp((-dx - 30) / 70, 0, 1);
-    if (sr) sr.style.opacity = clamp((dy - 40) / 70, 0, 1);
+    const right = clamp((dx - 30) / 70, 0, 1), left = clamp((-dx - 30) / 70, 0, 1), down = clamp((dy - 40) / 70, 0, 1);
+    if (right >= left && right >= down) { showPill('Learned', 'rgba(137,255,0,.9)', right); edge('rgba(137,255,0,.35)', right); }
+    else if (left >= down) { showPill('Repeat', 'rgba(255,107,107,.9)', left); edge('rgba(255,107,107,.35)', left); }
+    else { showPill('Review', 'rgba(255,194,75,.9)', down); edge('rgba(255,194,75,.35)', down); }
   });
   const end = e => {
     if (!dragging) return;
     dragging = false;
     const dx = e.clientX - sx, dy = e.clientY - sy;
     card.style.transition = 'transform .45s cubic-bezier(.32,.72,0,1)';
-    if (SESSION.phase !== 'reveal' || !moved) { card.style.transform = ''; if (sl) sl.style.opacity = 0; if (sp) sp.style.opacity = 0; if (sr) sr.style.opacity = 0; return; }
+    if (SESSION.phase !== 'reveal' || !moved) { card.style.transform = ''; showPill('', 'transparent', 0); edge('transparent', 0); return; }
     if (dx > 80) grade('learned', root);
     else if (dx < -80) grade('repeat', root);
     else if (dy > 90) grade('review', root);
-    else { card.style.transform = ''; if (sl) sl.style.opacity = 0; if (sp) sp.style.opacity = 0; if (sr) sr.style.opacity = 0; }
+    else { card.style.transform = ''; showPill('', 'transparent', 0); edge('transparent', 0); }
   };
   card.addEventListener('pointerup', end);
   card.addEventListener('pointercancel', end);
