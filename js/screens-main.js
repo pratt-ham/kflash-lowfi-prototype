@@ -63,13 +63,33 @@ function pageList(listEl, words, opts = {}) {
   }
   listEl.innerHTML = draw();
   bindWords(document);
-  /* the next page arrives when you get within a screen of the end */
   const scroller = listEl.closest('.screen') || document.documentElement;
-  const near = () => scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 900;
+  /* The page does not always scroll on .screen: on a phone it is often the
+     document. Listen on both, decide which one is really scrolling, and keep a
+     visible Show more button so a list can never dead-end. */
+  const doc = document.scrollingElement || document.documentElement;
+  const near = () => {
+    const el = scroller.scrollHeight > scroller.clientHeight + 4 ? scroller : doc;
+    return el.scrollHeight - el.scrollTop - el.clientHeight < 900;
+  };
+  const more = document.createElement('button');
+  more.className = 'show-more';
+  more.type = 'button';
+  more.textContent = 'Show more';
+  listEl.after(more);
+  const sync = () => { more.style.display = done ? 'none' : ''; };
+  const cleanup = () => {
+    window.removeEventListener('scroll', onScroll);
+    document.removeEventListener('scroll', onScroll);
+    scroller.removeEventListener('scroll', onScroll);
+    more.remove();
+    listEl._dispose = null;
+  };
   const fill = () => {
     if (done) return;
     listEl.insertAdjacentHTML('beforeend', draw());
     bindWords(document);
+    sync();
     if (done) cleanup();
   };
   let queued = false;
@@ -78,9 +98,12 @@ function pageList(listEl, words, opts = {}) {
     queued = true;
     setTimeout(() => { queued = false; if (near()) fill(); }, 0);
   };
-  const cleanup = () => { scroller.removeEventListener('scroll', onScroll); listEl._dispose = null; };
+  more.addEventListener('click', () => { fill(); haptic(6); });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  document.addEventListener('scroll', onScroll, { passive: true });
   scroller.addEventListener('scroll', onScroll, { passive: true });
   listEl._dispose = cleanup;
+  sync();
   /* a short list that does not fill the screen still gets the rest */
   setTimeout(() => { if (!done && near()) fill(); }, 0);
 }

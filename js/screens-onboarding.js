@@ -307,20 +307,25 @@ route('paywall', {
       <div class="pw-top">
         <button class="icon-btn plain" data-close>${I.x}</button>
       </div>
-      <div class="pw-hero">
-        <div class="appicon"><img src="assets/icon.svg" alt="Kflash icon"></div>
-        <h1 class="large-title wm" style="font-size:30px;line-height:36px;text-align:center">k-flash pro</h1>
-        <p class="sub" style="text-align:center;max-width:290px">All 5,000 words, every deck, native audio and the full Hangul course.</p>
+      <div class="pw-head">
+        <div class="pw-icon"><img src="assets/icon.svg" alt="k-flash"></div>
+        <h1 class="pw-title">k-flash pro</h1>
+        <p class="pw-sub">All 5,000 words, every deck, native audio and the full Hangul course.</p>
       </div>
       <div class="pw-plans" id="plans">
         <div class="plan on" data-plan="year">
-          <div class="badge">Save 36%</div>
-          <div class="pname">Yearly</div>
-          <div class="pprice"><b>$99</b> / year · $8.25 a month</div>
+          <div class="plan-main">
+            <div class="pname">Yearly</div>
+            <div class="pnote">Save 36%</div>
+          </div>
+          <div class="pprice"><b>$99</b> <span>a year</span></div>
         </div>
         <div class="plan" data-plan="month">
-          <div class="pname">Monthly</div>
-          <div class="pprice"><b>$13</b> / month</div>
+          <div class="plan-main">
+            <div class="pname">Monthly</div>
+            <div class="pnote">Billed every month</div>
+          </div>
+          <div class="pprice"><b>$13</b> <span>a month</span></div>
         </div>
       </div>
       <div class="pw-perks">
@@ -328,11 +333,12 @@ route('paywall', {
         <div class="perk">${I.check}<span>Every category, plus new decks</span></div>
         <div class="perk">${I.check}<span>Native audio for every word</span></div>
       </div>
-      <div style="flex:1"></div>
-      <button class="btn primary" data-buy id="buybtn">Subscribe · $99 a year</button>
-      <button class="btn ghost" data-notnow style="margin-top:2px">Not now</button>
-      <div class="pw-links">
-        <button data-restore>Restore purchases</button><span>·</span><button data-terms>Terms</button><span>·</span><button data-terms>Privacy</button>
+      <div class="pw-foot">
+        <button class="btn primary" data-buy id="buybtn">Subscribe</button>
+        <button class="pw-notnow" data-notnow>Not now</button>
+        <div class="pw-links">
+          <button data-restore>Restore purchases</button><span>·</span><button data-terms>Terms</button><span>·</span><button data-terms>Privacy</button>
+        </div>
       </div>
     </div>`,
   mount(root) {
