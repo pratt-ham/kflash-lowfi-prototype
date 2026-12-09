@@ -343,6 +343,7 @@ route('paywall', {
         <div class="pw-icon"><img src="assets/icon.svg" alt="Kflash"></div>
         <h1 class="pw-title">Kflash Pro</h1>
         <p class="pw-sub">All ${fmt(WORD_TOTAL)} words, every deck, native audio and the full Hangul course.</p>
+        <p class="pw-buys">Hangul, grammar and skills · 40 letters, 30 grammar lessons and 48 skill lessons</p>
       </div>
       <div class="pw-plans" id="plans" role="radiogroup" aria-label="Plan">
         <div class="pw-tile on" data-plan="year" role="radio" aria-checked="true" tabindex="0">
@@ -363,7 +364,6 @@ route('paywall', {
         <div class="perk">${I.check}<div class="perk-txt"><b>Every word in the deck</b><span>All ${fmt(WORD_TOTAL)}, ranked by real frequency.</span></div></div>
         <div class="perk">${I.check}<div class="perk-txt"><b>Native audio</b><span>A spoken recording for every word and sentence.</span></div></div>
         <div class="perk">${I.check}<div class="perk-txt"><b>Every deck and category</b><span>Travel, food, work, grammar and more.</span></div></div>
-        <div class="perk">${I.check}<div class="perk-txt"><b>Hangul, grammar and skills</b><span>40 letters, 30 grammar lessons and 48 skill lessons.</span></div></div>
       </div>
       <div class="pw-foot">
         <button class="btn primary" data-buy id="buybtn">Subscribe · $99 a year</button>

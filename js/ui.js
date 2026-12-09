@@ -295,7 +295,8 @@ function playWord(w, btn) {
   if (!a) { speak(text); return; }
   const mark = on => { if (btn) btn.classList.toggle('loading', on); };
   const done = () => { mark(false); a.removeEventListener('error', fail); };
-  const fail = () => { mark(false); a.removeEventListener('ended', done); speak(text); };
+  /* no file for this id: the button goes away rather than inviting a second silent tap */
+  const fail = () => { mark(false); a.removeEventListener('ended', done); if (btn) btn.style.display = 'none'; speak(text); };
   a.addEventListener('error', fail, { once: true });
   a.addEventListener('ended', done, { once: true });
   try {
@@ -332,7 +333,7 @@ function playSentence(id, text, btn) {
   if (!a) { speak(text); return; }
   const mark = on => { if (btn) btn.classList.toggle('loading', on); };
   const done = () => { mark(false); a.removeEventListener('error', fail); };
-  const fail = () => { mark(false); a.removeEventListener('ended', done); speak(text); };
+  const fail = () => { mark(false); a.removeEventListener('ended', done); if (btn) btn.style.display = 'none'; speak(text); };
   a.addEventListener('error', fail, { once: true });
   a.addEventListener('ended', done, { once: true });
   try {
@@ -489,7 +490,6 @@ function ring(pct, size = 132, stroke = 10, label = '', sub = '') {
 function sheet(html, { onMount } = {}) {
   const layer = $('#sheet-layer');
   layer.innerHTML = `<div class="sheet-backdrop" data-sheet-close></div><div class="sheet">
-    <div class="grabber" data-grab aria-hidden="true"></div>
     <button class="sheet-close" data-sheet-close aria-label="Close">✕</button>${html}</div>`;
   layer.classList.add('on');
   requestAnimationFrame(() => layer.classList.add('shown'));

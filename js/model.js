@@ -20,18 +20,22 @@ const GRAMMAR_SLOTS = new Map(
 const dealRank = w => (GRAMMAR_SLOTS.has(w.i) ? GRAMMAR_SLOTS.get(w.i) : w.i);
 const DEAL = W.filter(playable).slice().sort((a, b) => dealRank(a) - dealRank(b));
 /* the browsable deck is strictly rank order, rank 1 to the last word, no gaps.
-   DEAL is the teaching order (grammar pulled forward) and only the session uses it. */
-const DECK = W.filter(playable).slice().sort((a, b) => a.i - b.i);
+   DEAL is the teaching order (grammar pulled forward) and only the session uses it.
+   The particles and endings are not vocabulary: they are taught in Learn -> Grammar
+   and the session never deals them, so they are out of the deck and out of the
+   numbering. Word 1 is the first card a reader can actually be dealt. */
+const DECK = W.filter(playable).filter(w => !isGrammarWord(w)).slice().sort((a, b) => a.i - b.i);
 /* rank is the card's place in the deck, 1..WORD_TOTAL: the only number the app
    ever shows a reader. w.i is an internal id and must never be printed as one. */
 const RANK_OF = new Map(DECK.map((w, k) => [w.i, k + 1]));
 const rankOf = w => RANK_OF.get(w && w.i != null ? w.i : w) || 0;
-/* the one number every screen counts: the words a reader can actually learn */
-const WORD_TOTAL = DEAL.length;
+/* the one number every screen counts: the cards in the deck, so the last rank,
+   the ladder, the bands and every printed total agree with the list */
+const WORD_TOTAL = DECK.length;
 
 const CATS = (() => {
   const m = new Map();
-  W.forEach(w => { if (playable(w)) m.set(w.c, (m.get(w.c) || 0) + 1); });
+  W.forEach(w => { if (playable(w) && !isGrammarWord(w)) m.set(w.c, (m.get(w.c) || 0) + 1); });
   return [...m.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
 })();
 

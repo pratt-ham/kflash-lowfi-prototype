@@ -1721,9 +1721,10 @@ html[data-ts="largest"] .card,html[data-ts="largest"] .list{overflow:visible}
 /* a hero button keeps its label on one line until the text size demands more room */
 .hero-card .btn{white-space:nowrap}
 html[data-ts="largest"] .hero-card .btn{white-space:normal}
-/* the deck gloss grows instead of being cut */
-.word-row .word-en{display:block;-webkit-line-clamp:unset;-webkit-box-orient:horizontal;
-  white-space:normal;overflow:visible;text-overflow:clip;max-width:46%;overflow-wrap:break-word}
+/* the deck gloss is two lines at most: it wraps instead of being cut, and a long
+   meaning never pushes its row three lines deep and the list out of rhythm */
+.word-row .word-en{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  white-space:normal;overflow:hidden;text-overflow:ellipsis;max-width:46%;overflow-wrap:break-word}
 /* the lesson table reads left to right with no dead column */
 .gtab{text-align:left}
 .gtrow{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;text-align:left}
@@ -1818,3 +1819,31 @@ html[data-ts="largest"] .screen[data-screen="account"] .onb > *{flex-shrink:0}
    and Large shares the larger bucket so it steps down with it. */
 html[data-ts="larger"] .answer-field input::placeholder{font-size:.86em}
 html[data-ts="largest"] .answer-field input::placeholder{font-size:.66em}
+
+
+/* ---------- fixes24 ----------
+   The paywall perks used to stretch: on a 390-wide phone the four lines were
+   spread over 309px, so the block read as dead space between the price line and
+   the first perk. They now sit as one tight list right under the price, the
+   sentence that says what the money buys moved above the tiles, and the footer
+   holds the bottom of the screen. */
+.paywall .pw-perks{flex:0 0 auto !important;justify-content:flex-start;gap:12px;
+  padding:16px 0 0;margin-bottom:0 !important}
+.paywall .pw-foot{margin-top:auto !important;padding-top:18px}
+.pw-buys{font-size:calc(13px * var(--dt));line-height:1.35;color:var(--text-2);
+  margin:10px 0 0;max-width:300px;text-align:center}
+@media (max-height:700px){
+  .paywall .pw-perks{gap:10px;padding:10px 0 0}
+  .pw-buys{margin-top:8px;font-size:calc(12px * var(--dt))}
+}
+/* a young account has no history to draw: one line instead of seventy empty cells */
+.heat-soon{margin:2px 2px 6px;color:var(--text-3)}
+
+/* ---------- KF-17: the session grade row at Largest (fixes24) ----------
+   The row is three equal tracks of 288px, but at 2.2 the buttons are wider than
+   their track (Repeat 121, Review 125, Learned 140), so Learned ran 78px off a
+   360 phone and its right side could not be tapped. At Largest the row wraps and
+   each grade keeps its own size: Repeat and Review on one line, Learned full
+   width under them. Default, Large and Larger keep the three-track row. */
+html[data-ts="largest"] .grades{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+html[data-ts="largest"] .grades .grade{flex:1 1 auto;min-width:0}

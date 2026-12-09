@@ -230,7 +230,7 @@ route('deck', {
       <div id="rankview">
         <div class="section-label"><span class="caption" id="listlabel">${bandLabel(start)}</span></div>
         <div class="chips" id="jump" style="margin:0 0 12px">
-          ${BAND_STARTS.map((b, i) => `<button class="chip ${b === start ? 'on' : ''}" data-jump="${b}">Top ${fmt(RANKS[i])}${RANKS[i] >= W.length ? ' words' : ''}</button>`).join('')}
+          ${BAND_STARTS.map((b, i) => `<button class="chip ${b === start ? 'on' : ''}" data-jump="${b}">Top ${fmt(RANKS[i])}${RANKS[i] >= WORD_TOTAL ? ' words' : ''}</button>`).join('')}
           <button class="chip ${start === WORD_TOTAL - 500 ? 'on' : ''}" data-jump="${WORD_TOTAL - 500}">Last 500</button>
         </div>
         <div class="list" id="wordlist"></div>
@@ -376,7 +376,6 @@ function openWord(id) {
   const fav = S.fav.includes(id);
   sheet(`
     <div class="wd-hero">
-      ${emojiHTML(w, 56)}
       <span class="hangul">${esc(w.h)}</span>
       <span class="rom">${esc(w.r || '')} ${w.ipa ? '· ' + esc(w.ipa) : ''}</span>
       <span class="en">${esc(w.en)}</span>
@@ -397,7 +396,7 @@ function openWord(id) {
         <span class="foot wrap">${esc(w.c)}</span><span class="chev">${I.chev}</span></div>
     </div>
     <button class="btn primary" style="margin-top:16px" data-practice>Practise this word</button>
-    <p class="foot" style="text-align:center;margin-top:12px">Word ${fmt(rankOf(w))} of ${fmt(WORD_TOTAL)} · ${esc(w.p || '')}</p>
+    ${rankOf(w) ? `<p class="foot" style="text-align:center;margin-top:12px">Word ${fmt(rankOf(w))} of ${fmt(WORD_TOTAL)} · ${esc(w.p || '')}</p>` : ''}
   `, {
     onMount(el) {
       el.querySelector('[data-fav]').addEventListener('click', (e) => {
@@ -488,7 +487,9 @@ route('progress', {
       <p class="bandmap-legend">One bar per band, first to last. Lime is learned, pale lime is seen.</p>
 
       <div class="section-label"><span class="caption">Last 10 weeks</span></div>
-      <div class="heat">${cells.join('')}</div>
+      ${days >= 7
+        ? `<div class="heat">${cells.join('')}</div>`
+        : `<p class="foot heat-soon">Your history starts today</p>`}
 
       <div class="section-label"><span class="caption">By category</span></div>
       <div class="card">
@@ -554,8 +555,6 @@ route('you', {
           <div class="grow"><div class="row-title">Replay onboarding</div><div class="row-sub">The intro, level and goal, start to finish</div></div><span class="chev">${I.chev}</span></button>
         <button type="button" class="row" data-reminders><span class="row-icon">${I.clock}</span>
           <div class="grow"><div class="row-title">Reminders</div></div><span class="foot">${S.notif ? 'On · ' + fmtTime(S.remindAt) : 'Off'}</span><span class="chev">${I.chev}</span></button>
-        <button type="button" class="row" data-voice><span class="row-icon">${I.speaker}</span>
-          <div class="grow"><div class="row-title">Voice</div><div class="row-sub">Words without a recording</div></div><span class="foot">${esc(voiceLabel())}</span><span class="chev">${I.chev}</span></button>
       </div>
 
       <div class="section-label"><span class="caption">Appearance</span></div>
@@ -580,7 +579,6 @@ route('you', {
     $('[data-theme]', root).addEventListener('click', () => themeSheet());
     $('[data-type]', root).addEventListener('click', () => typeSheet());
     $('[data-reset]', root).addEventListener('click', () => resetSheet());
-    $('[data-voice]', root).addEventListener('click', () => voiceSheet());
     $('[data-replay]', root).addEventListener('click', () => { S.onboarded = false; save(); HISTORY.length = 0; go('welcome', {}, { push: false }); });
     $('[data-reminders]', root).addEventListener('click', () => reminderSheet());
     $('[data-about]', root).addEventListener('click', () => sheet(`<div style="text-align:center;padding:10px 0 4px">
