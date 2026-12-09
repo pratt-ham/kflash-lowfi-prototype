@@ -1810,9 +1810,11 @@ html[data-ts="largest"] .screen[data-screen="goal"] .onb > *,
 html[data-ts="largest"] .screen[data-screen="reminders"] .onb > *,
 html[data-ts="largest"] .screen[data-screen="account"] .onb > *{flex-shrink:0}
 
-/* ---------- the answer placeholder fits its field at the top text sizes (fixes22) ----------
-   "Type the meaning" needs 230px at Larger and 297px at Largest against 214px of
-   field, so it was cut to "Type the me". The placeholder alone steps down to fit;
-   typed text keeps its size, and Default, Large and the fresh card are untouched. */
-html[data-ts="larger"] .answer-field input::placeholder{font-size:.92em}
-html[data-ts="largest"] .answer-field input::placeholder{font-size:.70em}
+/* ---------- the answer placeholder fits its field at the top text sizes (fixes23) ----------
+   "Type the meaning" measured 211px at Larger and 208px at Largest against a field of
+   206-214px, so its last letter was still being cut. The placeholder alone now steps
+   down until it measures with real margin: 197px at Larger, 196px at Largest, 8px or
+   more of headroom at both widths. Typed text keeps its size, Default is untouched,
+   and Large shares the larger bucket so it steps down with it. */
+html[data-ts="larger"] .answer-field input::placeholder{font-size:.86em}
+html[data-ts="largest"] .answer-field input::placeholder{font-size:.66em}
