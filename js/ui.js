@@ -128,11 +128,56 @@ function voiceSheet() {
     },
   });
 }
+/* ---------- bundled word audio ----------
+   One neural-voice file per word id under assets/audio/{id}.mp3. Created on the
+   first tap, cached after that, never preloaded. Device speechSynthesis is the
+   fallback for ids we have no file for, so a partial batch still works. */
+const audioCache = new Map();
+const audioMissing = new Set();
+let currentAudio = null;
+
+function audioEl(id) {
+  const key = String(id);
+  if (audioMissing.has(key)) return null;
+  let a = audioCache.get(key);
+  if (!a) {
+    a = new Audio('assets/audio/' + key + '.mp3');
+    a.preload = 'auto';
+    a.addEventListener('error', () => { audioMissing.add(key); audioCache.delete(key); });
+    audioCache.set(key, a);
+  }
+  return a;
+}
+
+/* play a word: bundled recording first, device voice only when we have none */
+function playWord(w, btn) {
+  const id = w && typeof w === 'object' ? w.i : null;
+  const text = w && typeof w === 'object' ? w.h : w;
+  if (!id) { speak(text); return; }
+  const a = audioEl(id);
+  if (!a) { speak(text); return; }
+  const mark = on => { if (btn) btn.classList.toggle('loading', on); };
+  const done = () => { mark(false); a.removeEventListener('error', fail); };
+  const fail = () => { mark(false); a.removeEventListener('ended', done); speak(text); };
+  a.addEventListener('error', fail, { once: true });
+  a.addEventListener('ended', done, { once: true });
+  try {
+    if (currentAudio && currentAudio !== a) { currentAudio.pause(); currentAudio.currentTime = 0; }
+    currentAudio = a;
+    a.currentTime = 0;
+    const p = a.play();
+    if (p && p.catch) p.catch(fail);
+    mark(true);
+    haptic(6);
+  } catch (err) { fail(); }
+}
+
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-say]');
   if (!b) return;
   e.preventDefault(); e.stopPropagation();
-  speak(b.dataset.say);
+  if (b.dataset.id) playWord({ i: +b.dataset.id, h: b.dataset.say }, b);
+  else speak(b.dataset.say);
 });
 
 /* ---------- router ---------- */

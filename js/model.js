@@ -23,6 +23,7 @@ function haptic(ms = 8) { try { navigator.vibrate && navigator.vibrate(ms); } ca
 const DEFAULT_STATE = {
   version: 1,
   onboarded: false,
+  onbVersion: 0,
   level: 'beginner',
   goal: 10,
   notif: false,
@@ -37,6 +38,8 @@ const DEFAULT_STATE = {
   letters: [],           // seen hangul letters
   created: todayKey(),
 };
+
+const ONB_VERSION = 2;
 
 let S = load();
 function load() {

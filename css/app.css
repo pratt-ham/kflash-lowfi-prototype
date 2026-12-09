@@ -226,8 +226,8 @@ h1,h2,h3,p{margin:0}
 .hint-line{display:flex;align-items:center;gap:8px;font-size:var(--fs-subhead);line-height:var(--lh-subhead);color:var(--text-2);background:var(--surface-2);
   border-radius:12px;padding:9px 12px;animation:screenIn .3s var(--spring) both}
 .reveal{width:100%;margin-top:12px;animation:screenIn .35s var(--spring) both}
-.reveal .ans{font-size:24px;font-weight:600;letter-spacing:-.5px}
-.reveal .ex{margin-top:10px;padding-top:12px;border-top:.5px solid var(--sep);font-size:var(--fs-subhead);line-height:var(--lh-subhead);line-height:20px;color:var(--text-2)}
+.reveal .ans{font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.4px;max-height:64px;overflow:hidden}
+.reveal .ex{margin-top:10px;padding-top:12px;border-top:.5px solid var(--sep);font-size:15px;line-height:20px;color:var(--text-2)}
 .reveal .ex .kr{display:block;font-size:16px;color:var(--text);margin-bottom:3px;letter-spacing:-.2px}
 .grades{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;width:100%}
 .grade{height:46px;border-radius:14px;border:none;background:var(--surface-2);color:var(--text);font-family:var(--font);
@@ -506,20 +506,20 @@ body{background:#000}
 
 /* deck: colour-coded categories */
 .cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cat{background:var(--surface);border-radius:26px;padding:18px 16px;min-height:118px;display:flex;
+.cat{background:var(--surface);border-radius:20px;padding:18px;min-height:120px;display:flex;
   flex-direction:column;justify-content:space-between;box-shadow:var(--sh-1)}
-.cat .cname{font-size:var(--fs-subhead);line-height:var(--lh-subhead);font-weight:600;letter-spacing:-.2px}
-.cat .cname{color:var(--text)}
-.cat .ccount{font-size:var(--fs-caption1);line-height:var(--lh-caption1);color:var(--cat-ink,var(--text-2));margin-top:4px;font-weight:600}
-.cbar{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:14px}
-.cbar i{display:block;height:100%;border-radius:3px;background:var(--cat,var(--accent))}
+.cat .cname{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.2px;color:var(--text)}
+.cat .ccount{font-size:15px;line-height:20px;font-weight:500;color:rgba(255,255,255,.7);
+  font-variant-numeric:tabular-nums;margin-top:4px}
+.cbar{height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:14px}
+.cbar i{display:block;height:100%;border-radius:2px;background:var(--accent)}
 
 /* session: emoji is the illustration, the word is the hero */
 .card-body .emoji{width:124px;height:124px;border-radius:42px;display:grid;place-items:center;font-size:64px;
   margin:0 auto;background:var(--surface-2);box-shadow:none}
 .card-body .hangul{font-size:62px;line-height:68px;letter-spacing:-2px;font-weight:700;margin-top:18px}
 .card-body .rom{font-size:var(--fs-callout);letter-spacing:.2px;color:var(--text-2);margin-top:2px}
-.reveal .ans{font-size:var(--fs-hero-sm);line-height:var(--lh-hero-sm);letter-spacing:var(--tr-hero-sm);font-weight:700}
+.reveal .ans{font-size:26px;line-height:32px;letter-spacing:-.4px;font-weight:600;max-height:64px;overflow:hidden}
 .grade{border-radius:18px;height:56px;font-size:var(--fs-subhead);font-weight:600}
 
 /* word detail + letter hero */
@@ -637,3 +637,33 @@ body{background:#000}
 .grade{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:64px}
 .grade b{font-family:var(--font-kr);font-size:19px;font-weight:700;line-height:1.05}
 .grade small{font-size:11px;font-weight:600;opacity:.72;letter-spacing:.1px}
+
+/* ---------- deck: rank bands ---------- */
+.band{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:18px 18px 8px;font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--text-3)}
+.band:first-child{padding-top:12px}
+.band-count{text-transform:none;letter-spacing:0;font-size:12px;font-weight:500;color:var(--text-3)}
+
+/* ---------- progress: the rank map ---------- */
+.rankmap-wrap{background:var(--surface);border-radius:16px;padding:10px}
+.rankmap{display:block;width:100%}
+
+/* ---------- card face text roles: fixed size, nothing grows on reveal ---------- */
+.pcard .hangul{font-size:62px;line-height:68px}
+.pcard .rom{font-size:15px;line-height:20px;color:var(--text-2)}
+.card-meta{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--text-3);margin-top:10px;text-align:center}
+.reveal .ans{font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.4px;max-height:64px;overflow:hidden}
+.reveal .ex .kr{font-size:16px;line-height:22px}
+
+/* play control: loading state instead of a dead button */
+.say,.say-lime{position:relative}
+.say.loading svg,.say-lime.loading svg{opacity:0}
+.say.loading::after,.say-lime.loading::after{content:"";position:absolute;inset:0;margin:auto;width:15px;height:15px;
+  border-radius:50%;border:2px solid rgba(255,255,255,.22);border-top-color:var(--accent);animation:kf-spin .7s linear infinite}
+@keyframes kf-spin{to{transform:rotate(360deg)}}
+
+/* reveal: the answer replaces the answer field, the card keeps its size */
+.reveal .ex div{min-width:0}
+.reveal .ex .kr{white-space:normal;overflow-wrap:anywhere}
+.pcard .reveal{margin-top:6px}

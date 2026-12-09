@@ -22,6 +22,27 @@ function wordRow(w) {
 }
 
 const RANKS = [100, 500, 1000, 2000, 4983];
+const BANDS = [[1, 100], [101, 500], [501, 1000], [1001, 2000], [2001, 4983]];
+const bandOf = n => BANDS.find(b => n >= b[0] && n <= b[1]) || BANDS[BANDS.length - 1];
+function bandStats(b) {
+  const rows = W.filter(w => w.i >= b[0] && w.i <= b[1]);
+  const done = rows.filter(w => S.progress[w.i] && S.progress[w.i].learned).length;
+  return { total: rows.length, done };
+}
+/* the deck reads as one list ordered by rank, with the band you are in marked */
+function deckList(words) {
+  let out = '', last = null;
+  for (const w of words) {
+    const b = bandOf(w.i);
+    if (b !== last) {
+      const st = bandStats(b);
+      out += `<div class="band"><span class="band-range">${fmt(b[0])}–${fmt(b[1])}</span><span class="band-count">${fmt(st.done)} / ${fmt(st.total)} learned</span></div>`;
+      last = b;
+    }
+    out += wordRow(w);
+  }
+  return out;
+}
 
 /* ---------------- Today ---------------- */
 route('today', {
@@ -126,24 +147,39 @@ route('deck', {
         <button class="chip" data-filter="learned">Learned</button>
         <button class="chip" data-filter="fav">Favorites</button>
       </div>
-      <div class="section-label"><span class="caption">Categories</span><span class="more">${CATS.length}</span></div>
-      <div class="cat-grid" id="cats">
-        ${CATS.slice(0, 8).map(c => {
-          const p = catProgress(c.name);
-          return `<div class="cat" data-cat="${esc(c.name)}" style="${catStyle(c.name)}">
-            <div class="cname">${esc(c.name)}</div>
-            <div class="ccount">${fmt(c.count)} words</div>
-            <div class="cbar">${p.pct > 0.005 ? `<i style="width:${Math.round(p.pct * 100)}%"></i>` : ''}</div>
-          </div>`;
-        }).join('')}
+      <div class="segmented" data-seg style="margin-top:16px">
+        <button class="on" data-view="rank">By rank</button>
+        <button data-view="topic">By topic</button>
       </div>
-      <div class="section-label"><span class="caption" id="listlabel">Most common</span></div>
-      <div class="list" id="wordlist">${words.map(wordRow).join('')}</div>
+      <div id="rankview">
+        <div class="section-label"><span class="caption" id="listlabel">Most common first</span></div>
+        <div class="list" id="wordlist">${deckList(words)}</div>
+      </div>
+      <div id="topicview" style="display:none">
+        <div class="section-label"><span class="caption">Topics</span><span class="more">${CATS.length}</span></div>
+        <div class="cat-grid" id="cats">
+          ${CATS.map(c => {
+            const p = catProgress(c.name);
+            return `<div class="cat" data-cat="${esc(c.name)}" style="${catStyle(c.name)}">
+              <div class="cname">${esc(c.name)}</div>
+              <div class="ccount">${fmt(c.count)} words</div>
+              <div class="cbar">${p.pct > 0.005 ? `<i style="width:${Math.round(p.pct * 100)}%"></i>` : ''}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
       ${tabbar('deck')}`;
   },
   mount(root) {
     $('[data-search]', root).addEventListener('click', () => go('search'));
-    $$('[data-rank]', root).forEach(el => el.addEventListener('click', () => go('deck')));
+    $$('[data-cat]', root).forEach(el => el.addEventListener('click', () => go('category', { name: el.dataset.cat })));
+    $$('[data-view]', root).forEach(b => b.addEventListener('click', () => {
+      $$('[data-view]', root).forEach(x => x.classList.toggle('on', x === b));
+      const rank = b.dataset.view === 'rank';
+      $('#rankview', root).style.display = rank ? '' : 'none';
+      $('#topicview', root).style.display = rank ? 'none' : '';
+      haptic(6);
+    }));
     bindWords(root);
     const labels = { all: 'Most common', learning: 'In your deck', learned: 'Learned', fav: 'Favorites' };
     $$('[data-filter]', root).forEach(chip => chip.addEventListener('click', () => {
@@ -156,8 +192,8 @@ route('deck', {
       if (f === 'learned') list = Object.entries(S.progress).filter(([, p]) => p.learned).slice(0, 60).map(([id]) => BY_ID.get(+id)).filter(Boolean);
       if (f === 'fav') list = S.fav.map(id => BY_ID.get(id)).filter(Boolean);
       const box = $('#wordlist', root);
-      box.innerHTML = list.length ? list.map(wordRow).join('')
-        : `<div class="empty"><div style="font-size:30px">·</div><div class="sub">Nothing here yet</div></div>`;
+      box.innerHTML = list.length ? (f === 'all' ? deckList(list) : list.map(wordRow).join(''))
+        : `<div class="empty"><div class="sub">Nothing here yet</div></div>`;
       bindWords(root);
       haptic(6);
     }));
@@ -244,7 +280,7 @@ function openWord(id) {
       <span class="en">${esc(w.en)}</span>
     </div>
     <div class="wd-actions">
-      <button class="btn" data-say="${esc(w.h.split('/')[0].trim())}" style="height:46px;font-size:15px">${I.speaker} Listen</button>
+      <button class="btn" data-say="${esc(w.h.split('/')[0].trim())}" data-id="${id}" style="height:46px;font-size:15px">${I.speaker} Listen</button>
       <button class="btn" data-fav style="height:46px;width:56px;flex:none">${fav ? I.heartFill : I.heart}</button>
     </div>
     ${w.eko ? `<div class="wd-ex">
@@ -271,6 +307,26 @@ function openWord(id) {
       el.querySelector('[data-practice]').addEventListener('click', () => { closeSheet(); setTimeout(() => go('session', { mode: 'single', id }), 220); });
     },
   });
+}
+
+/* the rank map: every word in rank order, one cell each */
+function drawRankMap(cv) {
+  if (!cv) return;
+  const cols = 100, n = W.length, rows = Math.ceil(n / cols);
+  const cssW = cv.clientWidth || 340;
+  const cell = cssW / cols;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(cssW * dpr);
+  cv.height = Math.round(rows * cell * dpr);
+  cv.style.height = (rows * cell) + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, rows * cell);
+  for (let i = 0; i < n; i++) {
+    const p = S.progress[W[i].i];
+    ctx.fillStyle = p && p.learned ? '#89FF00' : p && p.seen ? 'rgba(137,255,0,.34)' : '#1c1c1e';
+    ctx.fillRect((i % cols) * cell + 0.35, Math.floor(i / cols) * cell + 0.35, cell - 0.7, cell - 0.7);
+  }
 }
 
 /* ---------------- Progress ---------------- */
@@ -302,6 +358,10 @@ route('progress', {
         </div>
       </div>
 
+      <div class="section-label"><span class="caption">Your map of the language</span><span class="more">${fmt(learned)} of ${fmt(total)}</span></div>
+      <div class="rankmap-wrap"><canvas id="rankmap" class="rankmap"></canvas></div>
+      <p class="foot" style="margin:8px 0 4px">Every word in rank order, first to last. Lime is learned, faint lime is seen, dark is untouched.</p>
+
       <div class="section-label"><span class="caption">Last 10 weeks</span></div>
       <div class="heat">${cells.join('')}</div>
 
@@ -323,7 +383,7 @@ route('progress', {
         ${[[100, 'First hundred'], [500, 'Five hundred'], [1000, 'One thousand'], [2500, 'Halfway'], [4983, 'Every word']].map(([n, label]) => {
           const done = learned >= n;
           return `<div class="row">
-            <span class="row-icon" style="background:${done ? 'var(--accent-wash)' : 'var(--surface-2)'};color:${done ? 'var(--accent)' : 'var(--text-3)'}">${done ? I.check : '·'}</span>
+            <span class="row-icon" style="background:${done ? 'var(--accent-wash)' : 'var(--surface-2)'};color:${done ? 'var(--accent)' : 'transparent'}">${done ? I.check : ''}</span>
             <div class="grow"><div class="row-title">${label}</div><div class="row-sub">${fmt(n)} words</div></div>
             ${done ? '<span class="pill lime">Done</span>' : `<span class="foot">${Math.max(0, n - learned)} to go</span>`}
           </div>`;
@@ -331,6 +391,7 @@ route('progress', {
       </div>
       ${tabbar('progress')}`;
   },
+  mount(root) { drawRankMap($('#rankmap', root)); },
 });
 
 /* ---------------- You ---------------- */
@@ -364,10 +425,12 @@ route('you', {
           <div class="grow"><div class="row-title">Daily goal</div></div><span class="foot">${S.goal} cards</span><span class="chev">${I.chev}</span></div>
         <div class="row" data-level><span class="row-icon">${I.chart}</span>
           <div class="grow"><div class="row-title">Deck start</div></div><span class="foot">Word ${fmt((S.startRank || 0) + 1)}</span><span class="chev">${I.chev}</span></div>
+        <div class="row" data-replay><span class="row-icon">${I.book}</span>
+          <div class="grow"><div class="row-title">Replay onboarding</div><div class="row-sub">The intro, level and goal, start to finish</div></div><span class="chev">${I.chev}</span></div>
         <div class="row" data-reminders><span class="row-icon">${I.clock}</span>
           <div class="grow"><div class="row-title">Reminders</div></div><span class="foot">${S.notif ? 'On · 8:00 PM' : 'Off'}</span><span class="chev">${I.chev}</span></div>
         <div class="row" data-voice><span class="row-icon">${I.speaker}</span>
-          <div class="grow"><div class="row-title">Korean voice</div></div><span class="foot">${esc(voiceLabel())}</span><span class="chev">${I.chev}</span></div>
+          <div class="grow"><div class="row-title">Voice fallback</div><div class="row-sub">Used only when a word has no recording</div></div><span class="foot">${esc(voiceLabel())}</span><span class="chev">${I.chev}</span></div>
       </div>
 
       <div class="section-label"><span class="caption">Appearance</span></div>
@@ -389,6 +452,7 @@ route('you', {
     $('[data-theme]', root).addEventListener('click', () => themeSheet());
     $('[data-reset]', root).addEventListener('click', () => resetSheet());
     $('[data-voice]', root).addEventListener('click', () => voiceSheet());
+    $('[data-replay]', root).addEventListener('click', () => { S.onboarded = false; save(); HISTORY.length = 0; go('welcome', {}, { push: false }); });
     $('[data-reminders]', root).addEventListener('click', () => { S.notif = !S.notif; save(); toast(S.notif ? 'Reminders on for 8:00 PM' : 'Reminders off'); go('you', {}, { push: false }); });
     $('[data-about]', root).addEventListener('click', () => sheet(`<div style="text-align:center;padding:10px 0 4px">
         <div class="appicon" style="margin:0 auto"><img src="assets/icon.svg" alt="Kflash icon"></div>

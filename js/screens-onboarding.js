@@ -14,7 +14,7 @@ route('splash', {
     setTimeout(() => {
       const sp = document.getElementById('splash');
       if (sp) sp.classList.add('out');
-      go(S.onboarded ? 'today' : 'welcome', {}, { push: false });
+      go(S.onboarded && (S.onbVersion || 0) >= ONB_VERSION ? 'today' : 'welcome', {}, { push: false });
     }, 900);
   },
 });
@@ -285,7 +285,7 @@ route('paywall', {
           </div>`, {
           onMount(el) {
             el.querySelector('[data-go]').addEventListener('click', () => {
-              closeSheet(); S.onboarded = true; save();
+              closeSheet(); S.onboarded = true; S.onbVersion = ONB_VERSION; save();
               HISTORY.length = 0;
               setTimeout(() => go('today', {}, { push: true }), 220);
             });

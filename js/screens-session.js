@@ -55,6 +55,18 @@ function buildQueue(mode, id) {
 function currentCard() { return BY_ID.get(SESSION.queue[SESSION.idx]); }
 function cardDir(i) { return i % 2 === 0 ? 'kr2en' : 'en2kr'; }
 
+const POS = { 'v.': 'verb', 'a.': 'adjective', 'adv.': 'adverb', 'n.': 'noun', 'n.b.': 'noun',
+  'pron.': 'pronoun', 'p.case': 'particle', 'p.sub.': 'particle', 'p.conj.': 'conjunction',
+  'e.': 'ending', 'e.r.': 'ending', 'e.n.': 'ending', 's.': 'suffix', 'c.': 'copula',
+  'aux.': 'auxiliary', 'adn.': 'determiner', 'exc.': 'exclamation', 'conj.': 'conjunction' };
+const posLabel = w => POS[w.p] || 'word';
+/* Hangul is the hero, so it takes the largest size that still fits the face */
+function hangulStyle(h) {
+  const n = (h || '').length;
+  const size = n > 7 ? 34 : n > 5 ? 40 : n > 3 ? 52 : 62;
+  return `style="font-size:${size}px;line-height:${Math.round(size * 1.1)}px"`;
+}
+
 function isGrammarCard(w) {
   if (!w) return false;
   if (w.c === 'Grammar & Particles') return true;
@@ -66,9 +78,9 @@ function cardHTML(w, dir, count) {
     return `
     <div class="card-body">
       <div class="eyebrow" style="margin-bottom:14px">Grammar</div>
-      <div class="hangul">${esc(w.h)}</div>
-      <div class="rom">${esc(w.r || '')}</div>
-      <div class="rom-line"><span class="rom">${esc(w.r || '')}</span><button class="say-lime" data-say="${esc(w.h)}" aria-label="Play pronunciation">${I.speaker}</button></div>
+      <div class="hangul" ${hangulStyle(w.h)}>${esc(w.h)}</div>
+      <div class="rom-line"><span class="rom">${esc(w.r || '')}</span><button class="say-lime" data-say="${esc(w.h)}" data-id="${w.i}" aria-label="Play pronunciation">${I.speaker}</button></div>
+      <div class="card-meta">grammar · ${esc(w.c)}</div>
     </div>
     <div class="card-foot">
       <div class="ask">What does this one do?</div>
@@ -81,8 +93,9 @@ function cardHTML(w, dir, count) {
     <span class="rank-chip">#${fmt(w.i)}</span>
     <div class="emoji">${emojiImg(w)}</div>
     ${isKr2En
-      ? `<div class="hangul">${esc(w.h)}</div>
-         <div class="rom-line"><span class="rom">${esc(w.r || '')}</span><button class="say-lime" data-say="${esc(w.h)}" aria-label="Play pronunciation">${I.speaker}</button></div>`
+      ? `<div class="hangul" ${hangulStyle(w.h)}>${esc(w.h)}</div>
+         <div class="rom-line"><span class="rom">${esc(w.r || '')}</span><button class="say-lime" data-say="${esc(w.h)}" data-id="${w.i}" aria-label="Play pronunciation">${I.speaker}</button></div>
+         <div class="card-meta">${esc(posLabel(w))} · ${esc(w.c)}</div>`
       : `<div class="hangul" style="font-size:38px;line-height:46px;font-family:var(--font);letter-spacing:-.8px">${esc(w.en)}</div>
          <div class="rom">${esc(w.e ? '' : '')}type it in Korean</div>`}
     </div>
@@ -216,6 +229,8 @@ function revealCard(root, correct) {
   if (field) field.remove();
   const ask = $('.ask', card);
   if (ask) ask.textContent = correct ? 'Nice' : 'Here it is';
+  const foot = $('.card-foot', card);
+  if (foot) foot.style.display = 'none';
   card.insertAdjacentHTML('beforeend', `
     <div class="reveal">
       <div class="ans">${esc(isGrammarCard(w) ? w.en : dir === 'kr2en' ? w.en : w.h)}</div>
