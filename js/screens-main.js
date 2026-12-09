@@ -135,7 +135,7 @@ route('today', {
           <div class="hero-number">${left === 0 ? fmt(done) : fmt(left)}</div>
           <div class="sub" style="margin-top:6px">${left === 0 ? 'cards done' : 'cards to go'}${due ? ' · ' + due + ' due' : ''}</div>
           ${left === 0
-            ? `<button class="btn primary hero-cta" data-review>Review ${Math.min(S.goal, learned || 10)} cards</button>
+            ? `<button class="btn primary hero-cta" data-review>Review ${(n => n === 1 ? '1 card' : n + ' cards')(Math.min(S.goal, learned || 10))}</button>
                <button class="hero-link" data-browse>Browse the deck<span class="chev">${I.chev}</span></button>`
             : `<button class="btn primary" style="margin-top:16px" data-start>${done ? 'Continue' : 'Start session'}</button>`}
         </div>

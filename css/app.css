@@ -1346,3 +1346,9 @@ body{background:#000102}
   .tabbar{position:fixed !important}
   html,body{overflow:hidden}
 }
+
+/* content fades out behind the floating tab bar instead of reading through the
+   gutters beside the capsule on narrow phones */
+.tabbar-fade{position:fixed;left:0;right:0;bottom:0;height:calc(var(--sab,0px) + 92px);z-index:79;
+  pointer-events:none;background:linear-gradient(to top,var(--bg) 44%,rgba(13,13,13,0) 100%)}
+[data-theme="light"] .tabbar-fade{background:linear-gradient(to top,var(--bg) 44%,rgba(233,233,230,0) 100%)}

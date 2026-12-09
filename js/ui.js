@@ -316,10 +316,19 @@ function go(name, params = {}, opts = {}) {
     const old = app.querySelector(`.screen[data-screen="${prev}"]`);
     if (old && old !== screen) setTimeout(() => old.remove(), 60);
   }
-  if (def.mount) def.mount(screen, params);
-  /* the tab bar is its own layer: it must not scroll with the screen */
+  /* the tab bar is its own layer: lift it out of the scrolling screen before any
+     bind runs, so a mount that throws can never leave the bar inside the scroll */
   const tb = screen.querySelector('.tabbar');
   if (tb) app.appendChild(tb);
+  /* a fade behind the floating bar, so content never reads through the gutters
+     beside the capsule on a narrow phone */
+  let fade = app.querySelector(':scope > .tabbar-fade');
+  if (tb && !fade) { fade = document.createElement('div'); fade.className = 'tabbar-fade'; app.appendChild(fade); }
+  if (!tb && fade) fade.remove();
+  if (def.mount) {
+    try { def.mount(screen, params); }
+    catch (err) { console.error('[kflash] mount failed on', name, err); }
+  }
   /* status bar sits on its own blur layer, never on raw content */
   let sb = app.querySelector(':scope > .statusblur');
   if (!sb) { sb = document.createElement('div'); sb.className = 'statusblur'; app.appendChild(sb); }
