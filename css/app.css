@@ -1330,3 +1330,19 @@ body{background:#000102}
 .plan.on{outline:none !important}
 .plan .pprice{overflow:visible !important;flex:none}
 .plan .plan-main{min-width:0}
+
+/* ---------- hero CTAs: one fill, one plain row ---------- */
+.hero-cta{height:46px !important;border-radius:12px !important;font-size:15px !important;font-weight:600 !important;margin-top:16px;letter-spacing:-.2px}
+.hero-link{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:12px 2px 0;
+  background:none;border:0;border-top:.5px solid rgba(255,255,255,.09);color:var(--text-2);
+  font-family:var(--font);font-size:15px;font-weight:500;letter-spacing:-.1px}
+.hero-link:active{color:var(--text)}
+.hero-link .chev{display:inline-flex;opacity:.55}
+[data-theme="light"] .hero-link{border-top-color:rgba(0,0,0,.09)}
+
+/* the tab bar belongs to the frame, never to the scroll: on a phone the frame
+   is the screen, so fixed keeps it at the bottom however far the page scrolls */
+@media (max-width:520px){
+  .tabbar{position:fixed !important}
+  html,body{overflow:hidden}
+}

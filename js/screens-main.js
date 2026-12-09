@@ -135,8 +135,8 @@ route('today', {
           <div class="hero-number">${left === 0 ? fmt(done) : fmt(left)}</div>
           <div class="sub" style="margin-top:6px">${left === 0 ? 'cards done' : 'cards to go'}${due ? ' · ' + due + ' due' : ''}</div>
           ${left === 0
-            ? `<button class="btn primary" style="margin-top:16px" data-review>Review ${Math.min(S.goal, learned || 10)} cards</button>
-               <button class="btn ghost" style="margin-top:4px;height:40px" data-browse>Browse the deck</button>`
+            ? `<button class="btn primary hero-cta" data-review>Review ${Math.min(S.goal, learned || 10)} cards</button>
+               <button class="hero-link" data-browse>Browse the deck<span class="chev">${I.chev}</span></button>`
             : `<button class="btn primary" style="margin-top:16px" data-start>${done ? 'Continue' : 'Start session'}</button>`}
         </div>
         <div class="hero-right">${ring(pct, 118, 11, '', '')}</div>
@@ -172,7 +172,8 @@ route('today', {
       ${tabbar('today')}`;
   },
   mount(root) {
-    $('[data-start]', root).addEventListener('click', () => go('session', { mode: 'daily' }));
+    const startBtn = $('[data-start]', root);
+    if (startBtn) startBtn.addEventListener('click', () => go('session', { mode: 'daily' }));
     const hc = $('[data-hint-close]', root);
     if (hc) hc.addEventListener('click', () => { S.hintSeen = true; save(); go('today', {}, { push: false }); });
     const rev = $('[data-review]', root); if (rev) rev.addEventListener('click', () => go('session', { mode: 'daily' }));
