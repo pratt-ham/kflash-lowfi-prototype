@@ -348,6 +348,8 @@ function playSentence(id, text, btn) {
 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-say]');
+  /* nothing renders a play control for a row whose recording no longer matches
+     its text (w.nosay), so this handler never sees one */
   if (!b) return;
   e.preventDefault(); e.stopPropagation();
   if (b.dataset.id) playWord({ i: +b.dataset.id, h: b.dataset.say }, b);
@@ -463,7 +465,11 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-back]')) back();
 });
 
-/* progress ring */
+/* progress ring. The label (the number and its caption) is pinned in px, so it
+   never changes with the reader's text-size setting: the graphic is a picture of
+   the goal, and a caption that grows past the stroke stops being one. At default
+   the caption is 15px clear of the stroke on both sides; pinned it stays there
+   at every text size. */
 function ring(pct, size = 132, stroke = 10, label = '', sub = '') {
   const r = (size - stroke) / 2, c = 2 * Math.PI * r;
   const off = c * (1 - clamp(pct, 0, 1));
@@ -475,7 +481,7 @@ function ring(pct, size = 132, stroke = 10, label = '', sub = '') {
         style="transition:stroke-dashoffset .8s cubic-bezier(.32,.72,0,1)"/>
     </svg>
     <div class="ring-val"><span class="ring-num" style="font-size:${size > 100 ? 30 : 22}px">${label}</span>
-      ${sub ? `<span class="foot" style="margin-top:2px">${esc(sub)}</span>` : ''}</div>
+      ${sub ? `<span class="ring-sub">${esc(sub)}</span>` : ''}</div>
   </div>`;
 }
 

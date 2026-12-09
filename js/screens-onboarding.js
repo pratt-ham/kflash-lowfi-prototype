@@ -319,14 +319,12 @@ route('paywall', {
           <span class="t-label">Yearly</span>
           <span class="t-price">$99</span>
           <span class="t-per">per year</span>
-          <span class="t-trial">3 days free</span>
         </div>
         <div class="pw-tile" data-plan="month" role="radio" aria-checked="false" tabindex="0">
           <span class="t-check">${I.check}</span>
           <span class="t-label">Monthly</span>
           <span class="t-price">$13</span>
           <span class="t-per">per month</span>
-          <span class="t-trial">3 days free</span>
         </div>
       </div>
       <p class="pw-math">$99 a year is $8.25 a month · save 36% · cancel anytime</p>
@@ -371,7 +369,7 @@ route('paywall', {
         sheet(`<div style="text-align:center;padding:14px 6px 4px">
             <div class="tick">${I.check}</div>
             <h2 class="title2" style="margin-top:14px">You’re in</h2>
-            <p class="sub" style="margin-top:6px">3 days free, then ${plan === 'year' ? '$99 a year' : '$13 a month'}.</p>
+            <p class="sub" style="margin-top:6px">${plan === 'year' ? '$99 a year' : '$13 a month'}. Cancel anytime.</p>
             <button class="btn primary" style="margin-top:22px" data-go>Start learning</button>
           </div>`, {
           onMount(el) {

@@ -281,7 +281,7 @@ function revealCard(root, correct) {
     <div class="reveal">
       <div class="ans">${esc(isGrammarCard(w) ? w.en : dir === 'kr2en' ? w.en : w.h)}</div>
       ${dir === 'kr2en' ? '' : `<div class="rom" style="margin-top:2px">${esc(w.r || '')}</div>`}
-      ${w.eko ? `<div class="ex say-line"><button class="say" data-say="${esc(w.eko)}" data-sentence-id="${w.i}" aria-label="Play example">${I.speaker}</button><div><span class="kr">${esc(w.eko)}</span>${esc(w.een || '')}</div></div>` : ''}
+      ${w.eko ? `<div class="ex say-line">${w.nosay ? '' : `<button class="say" data-say="${esc(w.eko)}" data-sentence-id="${w.i}" aria-label="Play example">${I.speaker}</button>`}<div><span class="kr">${esc(w.eko)}</span>${esc(w.een || '')}</div></div>` : ''}
       <div class="grades">
         ${passive ? '' : `<button class="grade p" data-grade="repeat"><span>Repeat</span></button>
         <button class="grade r" data-grade="review"><span>Review</span></button>`}

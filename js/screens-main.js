@@ -386,7 +386,7 @@ function openWord(id) {
       <button class="btn" data-fav style="height:46px;width:56px;flex:none">${fav ? I.heartFill : I.heart}</button>
     </div>
     ${w.eko ? `<div class="wd-ex">
-        <div class="say-line" style="margin-bottom:6px"><button class="say" data-say="${esc(w.eko)}" aria-label="Play example">${I.speaker}</button><div class="kr">${esc(w.eko)}</div></div>
+        <div class="say-line" style="margin-bottom:6px">${w.nosay ? '' : `<button class="say" data-say="${esc(w.eko)}" aria-label="Play example">${I.speaker}</button>`}<div class="kr">${esc(w.eko)}</div></div>
         ${w.ero ? `<div class="rom">${esc(w.ero)}</div>` : ''}
         ${w.een ? `<div class="en">${esc(w.een)}</div>` : ''}
       </div>` : ''}
@@ -646,7 +646,6 @@ function planRowText() {
   const bought = S.planBought === 'month' ? 'month' : 'year';
   const since = S.planSince || Date.now();
   const d = new Date(since);
-  d.setDate(d.getDate() + 3);                       /* the three free days come first */
   if (bought === 'month') d.setMonth(d.getMonth() + 1); else d.setFullYear(d.getFullYear() + 1);
   const when = d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
   return `${bought === 'month' ? 'Monthly' : 'Yearly'} · renews ${when}`;
