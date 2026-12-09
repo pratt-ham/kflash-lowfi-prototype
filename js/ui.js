@@ -353,6 +353,7 @@ function go(name, params = {}, opts = {}) {
     try { def.mount(screen, params); }
     catch (err) { console.error('[kflash] mount failed on', name, err); }
   }
+  syncChips(screen);
   /* status bar sits on its own blur layer, never on raw content */
   let sb = app.querySelector(':scope > .statusblur');
   if (!sb) { sb = document.createElement('div'); sb.className = 'statusblur'; app.appendChild(sb); }
@@ -506,3 +507,16 @@ function searchWords(q, limit = 60) {
   document.addEventListener('pointerup', end);
   document.addEventListener('pointercancel', end);
 })();
+
+/* the chip fade only means something while there is more to scroll */
+function syncChipRow(el) {
+  el.classList.toggle('more', el.scrollWidth - el.clientWidth - el.scrollLeft > 1);
+}
+function syncChips(root) {
+  (root || document).querySelectorAll('.chips').forEach(syncChipRow);
+}
+document.addEventListener('scroll', e => {
+  const t = e.target;
+  if (t && t.classList && t.classList.contains('chips')) syncChipRow(t);
+}, true);
+window.addEventListener('resize', () => syncChips(document));
