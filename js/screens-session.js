@@ -22,13 +22,22 @@ function editDistance(a, b) {
   }
   return prev[n];
 }
+/* every sense a gloss offers, so the hint and the grader agree on one answer */
+function senses(w) {
+  return String(w.en || '').toLowerCase().split(/[\/;,]|, /).map(norm).filter(Boolean);
+}
+function shortestSense(w) {
+  const list = senses(w);
+  if (!list.length) return norm(w.en);
+  return list.reduce((a, b) => (b.length < a.length ? b : a));
+}
 function accepted(w, dir, input) {
   const v = norm(input);
   if (!v) return false;
   if (dir === 'kr2en') {
-    const senses = w.en.toLowerCase().split(/[\/;,]|, /).map(norm).filter(Boolean);
-    if (senses.some(s => s === v)) return true;
-    if (v.length > 3 && senses.some(s => s.length > 4 && editDistance(s, v) <= 1)) return true;
+    const senses_ = senses(w);
+    if (senses_.some(s => s === v)) return true;
+    if (v.length > 3 && senses_.some(s => s.length > 4 && editDistance(s, v) <= 1)) return true;
     return false;
   }
   const target = norm(w.h), rom = norm(w.r || '');
@@ -255,8 +264,10 @@ function submitAnswer(root) {
 
   const hints = $('#hints', root);
   if (SESSION.attempts === 1) {
-    const ans = dir === 'kr2en' ? w.en : w.h;
-    const first = dir === 'kr2en' ? ans.split(' ')[0][0] : ans[0];
+    /* the count comes from the shortest answer the grader would accept, so a
+       gloss like "to be, to have" hints 5 characters for "to be" */
+    const ans = dir === 'kr2en' ? shortestSense(w) : w.h;
+    const first = ans[0];
     hints.insertAdjacentHTML('beforeend', `<div class="hint-line">Starts with “${esc(first)}” · ${ans.length} characters</div>`);
   } else {
     const hint = dir === 'kr2en'

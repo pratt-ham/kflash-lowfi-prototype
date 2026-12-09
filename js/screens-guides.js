@@ -275,7 +275,7 @@ function drillStep(root, s, n, got) {
     card.innerHTML = `<div class="drill-card drill-done">
         <div class="sum-badge">${I.check}</div>
         <h1 class="large-title" style="font-size:28px;margin:10px 0 6px">Done</h1>
-        <p class="sub">${DRILL.got} of ${DRILL.items.length} you knew straight away.</p>
+        <p class="sub">${DRILL.got} of ${DRILL.items.length} straight away.</p>
         <button class="btn primary" style="margin-top:20px" data-back-lesson>Back to the lesson</button>
       </div>`;
     card.querySelector('[data-back-lesson]').addEventListener('click', () => go('lesson', { s, n }));

@@ -1855,8 +1855,8 @@ html[data-ts="largest"] .grades .grade{flex:1 1 auto;min-width:0}
    a 159px pill, and at Larger the label spilled out of the pill. Each button now
    sizes to its label: at default the primary keeps its label on one line and
    Contents takes the rest of the row, and at the two big sizes the pair stacks. */
-.gbtnrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.gbtnrow .btn{width:auto;white-space:nowrap}
+.gbtnrow{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.gbtnrow .btn{width:auto;white-space:nowrap;padding-left:12px;padding-right:12px}
 .gbtnrow .btn.primary{flex:0 0 auto}
 .gbtnrow .btn:not(.primary){flex:1 1 auto;min-width:0}
 html[data-ts="larger"] .gbtnrow .btn{flex:1 1 auto;min-width:max-content}
@@ -1881,3 +1881,63 @@ html[data-ts="largest"] .paywall .pw-links{margin-top:4px}
 html[data-ts="larger"] .paywall,
 html[data-ts="largest"] .paywall{padding-bottom:calc(var(--sab,0px) + 2px)}
 html[data-ts="largest"] .paywall .pw-icon{display:none}
+
+/* ---------- fixes27: the paywall keeps its CTA and its way out on screen ----------
+   On a 360 phone the sheet's content was 703 tall in a 640 box once the notch and
+   home-indicator insets are counted, so Subscribe cleared the fold but Not now and
+   the legal row sat under it, reachable only by scrolling a sheet that does not
+   look scrollable. The sheet itself no longer scrolls: the body (mark, copy, plans,
+   perks) takes the height left over and scrolls inside itself, and the footer with
+   Subscribe and Not now is pinned to the bottom of the sheet at every text size.
+   The hero line that names the courses stops growing at 17px so it cannot eat the
+   body at Largest. */
+.paywall{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden !important}
+.paywall > .pw-top{flex:0 0 auto}
+.pw-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;display:flex;flex-direction:column;padding-bottom:8px}
+.pw-body > .pw-perks:last-child{margin-bottom:0 !important}
+.paywall .pw-foot{flex:0 0 auto;margin-top:0 !important;padding-top:10px;
+  border-top:.5px solid var(--sep);background:var(--bg)}
+.pw-buys{font-size:min(calc(13px * var(--dt)), 17px);line-height:1.35}
+@media (max-width:380px){.pw-buys{font-size:min(calc(12px * var(--dt)), 16px)}}
+
+/* fixes27: the body gets the height back that the old scroll padding wasted, so
+   the sheet's own content fits at 390 without a scroll and the pinned footer sits
+   a comfortable 8px above the home indicator rather than 16 */
+.paywall{padding-bottom:calc(var(--sab,0px) + 10px) !important}
+.pw-head{padding:4px 0 18px}
+.pw-body{padding-bottom:0}
+.paywall .pw-foot{padding-top:8px}
+
+/* ---------- fixes27: the Today hero button sizes to its label ----------
+   .hero-card .btn was nowrap inside a column only 154-166px wide on a 360 phone,
+   so at Large and up "Start session" was cut to "Start". At the two big sizes the
+   card lays out as a grid: the number and its copy keep the left column, the ring
+   keeps the right, and the button spans the card, so its label has the room it
+   needs and may still take two lines rather than being clipped. */
+html[data-ts="larger"] .hero-card,
+html[data-ts="largest"] .hero-card{display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;gap:4px 12px;padding:18px 16px}
+html[data-ts="larger"] .hero-left,
+html[data-ts="largest"] .hero-left{display:contents}
+html[data-ts="larger"] .hero-card .eyebrow,
+html[data-ts="largest"] .hero-card .eyebrow{grid-column:1;grid-row:1}
+html[data-ts="larger"] .hero-card .hero-number,
+html[data-ts="largest"] .hero-card .hero-number{grid-column:1;grid-row:2}
+html[data-ts="larger"] .hero-card .sub,
+html[data-ts="largest"] .hero-card .sub{grid-column:1;grid-row:3}
+html[data-ts="larger"] .hero-card .hero-right,
+html[data-ts="largest"] .hero-card .hero-right{grid-column:2;grid-row:1/4;align-self:center;justify-self:end}
+html[data-ts="larger"] .hero-card .btn,
+html[data-ts="largest"] .hero-card .btn{grid-column:1/-1;grid-row:4;width:100%;
+  white-space:normal;overflow-wrap:break-word;line-height:1.15;height:auto;min-height:46px;padding:10px 16px}
+html[data-ts="larger"] .hero-card .hero-link,
+html[data-ts="largest"] .hero-card .hero-link{grid-column:1/-1;grid-row:5}
+
+/* the reminder sheet shows the time the way iOS shows it: the native picker keeps
+   its input, and the visible time is ours, so there is no leading zero */
+.time-field{position:relative;display:block}
+.time-field .time-input{color:transparent !important;caret-color:var(--text)}
+.time-field .time-show{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  font-family:var(--font);font-size:34px;font-weight:800;letter-spacing:.3px;font-variant-numeric:tabular-nums;
+  color:var(--text)}

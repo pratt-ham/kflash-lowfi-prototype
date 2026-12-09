@@ -364,6 +364,25 @@ const route = (name, def) => { ROUTES[name] = def; };
 const HISTORY = [];
 let CURRENT = null;
 
+/* Browser history belongs to the intro. Each onboarding step is its own entry,
+   so the system back gesture and the hardware button step back through the intro
+   instead of unloading the prototype. Nothing else pushes: session cards, sheets
+   and the tab screens stay internal to the app's own stack. */
+const ONB_STEPS = new Set(['welcome', 'level', 'goal', 'reminders', 'account']);
+function stepHistory(name, opts) {
+  const st = history.state;
+  const inside = !!(st && st.kfStep);
+  try {
+    if (ONB_STEPS.has(name)) {
+      if (inside && opts.dir !== 'back') history.pushState({ kfStep: name }, '', location.href);
+      else history.replaceState({ kfStep: name }, '', location.href);
+    } else if (inside) {
+      /* the intro is behind us: leave no marker that would drag it back */
+      history.replaceState(null, '', location.href);
+    }
+  } catch (err) {}
+}
+
 function go(name, params = {}, opts = {}) {
   const def = ROUTES[name];
   if (!def) { console.warn('no route', name); return; }
@@ -411,11 +430,20 @@ function go(name, params = {}, opts = {}) {
     });
   }, 500);
   if (opts.push !== false) HISTORY.push({ name, params });
+  /* the intro entry is armed even when the route arrived without a push (a deep
+     link, or splash handing over), so the first step is not a hole in the stack */
+  if (opts.browser !== false) stepHistory(name, opts);
   syncChrome();
   return screen;
 }
 
 function back() {
+  /* inside the intro the browser's own stack is the truth, so the chevron and the
+     system gesture take the same step */
+  const cur = HISTORY[HISTORY.length - 1];
+  const before = HISTORY[HISTORY.length - 2];
+  if (cur && before && ONB_STEPS.has(cur.name) && ONB_STEPS.has(before.name)
+      && history.state && history.state.kfStep === cur.name) { history.back(); return; }
   HISTORY.pop();
   const prev = HISTORY[HISTORY.length - 1];
   /* never drop an unfinished intro on Today: with nothing behind this screen,
@@ -424,6 +452,13 @@ function back() {
   HISTORY.pop();
   go(prev.name, prev.params, { dir: 'back', push: true });
 }
+
+addEventListener('popstate', e => {
+  const st = e.state;
+  if (!st || !st.kfStep || !ONB_STEPS.has(st.kfStep) || !ROUTES[st.kfStep]) return;
+  if (HISTORY.length > 1) HISTORY.pop();
+  go(st.kfStep, {}, { dir: 'back', push: true, browser: false });
+});
 
 function syncChrome() {
   const q = new URLSearchParams(location.search).get('theme');   // ?theme=light for screenshots

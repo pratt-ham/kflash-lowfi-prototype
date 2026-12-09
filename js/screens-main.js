@@ -597,7 +597,10 @@ function reminderSheet(opts = {}) {
   const back = opts.back || 'you';
   sheet(`<h2 class="title2">Reminder</h2>
     <p class="sub" style="margin:6px 0 4px">One nudge a day. Pick the time you will actually be holding your phone.</p>
-    <input type="time" id="rt" class="time-input" value="${esc(S.remindAt || '20:00')}" aria-label="Reminder time">
+    <label class="time-field">
+      <input type="time" id="rt" class="time-input" value="${esc(S.remindAt || '20:00')}" aria-label="Reminder time">
+      <span class="time-show" aria-hidden="true">${fmtTime(S.remindAt)}</span>
+    </label>
     <div class="list" style="margin-top:10px">
       <div class="row" data-toggle>
         <div class="grow"><div class="row-title">Reminders</div></div>
@@ -607,6 +610,10 @@ function reminderSheet(opts = {}) {
     <button class="btn primary" style="margin-top:16px" data-save>Save</button>`, {
     onMount(el) {
       const input = el.querySelector('#rt');
+      /* the picker keeps the native control; the time is shown the way iOS shows
+         it, "8:00 PM", with no leading zero on the hour */
+      const show = el.querySelector('.time-show');
+      input.addEventListener('input', () => { show.textContent = fmtTime(input.value); });
       const row = el.querySelector('[data-toggle]');
       const sw = el.querySelector('.switch');
       /* the sheet edits a copy: nothing is committed until Save, and Save keeps

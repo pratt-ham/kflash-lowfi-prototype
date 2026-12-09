@@ -192,11 +192,13 @@ route('welcome', {
 
 const LEVELS = [
   ['beginner', 'New to Korean', 'Start at the very top of the frequency list'],
-  ['hangul', 'I can read Hangul', 'Skip the alphabet, start at word 400'],
+  ['hangul', 'I can read Hangul', 'Skip the alphabet, start at word 1'],
   ['inter', 'I know some words', 'Start around word 1,500'],
   ['adv', 'Comfortable already', 'Start around word 3,000'],
 ];
-const LEVEL_RANK = { beginner: 0, hangul: 400, inter: 1500, adv: 3000 };
+/* reading Hangul is about the alphabet, not about vocabulary: it skips the
+   letters course and leaves the deck at the top, where 하다 and 그 live */
+const LEVEL_RANK = { beginner: 0, hangul: 0, inter: 1500, adv: 3000 };
 
 route('level', {
   /* the first step of the intro: there is nothing behind it, so no back control */
@@ -205,10 +207,10 @@ route('level', {
       <h1 class="large-title" style="margin:14px 0 8px">Where are you<br>with Korean?</h1>
       <p class="sub" style="margin-bottom:22px">This sets where your deck starts. You can change it later.</p>
       <div class="list" id="levels">
-        ${LEVELS.map(([id, t, s], i) => `<div class="row" data-level="${id}">
+        ${LEVELS.map(([id, t, s], i) => `<button type="button" class="row" data-level="${id}" aria-pressed="false">
           <div class="grow"><div class="row-title">${t}</div><div class="row-sub">${s}</div></div>
           <span class="radio" data-r="${id}"></span>
-        </div>`).join('')}
+        </button>`).join('')}
       </div>
       <div style="flex:1"></div>
       <button class="btn primary" data-continue disabled>Continue</button>
@@ -218,12 +220,15 @@ route('level', {
     const btn = $('[data-continue]', root);
     if (pick) {
       const row = $(`[data-level="${pick}"]`, root);
-      if (row) { row.classList.add('picked'); btn.disabled = false; }
+      if (row) { row.classList.add('picked'); row.setAttribute('aria-pressed', 'true'); btn.disabled = false; }
       else pick = null;
     }
     $$('[data-level]', root).forEach(row => row.addEventListener('click', () => {
       pick = row.dataset.level;
-      $$('[data-level]', root).forEach(r => r.classList.toggle('picked', r === row));
+      $$('[data-level]', root).forEach(r => {
+        r.classList.toggle('picked', r === row);
+        r.setAttribute('aria-pressed', r === row ? 'true' : 'false');
+      });
       btn.disabled = false;
       haptic(6);
     }));
@@ -231,6 +236,11 @@ route('level', {
       if (!pick) return;
       S.level = pick;
       S.startRank = LEVEL_RANK[pick];
+      if (pick === 'hangul') {
+        /* the letters course is behind them: every letter starts out known */
+        S.letterLearned = S.letterLearned || {};
+        [...CONSONANTS, ...VOWELS].forEach(([l]) => { S.letterLearned[l] = true; });
+      }
       save();
       go('goal');
     });
@@ -274,9 +284,9 @@ route('reminders', {
         <h1 class="large-title" style="font-size:29px;line-height:35px">A nudge at the<br>right time?</h1>
         <p class="sub">One reminder a day, at a time you pick. Nothing else, ever.</p>
         <div class="list" style="margin-top:4px">
-          <div class="row" data-pick><span class="row-icon">${I.clock}</span>
+          <button type="button" class="row" data-pick aria-haspopup="dialog"><span class="row-icon">${I.clock}</span>
             <div class="grow"><div class="row-title">Reminder time</div></div>
-            <span class="foot" id="rtime">${fmtTime(S.remindAt)}</span><span class="chev">${I.chev}</span></div>
+            <span class="foot" id="rtime">${fmtTime(S.remindAt)}</span><span class="chev">${I.chev}</span></button>
         </div>
       </div>
       <button class="btn primary" data-on>Turn on reminders</button>
@@ -339,6 +349,7 @@ route('paywall', {
       <div class="pw-top">
         <button class="icon-btn plain" data-close>${I.x}</button>
       </div>
+      <div class="pw-body">
       <div class="pw-head">
         <div class="pw-icon"><img src="assets/icon.svg" alt="Kflash"></div>
         <h1 class="pw-title">Kflash Pro</h1>
@@ -364,6 +375,7 @@ route('paywall', {
         <div class="perk">${I.check}<div class="perk-txt"><b>Every word in the deck</b><span>All ${fmt(WORD_TOTAL)}, ranked by real frequency.</span></div></div>
         <div class="perk">${I.check}<div class="perk-txt"><b>Native audio</b><span>A spoken recording for every word and sentence.</span></div></div>
         <div class="perk">${I.check}<div class="perk-txt"><b>Every deck and category</b><span>Travel, food, work, grammar and more.</span></div></div>
+      </div>
       </div>
       <div class="pw-foot">
         <button class="btn primary" data-buy id="buybtn">Subscribe · $99 a year</button>
