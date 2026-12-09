@@ -192,15 +192,37 @@ function ladderHTML(opts) {
     if (preview !== null) pct = i === 0 ? preview : Math.max(0, preview - i * 0.18);
     const complete = st.total > 0 && st.done >= st.total;
     const now = !complete && RANKS.slice(0, i).every(m => { const r = rankStats(m); return r.done >= r.total; });
-    return `<div class="rung ${complete ? 'done' : ''} ${now ? 'now' : ''}" data-rank="${n}">
+    const tag = preview !== null ? 'div' : 'button type="button"';
+    return `<${tag} class="rung ${complete ? 'done' : ''} ${now ? 'now' : ''}" data-rank="${n}">
       <span class="rung-node"></span>
-      <div class="rung-top">
+      <span class="rung-top">
         <span class="rung-label">Top ${fmt(n)}${n >= W.length ? ' words' : ''}</span>
         <span class="rung-count">${fmt(st.done)}<i> / ${fmt(st.total)}</i></span>
-      </div>
-      <div class="rung-bar"><i style="width:${Math.round(pct * 100)}%"></i></div>
-    </div>`;
+      </span>
+      <span class="rung-bar"><i style="width:${Math.round(pct * 100)}%"></i></span>
+    </${preview !== null ? 'div' : 'button'}>`;
   }).join('')}</div>`;
+}
+
+/* the rung you tap opens the deck on that band, not on the top of the deck:
+   Top 500 lands on ranks 101-500, the last rung on the tail */
+const BAND_STARTS = [0].concat(RANKS.slice(0, -1));
+function bandStartOf(n) { const i = RANKS.indexOf(n); return i <= 0 ? 0 : RANKS[i - 1]; }
+function bandEndOf(start) {
+  const i = BAND_STARTS.indexOf(start);
+  return i < 0 || i === BAND_STARTS.length - 1 ? RANKS[RANKS.length - 1] : BAND_STARTS[i + 1];
+}
+function bandLabel(start) { return `Ranks ${fmt(start + 1)}-${fmt(bandEndOf(start))}`; }
+/* the band the reader is actually working in: the first rung they have not finished */
+function nowBandStart() {
+  for (const n of RANKS) { const r = rankStats(n); if (!(r.total > 0 && r.done >= r.total)) return bandStartOf(n); }
+  return 0;
+}
+function bindLadder(root) {
+  $$('[data-rank]', root).forEach(el => el.addEventListener('click', () => {
+    haptic(6);
+    go('deck', { from: bandStartOf(+el.dataset.rank) });
+  }));
 }
 
 /* ---------- bundled word audio ----------

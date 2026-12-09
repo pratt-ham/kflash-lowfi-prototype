@@ -423,6 +423,7 @@ route('summary', {
       <button class="btn primary" data-done>Done</button>`;
   },
   mount(root) {
+    bindLadder(root);
     $('[data-done]', root).addEventListener('click', () => {
       HISTORY.length = 0;
       go('today', {}, { push: true });

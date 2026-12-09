@@ -161,7 +161,7 @@ route('today', {
           </div>`).join('')}
       </div>
 
-      <div class="section-label"><span class="caption">Your place in the language</span><button class="more" data-tab="deck">Deck</button></div>
+      <div class="section-label"><span class="caption">Your place in the language</span><button class="more" data-deck-band="${nowBandStart()}">Deck</button></div>
       ${ladderHTML()}
 
       <div class="section-label"><span class="caption">Learn</span><button class="more" data-tab="learn">Open</button></div>
@@ -192,7 +192,9 @@ route('today', {
     const rev = $('[data-review]', root); if (rev) rev.addEventListener('click', () => go('session', { mode: 'daily' }));
     const brw = $('[data-browse]', root); if (brw) brw.addEventListener('click', () => go('deck'));
     $('[data-streak]', root).addEventListener('click', () => go('progress'));
-    $$('[data-rank]', root).forEach(el => el.addEventListener('click', () => go('deck')));
+    bindLadder(root);
+    const dl = $('[data-deck-band]', root);
+    if (dl) dl.addEventListener('click', () => go('deck', { from: +dl.dataset.deckBand }));
     $('[data-hangul]', root).addEventListener('click', () => go('hangul'));
     $('[data-grammar]', root).addEventListener('click', () => go('grammar'));
     const sk = $('[data-skills]', root);
@@ -203,7 +205,8 @@ route('today', {
 /* ---------------- Deck ---------------- */
 route('deck', {
   cls: 'with-tabs',
-  html() {
+  html(params) {
+    const start = params && params.from != null ? +params.from : (S.startRank || 0);
     return `
       <h1 class="large-title" style="margin-bottom:14px">Deck</h1>
       <div class="searchbar" data-search>
@@ -220,13 +223,9 @@ route('deck', {
         <button data-view="topic">By topic</button>
       </div>
       <div id="rankview">
-        <div class="section-label"><span class="caption" id="listlabel">Most common first</span></div>
+        <div class="section-label"><span class="caption" id="listlabel">${bandLabel(start)}</span></div>
         <div class="chips" id="jump" style="margin:0 0 12px">
-          <button class="chip on" data-jump="0">Top 100</button>
-          <button class="chip" data-jump="500">Top 500</button>
-          <button class="chip" data-jump="1000">Top 1,000</button>
-          <button class="chip" data-jump="2000">Top 2,000</button>
-          <button class="chip" data-jump="${WORD_TOTAL - 500}">Last 500</button>
+          ${BAND_STARTS.map((b, i) => `<button class="chip ${b === start ? 'on' : ''}" data-jump="${b}">Top ${fmt(RANKS[i])}${RANKS[i] >= W.length ? ' words' : ''}</button>`).join('')}
         </div>
         <div class="list" id="wordlist"></div>
       </div>
@@ -245,8 +244,9 @@ route('deck', {
       </div>
       ${tabbar('deck')}`;
   },
-  mount(root) {
-    let from = S.startRank || 0;
+  mount(root, params) {
+    let from = params && params.from != null ? +params.from : (S.startRank || 0);
+    const setBand = (b) => { const lb = $('#listlabel', root); if (lb) lb.textContent = bandLabel(b); };
     $('[data-search]', root).addEventListener('click', () => go('search'));
     $$('[data-cat]', root).forEach(el => el.addEventListener('click', () => go('category', { name: el.dataset.cat })));
     $$('[data-view]', root).forEach(b => b.addEventListener('click', () => {
@@ -262,7 +262,7 @@ route('deck', {
       from = +chip.dataset.jump;
       $$('[data-jump]', root).forEach(c => c.classList.toggle('on', c === chip));
       $$('[data-filter]', root).forEach(c => c.classList.toggle('on', c.dataset.filter === 'all'));
-      const lb = $('#listlabel', root); if (lb) lb.textContent = 'Most common first';
+      setBand(from);
       pageList($('#wordlist', root), DEAL.slice(from), { bands: true });
       const scr = $('#wordlist', root).closest('.screen');
       if (scr) scr.scrollTop = 0;
@@ -276,7 +276,7 @@ route('deck', {
       const f = chip.dataset.filter;
       $('#listlabel', root).textContent = labels[f];
       let list = [];
-      if (f === 'all') list = DEAL.slice(from);
+      if (f === 'all') { list = DEAL.slice(from); setBand(from); }
       if (f === 'learning') list = Object.entries(S.progress).filter(([, p]) => p.seen && !p.learned).map(([id]) => BY_ID.get(+id)).filter(w => w && playable(w));
       if (f === 'learned') list = Object.entries(S.progress).filter(([, p]) => p.learned).map(([id]) => BY_ID.get(+id)).filter(w => w && playable(w));
       if (f === 'fav') list = S.fav.map(id => BY_ID.get(id)).filter(w => w && playable(w));

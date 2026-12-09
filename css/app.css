@@ -1602,6 +1602,13 @@ button.word-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2p
 .chips{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%);
   mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%)}
 
+/* a rung is a button now: same look, and it opens the deck on its band */
+.rung{display:block;width:100%;text-align:left;background:none;border:0;font-family:var(--font);color:var(--text);
+  -webkit-appearance:none;appearance:none}
+.rung-top{display:flex}
+.rung-bar{display:block}
+.rung:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
+
 /* ---------- fade behind the floating tab bar: keeps list content from reading
    through the gutters beside the capsule on a narrow phone ---------- */
 .tabbar-fade{position:fixed;left:0;right:0;bottom:0;height:calc(var(--sab,0px) + 92px);z-index:79;
