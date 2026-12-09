@@ -1849,25 +1849,35 @@ html[data-ts="largest"] .grades{display:flex;flex-wrap:wrap;gap:8px;justify-cont
 html[data-ts="largest"] .grades .grade{flex:1 1 auto;min-width:0}
 
 
-/* ---------- fixes25 ----------
-   The course index buttons are 100%-wide flex children, so at the big text sizes
-   they squeezed under their own labels and "Continue lesson 1" wrapped inside a
-   50px pill and spilled out of it. The row now lets a button size to its label and
-   take a second line when the two no longer fit side by side. */
-.gbtnrow{display:flex;gap:10px;margin-top:16px}
-html[data-ts="larger"] .gbtnrow{flex-wrap:wrap}
-html[data-ts="larger"] .gbtnrow .btn{width:auto;flex:1 1 auto;min-width:max-content;white-space:nowrap}
-/* at Largest the pair cannot share a line without breaking a word in half, so the
-   buttons take the full width, one above the other, and labels break at spaces */
+/* ---------- fixes25/26: the course index row ----------
+   .btn is width:100%, so in a plain flex row the two course buttons shrank to half
+   the row whatever their labels needed: at default "Start lesson 1" wrapped inside
+   a 159px pill, and at Larger the label spilled out of the pill. Each button now
+   sizes to its label: at default the primary keeps its label on one line and
+   Contents takes the rest of the row, and at the two big sizes the pair stacks. */
+.gbtnrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.gbtnrow .btn{width:auto;white-space:nowrap}
+.gbtnrow .btn.primary{flex:0 0 auto}
+.gbtnrow .btn:not(.primary){flex:1 1 auto;min-width:0}
+html[data-ts="larger"] .gbtnrow .btn{flex:1 1 auto;min-width:max-content}
 html[data-ts="largest"] .gbtnrow{flex-direction:column}
-html[data-ts="largest"] .gbtnrow .btn{width:100%;overflow-wrap:normal}
-/* the paywall on a 360x640 phone at Largest: Subscribe sat 6px under the fold with
-   80px of scroll. The brand mark steps out at that size and the vertical rhythm
-   tightens, so the button lands on screen with no scroll and no type change. */
-html[data-ts="largest"] .paywall .pw-icon{display:none}
+html[data-ts="largest"] .gbtnrow .btn{width:100%;flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:normal}
+
+/* ---------- fixes26: the paywall on a short phone at the two big sizes ----------
+   At 360x640 Largest Subscribe sat 6px under the fold with 80px of scroll, and at
+   Larger the panel still scrolled 20px with the legal row 6px under it. The rhythm
+   tightens at both sizes; at Largest the brand mark steps out too, which is where
+   the last 56px comes from. No type changes. */
+html[data-ts="larger"] .paywall .pw-head,
 html[data-ts="largest"] .paywall .pw-head{padding:0 0 4px}
+html[data-ts="larger"] .paywall .pw-math,
 html[data-ts="largest"] .paywall .pw-math{margin-top:4px}
+html[data-ts="larger"] .paywall .pw-foot,
 html[data-ts="largest"] .paywall .pw-foot{padding-top:8px}
+html[data-ts="larger"] .paywall .pw-notnow,
 html[data-ts="largest"] .paywall .pw-notnow{padding:6px}
+html[data-ts="larger"] .paywall .pw-links,
 html[data-ts="largest"] .paywall .pw-links{margin-top:4px}
+html[data-ts="larger"] .paywall,
 html[data-ts="largest"] .paywall{padding-bottom:calc(var(--sab,0px) + 2px)}
+html[data-ts="largest"] .paywall .pw-icon{display:none}
