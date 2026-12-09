@@ -121,18 +121,18 @@ route('letter', {
     const prev = all[idx - 1], next = all[idx + 1];
     return `${navBar({ backTo: true })}
       <div class="wd-hero" style="padding-top:4px">
-        <span class="hangul" style="font-size:88px">${esc(it.l)}</span>
+        <span class="hangul" style="font-family:var(--font-kr);font-weight:700;font-size:min(22vh,104px);line-height:1.05">${esc(it.l)}</span>
         <span class="rom">${esc(it.r)}</span>
         <button class="say accent" style="margin-top:12px" data-say="${esc(it.l)}" aria-label="Play letter">${I.speaker}</button>
         ${it.n ? `<span class="foot">${esc(it.n)} · ${it.kind}</span>` : `<span class="foot">${it.kind}</span>`}
       </div>
       <div class="trace-wrap" style="margin-top:8px">
-        <div class="trace-bg">${esc(it.l)}</div>
+        <div class="trace-bg" aria-hidden="true">${esc(it.l)}</div>
         <canvas id="cv"></canvas>
       </div>
-      <div style="display:flex;gap:10px;margin-top:14px">
+      <div class="letter-actions">
         <button class="btn" data-clear>Clear</button>
-        <button class="btn ${isLetterLearned(it.l) ? '' : 'primary'}" data-done>${isLetterLearned(it.l) ? 'Learned · tap to unmark' : 'Mark learned'}</button>
+        <button class="btn ${isLetterLearned(it.l) ? 'on' : 'primary'}" data-done aria-pressed="${isLetterLearned(it.l)}">${isLetterLearned(it.l) ? `<span class="ck">${I.check}</span> Learned` : 'Mark learned'}</button>
       </div>
       <p class="foot" style="text-align:center;margin-top:12px">Trace the letter with your finger or cursor.</p>
       <div class="letter-nav">

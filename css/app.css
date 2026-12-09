@@ -1441,8 +1441,169 @@ body{background:#000102}
 .gdlg .say svg{width:16px;height:16px}
 .gdline .grom,.gdline .gen{padding-left:42px}
 
-/* content fades out behind the floating tab bar instead of reading through the
-   gutters beside the capsule on narrow phones */
+
+/* ---------- paywall reference pass ----------
+   Selection reads as a radio, the trial is stated where the price is, and the
+   button carries the amount you are about to pay. Footer stays top-anchored. */
+.plan{padding:15px 0 !important;gap:12px;align-items:center}
+.plan-radio{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--text-3)}
+.plan.on .plan-radio{box-shadow:inset 0 0 0 1.5px var(--text);background:radial-gradient(circle,var(--text) 0 4.5px,transparent 4.6px)}
+.plan .plan-main{display:flex;flex-direction:column;gap:2px}
+.plan .pname{color:var(--text-2)}
+.plan.on .pname{color:var(--text)}
+.plan.on .pname::after{content:none}
+.plan .pnote{max-width:none;white-space:normal}
+.pw-perks{margin-top:20px !important}
+.pw-foot{margin-top:20px}
+
+/* ---------- paywall, rebuilt on the reference pattern ----------
+   Halide's two equal plan tiles with the trial printed inside them, one CTA
+   below, and Bear's plain stack underneath (price, trial, cancellation line).
+   No badges, no pills, no glow, footer follows the content. */
+.paywall{gap:0;padding:calc(var(--sat) + 6px) 20px calc(var(--sab) + 14px) !important}
+.pw-top{min-height:36px}
+.pw-head{padding:2px 0 18px}
+.pw-icon img{width:60px;height:60px;border-radius:17px}
+.pw-title{font-size:29px;line-height:33px;margin-top:12px}
+.pw-sub{font-size:14px;line-height:19px;max-width:290px}
+.pw-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0 !important}
+.pw-tile{display:flex;flex-direction:column;align-items:flex-start;
+  padding:14px 14px 12px;border-radius:16px;background:none;
+  box-shadow:inset 0 0 0 1px var(--sep);cursor:pointer;min-width:0}
+.pw-tile.on{background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.t-label{font-size:11px;line-height:14px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--text-3)}
+.pw-tile.on .t-label{color:var(--text-2)}
+.t-price{font-size:30px;line-height:34px;font-weight:700;letter-spacing:-1px;color:var(--text);margin-top:8px;font-variant-numeric:tabular-nums}
+.t-per{font-size:12px;line-height:16px;color:var(--text-3);margin-top:1px}
+.t-trial{font-size:12px;line-height:16px;color:var(--text-2);margin-top:11px;padding-top:9px;border-top:.5px solid var(--sep);width:100%}
+.pw-math{font-size:12px;line-height:17px;color:var(--text-3);text-align:center;margin:12px 0 0}
+.pw-perks{display:flex;flex-direction:column;gap:13px;margin:20px 0 0 !important}
+.pw-perks .perk{align-items:flex-start !important;gap:9px !important}
+.pw-perks .perk svg{margin-top:3px}
+.perk-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.perk-txt b{font-size:14px;line-height:19px;font-weight:600;color:var(--text);letter-spacing:-.1px}
+.perk-txt span{font-size:12.5px;line-height:17px;color:var(--text-3)}
+.pw-foot{margin:22px 0 0}
+.paywall .btn.primary{border-radius:14px !important;height:52px;font-size:17px;font-weight:600}
+.pw-notnow{padding:13px;font-size:15px;font-weight:500}
+.pw-links{margin-top:2px !important}
+
+@media (max-height:700px){
+  .pw-head{padding-bottom:12px}
+  .pw-icon img{width:48px;height:48px;border-radius:14px}
+  .pw-title{font-size:25px;line-height:29px;margin-top:8px}
+  .pw-sub{font-size:13px;line-height:17px}
+  .pw-tile{padding:12px 12px 10px}
+  .t-price{font-size:26px;line-height:30px;margin-top:6px}
+  .t-trial{margin-top:8px;padding-top:7px}
+  .pw-math{margin-top:10px;font-size:11.5px;line-height:16px}
+  .pw-perks{gap:10px;margin-top:16px !important}
+  .perk-txt b{font-size:13.5px;line-height:18px}
+  .perk-txt span{font-size:12px;line-height:16px}
+  .pw-foot{margin-top:16px}
+  .paywall .btn.primary{height:48px}
+  .pw-notnow{padding:10px}
+}
+
+/* perks are plain lines: no band, no card, no pill */
+.pw-perks .perk,.pw-perks .perk:active{background:none !important;border:0 !important;padding:0 !important;border-radius:0 !important;box-shadow:none !important}
+/* the selected plan is a lifted surface, not a second accent */
+.pw-tile.on{background:var(--surface-2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.pw-tile{box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+[data-theme="light"] .pw-tile.on{box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+[data-theme="light"] .pw-tile{box-shadow:inset 0 0 0 1px rgba(0,0,0,.09)}
+/* tall screens: let the page breathe instead of stacking the void at the bottom */
+@media (min-height:800px){
+  .pw-head{padding:6px 0 24px}
+  .pw-icon img{width:68px;height:68px;border-radius:19px}
+  .pw-title{font-size:31px;line-height:35px;margin-top:14px}
+  .pw-perks{gap:16px;margin-top:24px !important}
+  .pw-foot{margin-top:26px}
+}
+
+/* the unselected plan steps back without a second accent colour */
+.pw-tile .t-price{color:var(--text-2)}
+.pw-tile.on .t-price{color:var(--text)}
+.pw-tile .t-per{color:var(--text-3)}
+.pw-tile.on .t-per{color:var(--text-2)}
+
+/* rows on You are real buttons now: no default button chrome */
+button.row,button.card[data-profile]{width:100%;text-align:left;font-family:var(--font);color:var(--text);
+  border:0;-webkit-appearance:none;appearance:none;background:var(--surface)}
+button.row:focus-visible,button.card[data-profile]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* the tab bar: the active tab is a lime glyph, not a lime surface, so it never
+   competes with the screen's own primary action */
+.tabbar .tab.active{background:none !important;box-shadow:none !important}
+.tabbar .tab.active svg{color:var(--accent-text) !important}
+.tabbar .tab.active::after,.tabbar .tab.active::before{display:none !important}
+
+/* paywall: the price block sits at the top, the CTA and the legal row anchor to
+   the bottom safe area, and the space between them is the breathing room */
+.paywall{min-height:100%}
+.pw-foot{margin-top:auto !important}
+.pw-notnow{color:var(--text-3) !important;font-size:14px;font-weight:500;padding:12px;letter-spacing:0}
+
+/* deck rows are buttons: same look, reachable by keyboard and screen readers */
+button.word-row{width:100%;text-align:left;font-family:var(--font);color:var(--text);
+  border:0;background:none;-webkit-appearance:none;appearance:none;border-radius:0}
+button.word-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.word-main{display:flex;flex-direction:column;gap:1px}
+
+/* the word sheet: a long category name wraps instead of truncating */
+.row .foot.wrap{max-width:58%;white-space:normal;text-align:right;line-height:1.25}
+
+/* the account step keeps its footer clear of the home indicator */
+.onb{padding-bottom:calc(var(--safe-bottom) + 22px)}
+
+/* letter trace: the guide fills the box, centred, in the app's Korean face and
+   at a weight you can actually trace over */
+.letter-screen .trace-wrap{height:min(40vh,300px)}
+.letter-screen .trace-bg{font-family:var(--font-kr);font-weight:700;
+  font-size:min(34vh,250px);line-height:1;color:rgba(255,255,255,.13);
+  display:grid;place-items:center;padding-bottom:2vh}
+[data-theme="light"] .letter-screen .trace-bg{color:rgba(0,0,0,.11)}
+
+/* =====================================================================
+   Craft pass: one number per hero, one count per word list, no dead pools
+   ===================================================================== */
+/* section labels carried two sets of vertical margins; one is enough */
+.section-label{padding-top:14px !important;margin-top:6px !important}
+
+/* paywall: the perk list takes the slack, so a tall screen splits its extra
+   space above and below the perks instead of pooling it under the plans */
+.paywall .pw-perks{flex:1 1 auto;justify-content:center;margin-bottom:0 !important}
+
+/* the separator between the legal links is a dot, not a raised glyph */
+.pw-links .sep{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--text-3);
+  opacity:.6;margin:0 2px;vertical-align:middle;flex:none}
+
+/* a gloss gets the room to stay on one line */
+.word-en{max-width:50% !important}
+
+/* letter: two buttons that both fit, and a learned state that reads */
+.letter-actions{display:flex;gap:10px;margin-top:14px}
+.letter-actions .btn{flex:1 1 0;min-width:0;width:auto;padding:0 10px;font-size:15px;letter-spacing:-.2px;white-space:nowrap}
+.letter-actions .btn.on{background:var(--surface-2);color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.letter-actions .btn .ck{display:inline-flex;align-items:center;width:15px;height:15px;margin-right:5px}
+.letter-actions .btn .ck svg{width:15px;height:15px}
+
+/* the summary numbers are numbers, not a scoreboard */
+.sum-stat .n{color:var(--text)}
+.sum-gain-num{color:var(--text) !important}
+
+/* the Apple mark sits at the cap height of its label */
+.btn.apple-btn svg{width:14px;height:17px;flex:none}
+
+/* the You list needs a little more air between a card and its group label */
+.screen[data-screen="you"] .section-label{margin-top:14px !important}
+
+/* a chip row that runs off the edge fades instead of being cut */
+.chips{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%)}
+
+/* ---------- fade behind the floating tab bar: keeps list content from reading
+   through the gutters beside the capsule on a narrow phone ---------- */
 .tabbar-fade{position:fixed;left:0;right:0;bottom:0;height:calc(var(--sab,0px) + 92px);z-index:79;
   pointer-events:none;background:linear-gradient(to top,var(--bg) 64%,rgba(13,13,13,0) 100%)}
 [data-theme="light"] .tabbar-fade{background:linear-gradient(to top,var(--bg) 64%,rgba(233,233,230,0) 100%)}

@@ -41,11 +41,13 @@ function accepted(w, dir, input) {
 function buildQueue(mode, id) {
   const start = S.startRank || 0;
   if (mode === 'single') return [Number(id)];
-  const now = Date.now();
-  const due = Object.entries(S.progress).filter(([, p]) => p.seen && p.due <= now && !p.learned).map(([i]) => +i);
+  /* due first, oldest interval first, graduated cards included; new cards fill the rest */
+  const due = dueIds();
   const usable = w => w.eko && !/^[pe]\./.test(w.p || '') && playable(w);
   const fresh = DEAL.filter(w => w.i >= start && usable(w) && !S.progress[w.i]).slice(0, 40).map(w => w.i);
-  const queue = [...due, ...fresh].slice(0, S.goal);
+  /* every due card gets served, then new words fill what is left of the goal */
+  const left = Math.max(1, S.goal - todayDone());
+  const queue = [...due, ...fresh].slice(0, Math.max(due.length, left));
   return queue.length ? queue : fresh.slice(0, S.goal);
 }
 
@@ -119,6 +121,7 @@ route('session', {
     SESSION.queue = buildQueue(mode, id);
     SESSION.idx = 0; SESSION.phase = 'ask'; SESSION.attempts = 0; SESSION.hints = [];
     SESSION.results = { learned: 0, review: 0, repeat: 0 };
+  SESSION.moved = 0;
     SESSION.last = null; clearTimeout(SESSION.timer);
     SESSION.started = Date.now();
     SESSION.learnedBefore = learnedCount();
@@ -174,6 +177,7 @@ function undo(root) {
   clearTimeout(SESSION.timer);
   SESSION.last = null;
   if (u.before) S.progress[u.id] = u.before; else delete S.progress[u.id];
+  if (u.requeued) { const at = SESSION.queue.indexOf(u.id, u.idx + 1); if (at > -1) SESSION.queue.splice(at, 1); }
   SESSION.results[u.kind] = Math.max(0, SESSION.results[u.kind] - 1);
   S.days[u.day] = Math.max(0, (S.days[u.day] || 0) - 1);
   if (!S.days[u.day]) delete S.days[u.day];
@@ -307,11 +311,11 @@ function grade(kind, root) {
     day: todayKey(),
     streak: { ...S.streak },
   };
-  st.seen = (st.seen || 0) + 1;
-  const DAY = 864e5;
-  if (kind === 'learned') { st.box = Math.min(5, (st.box || 0) + 1); st.due = Date.now() + [1, 3, 7, 16, 35][st.box - 1] * DAY; st.learned = st.box >= 2; }
-  if (kind === 'review') { st.due = Date.now() + DAY; st.learned = st.learned || st.box >= 3; }
-  if (kind === 'repeat') { st.box = 0; st.due = Date.now() + 6e5; st.learned = false; }
+  const boxBefore = st.box || 0;
+  applyGrade(w.i, kind);
+  if (st.box > boxBefore) SESSION.moved = (SESSION.moved || 0) + 1;
+  /* repeat goes back into this session, four cards further on */
+  if (kind === 'repeat') { SESSION.queue.splice(SESSION.idx + 4, 0, w.i); SESSION.last.requeued = true; }
   SESSION.results[kind]++;
   S.days[todayKey()] = (S.days[todayKey()] || 0) + 1;
   bumpStreak();
@@ -391,20 +395,22 @@ route('summary', {
   html() {
     const r = SESSION.results;
     const mins = Math.max(1, Math.round((Date.now() - SESSION.started) / 60000));
-    const gained = Math.max(0, learnedCount() - (SESSION.learnedBefore || 0));
+    const moved = SESSION.moved || 0;
+    /* the count is the grades themselves, so the three numbers always add to it */
+    const graded = r.learned + r.review + r.repeat;
     return `<div class="sum-hero">
         <div class="sum-badge">${I.check}</div>
         <h1 class="large-title">Session done</h1>
-        <p class="sub">${SESSION.startCount} cards in ${mins} minute${mins > 1 ? 's' : ''}.</p>
+        <p class="sub">${graded} card${graded === 1 ? '' : 's'} in ${mins} minute${mins > 1 ? 's' : ''}.</p>
       </div>
-      ${`<div class="sum-gain">
-        <div class="sum-gain-num">+${fmt(gained)}</div>
-        <div class="sum-gain-label">words moved into the ladder</div>
-      </div>`}
+      ${moved ? `<div class="sum-gain">
+        <div class="sum-gain-num">+${fmt(moved)}</div>
+        <div class="sum-gain-label">word${moved === 1 ? '' : 's'} moved up a box</div>
+      </div>` : ''}
       <div class="sum-stats">
-        <div class="sum-stat"><span class="n accent">${r.learned}</span><span class="l">ㅋㅋㅋ learned</span></div>
-        <div class="sum-stat"><span class="n" style="color:var(--review)">${r.review}</span><span class="l">ㅋㅋ review</span></div>
-        <div class="sum-stat"><span class="n" style="color:var(--repeat)">${r.repeat}</span><span class="l">ㅋ repeat</span></div>
+        <div class="sum-stat"><span class="n">${r.learned}</span><span class="l">learned</span></div>
+        <div class="sum-stat"><span class="n">${r.review}</span><span class="l">review</span></div>
+        <div class="sum-stat"><span class="n">${r.repeat}</span><span class="l">repeat</span></div>
       </div>
       <div class="section-label"><span class="caption">Your place in the language</span></div>
       ${ladderHTML({ small: true })}

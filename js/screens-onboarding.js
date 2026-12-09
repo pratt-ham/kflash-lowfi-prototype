@@ -67,7 +67,7 @@ function onbPage(i) {
 
 const WELCOME = [
   {
-    title: '5,000 words.<br>One deck.',
+    title: `${fmt(WORD_TOTAL)} words.<br>One deck.`,
     sub: 'The Korean words people actually use, ranked by how often they show up. Drag the card, it is the real one.',
     art: onbCardArt,
   },
@@ -286,7 +286,7 @@ route('account', {
         <h1 class="large-title" style="font-size:29px;line-height:35px">Keep your progress<br>on every device</h1>
         <p class="sub">Your deck, streak and audio live with your account. No account, no sync.</p>
       </div>
-      <button class="btn apple-btn" data-apple><span class="apple"></span> Continue with Apple</button>
+      <button class="btn apple-btn" data-apple>${I.apple} Continue with Apple</button>
       <button class="btn ghost" data-skip>Continue without an account</button>
       <p class="foot" style="text-align:center;margin-top:10px">Prototype: no real sign-in happens here.</p>
     </div>`,
@@ -309,35 +309,35 @@ route('paywall', {
       </div>
       <div class="pw-head">
         <div class="pw-icon"><img src="assets/icon.svg" alt="k-flash"></div>
-        <h1 class="pw-title">k-flash pro</h1>
-        <p class="pw-sub">All 5,000 words, every deck, native audio and the full Hangul course.</p>
+        <h1 class="pw-title">Kflash Pro</h1>
+        <p class="pw-sub">All ${fmt(WORD_TOTAL)} words, every deck, native audio and the full Hangul course.</p>
       </div>
-      <div class="pw-plans" id="plans">
-        <div class="plan on" data-plan="year">
-          <div class="plan-main">
-            <div class="pname">Yearly</div>
-            <div class="pnote">Save 36%</div>
-          </div>
-          <div class="pprice"><b>$99</b> <span>a year</span></div>
+      <div class="pw-plans" id="plans" role="radiogroup" aria-label="Plan">
+        <div class="pw-tile on" data-plan="year" role="radio" aria-checked="true" tabindex="0">
+          <span class="t-label">Yearly</span>
+          <span class="t-price">$99</span>
+          <span class="t-per">per year</span>
+          <span class="t-trial">3 days free</span>
         </div>
-        <div class="plan" data-plan="month">
-          <div class="plan-main">
-            <div class="pname">Monthly</div>
-            <div class="pnote">Billed every month</div>
-          </div>
-          <div class="pprice"><b>$13</b> <span>a month</span></div>
+        <div class="pw-tile" data-plan="month" role="radio" aria-checked="false" tabindex="0">
+          <span class="t-label">Monthly</span>
+          <span class="t-price">$13</span>
+          <span class="t-per">per month</span>
+          <span class="t-trial">3 days free</span>
         </div>
       </div>
+      <p class="pw-math">$99 a year is $8.25 a month · save 36% · cancel anytime</p>
       <div class="pw-perks">
-        <div class="perk">${I.check}<span>Cancel anytime</span></div>
-        <div class="perk">${I.check}<span>Every category, plus new decks</span></div>
-        <div class="perk">${I.check}<span>Native audio for every word</span></div>
+        <div class="perk">${I.check}<div class="perk-txt"><b>Every word in the deck</b><span>All ${fmt(WORD_TOTAL)}, ranked by real frequency.</span></div></div>
+        <div class="perk">${I.check}<div class="perk-txt"><b>Native audio</b><span>A spoken recording for every word and sentence.</span></div></div>
+        <div class="perk">${I.check}<div class="perk-txt"><b>Every deck and category</b><span>Travel, food, work, grammar and more.</span></div></div>
+        <div class="perk">${I.check}<div class="perk-txt"><b>Hangul and grammar</b><span>40 letters to trace, plus grammar tips.</span></div></div>
       </div>
       <div class="pw-foot">
-        <button class="btn primary" data-buy id="buybtn">Subscribe</button>
+        <button class="btn primary" data-buy id="buybtn">Subscribe · $99 a year</button>
         <button class="pw-notnow" data-notnow>Not now</button>
         <div class="pw-links">
-          <button data-restore>Restore purchases</button><span>·</span><button data-terms>Terms</button><span>·</span><button data-terms>Privacy</button>
+          <button data-restore>Restore purchases</button><i class="sep"></i><button data-terms>Terms</button><i class="sep"></i><button data-terms>Privacy</button>
         </div>
       </div>
     </div>`,
@@ -345,7 +345,7 @@ route('paywall', {
     let plan = 'year';
     $$('[data-plan]', root).forEach(p => p.addEventListener('click', () => {
       plan = p.dataset.plan;
-      $$('[data-plan]', root).forEach(x => x.classList.toggle('on', x === p));
+      $$('[data-plan]', root).forEach(x => { x.classList.toggle('on', x === p); x.setAttribute('aria-checked', x === p ? 'true' : 'false'); });
       $('#buybtn', root).textContent = plan === 'year' ? 'Subscribe · $99 a year' : 'Subscribe · $13 a month';
       haptic(6);
     }));

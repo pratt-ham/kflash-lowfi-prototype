@@ -31,7 +31,7 @@ setInterval(() => {
   el.textContent = `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`;
 }, 20000);
 
-window.KFLASH = { state: () => S, go, words: W, cats: CATS, routes: ROUTES };
+window.KFLASH = { state: () => S, session: () => SESSION, go, words: W, cats: CATS, routes: ROUTES };
 
 /* installable: the app works from the home screen, and audio and emoji are instant */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {

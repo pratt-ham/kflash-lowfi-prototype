@@ -21,6 +21,7 @@ const I = {
   sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>',
   bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 2.6L5.4 13.4h5l-.6 8 7.8-10.8h-5z"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5"/></svg>',
+  apple: '<svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>',
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></svg>',
 };
 
@@ -87,9 +88,9 @@ if (window.speechSynthesis) {
   document.addEventListener('pointerdown', () => loadVoices(), { once: true, passive: true });
 }
 function voiceLabel() {
-  if (!window.speechSynthesis) return 'Not available in this browser';
+  if (!window.speechSynthesis) return 'Not available';
   if (!koVoices.length) loadVoices();
-  if (!koVoices.length) return 'No Korean voice installed';
+  if (!koVoices.length) return 'Not installed';
   if (koMale) return koMale.name;
   return 'Install voice';
 }
@@ -175,7 +176,7 @@ function deckPile(inner, opts) {
 function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
 
 /* ---------- the rank ladder: one component, Today and the summary both use it ---------- */
-const RANKS = [100, 500, 1000, 2000, 4983];
+const RANKS = [100, 500, 1000, 2000, WORD_TOTAL];
 function rankStats(n) {
   const rows = W.filter(w => w.i <= n && playable(w));
   const done = rows.filter(w => S.progress[w.i] && S.progress[w.i].learned).length;
@@ -316,8 +317,9 @@ function go(name, params = {}, opts = {}) {
     const old = app.querySelector(`.screen[data-screen="${prev}"]`);
     if (old && old !== screen) setTimeout(() => old.remove(), 60);
   }
-  /* the tab bar is its own layer: lift it out of the scrolling screen before any
-     bind runs, so a mount that throws can never leave the bar inside the scroll */
+  /* the tab bar is its own layer: lift it out of the scrolling screen BEFORE
+     mount runs, so a route that binds or measures against it sees the lifted
+     node and never a copy that is about to be moved */
   const tb = screen.querySelector('.tabbar');
   if (tb) app.appendChild(tb);
   /* a fade behind the floating bar, so content never reads through the gutters
@@ -367,7 +369,7 @@ function tabbar(active) {
   const items = [
     ['today', 'Today', I.today],
     ['deck', 'Deck', I.deck],
-    ['progress', 'Stats', I.chart],
+    ['progress', 'Progress', I.chart],
     ['learn', 'Learn', I.book],
     ['you', 'You', I.person],
   ];

@@ -10,8 +10,17 @@ const BY_ID = new Map(W.map(w => [w.i, w]));
 const playable = w => !!(w && !w.dup && !w.var && !w.hide);
 const isDealable = playable;   /* legacy alias used by the session queue */
 const isGrammarWord = w => w.c === 'Grammar & Particles';
-const dealRank = w => (isGrammarWord(w) ? 1000000 : 0) + w.i;
+/* The particles are the most useful thing in the language, so they are dealt
+   through the first few hundred cards instead of trailing the whole deck. */
+const GRAMMAR_SLOTS = new Map(
+  W.filter(w => playable(w) && isGrammarWord(w))
+    .sort((a, b) => a.i - b.i)
+    .map((w, k) => [w.i, 40 + k * 10])
+);
+const dealRank = w => (GRAMMAR_SLOTS.has(w.i) ? GRAMMAR_SLOTS.get(w.i) : w.i);
 const DEAL = W.filter(playable).slice().sort((a, b) => dealRank(a) - dealRank(b));
+/* the one number every screen counts: the words a reader can actually learn */
+const WORD_TOTAL = DEAL.length;
 
 const CATS = (() => {
   const m = new Map();
@@ -135,9 +144,37 @@ function fmtTime(hhmm) {
 
 function learnedCount() { return Object.values(S.progress).filter(p => p.learned).length; }
 function seenCount() { return Object.keys(S.progress).length; }
-function dueCount() {
+/* ---------- spaced repetition ----------
+   Three grades, eight boxes. The ladder is in days and grows every step.
+   learned: box + 2, due after ladder[box]  (3d, 7d, 16d, 35d, 75d, 150d, 300d)
+   review:  box - 1, due tomorrow          (correct but shaky: comes back soon)
+   repeat:  box 0,   due now               (goes back into the same session)  */
+const SRS_LADDER = [1, 3, 7, 16, 35, 75, 150, 300];
+const DAY_MS = 864e5;
+const srsInterval = box => SRS_LADDER[clamp(box, 1, 8) - 1] * DAY_MS;
+/* every card whose interval has come round, oldest first, graduated cards included */
+function dueIds() {
   const now = Date.now();
-  return Object.values(S.progress).filter(p => p.seen > 0 && p.due <= now && !p.learned).length;
+  return Object.entries(S.progress)
+    .filter(([i, p]) => p.seen > 0 && p.due <= now && playable(BY_ID.get(+i)))
+    .sort((a, b) => a[1].due - b[1].due)
+    .map(([i]) => +i);
+}
+function dueCount() { return dueIds().length; }
+/* what is due before the end of today, whether or not it is due this minute */
+function dueTodayCount() {
+  const end = new Date(); end.setHours(23, 59, 59, 999);
+  return Object.values(S.progress).filter(p => p.seen > 0 && p.due <= end.getTime()).length;
+}
+function applyGrade(id, kind) {
+  const st = wordState(id);
+  st.seen = (st.seen || 0) + 1;
+  if (kind === 'learned') { st.box = Math.min(8, (st.box || 0) + 2); st.due = Date.now() + srsInterval(st.box); }
+  else if (kind === 'review') { st.box = Math.max(0, (st.box || 0) - 1); st.due = Date.now() + DAY_MS; }
+  else { st.box = 0; st.due = Date.now(); }
+  st.learned = st.box >= 2;
+  st.last = kind;
+  return st;
 }
 function todayDone() { return S.days[todayKey()] || 0; }
 function bumpStreak() {

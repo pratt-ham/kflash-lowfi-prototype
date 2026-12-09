@@ -1,6 +1,6 @@
 {
-  "name": "k-flash",
-  "short_name": "k-flash",
+  "name": "Kflash",
+  "short_name": "Kflash",
   "description": "Korean vocabulary, one card at a time.",
   "start_url": "./index.html",
   "display": "standalone",

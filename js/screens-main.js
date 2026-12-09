@@ -14,14 +14,14 @@ function last7() {
 function wordRow(w) {
   const st = S.progress[w.i];
   const mark = st && st.learned ? '<span class="dot" style="margin-left:6px"></span>' : '';
-  return `<div class="word-row" data-word="${w.i}">
+  return `<button type="button" class="word-row" data-word="${w.i}">
     ${emojiHTML(w, 20)}
-    <div class="word-main"><div class="word-h">${esc(w.h)}${mark}</div><div class="word-r">${esc(w.r || w.ipa || '')}</div></div>
-    <div class="word-en">${esc(w.en)}</div>
-  </div>`;
+    <span class="word-main"><span class="word-h">${esc(w.h)}${mark}</span><span class="word-r">${esc(w.r || w.ipa || '')}</span></span>
+    <span class="word-en">${esc(w.en)}</span>
+  </button>`;
 }
 
-const BANDS = [[1, 100], [101, 500], [501, 1000], [1001, 2000], [2001, 4983]];
+const BANDS = [[1, 100], [101, 500], [501, 1000], [1001, 2000], [2001, WORD_TOTAL]];
 const bandOf = n => BANDS.find(b => n >= b[0] && n <= b[1]) || BANDS[BANDS.length - 1];
 function bandStats(b) {
   const rows = W.filter(w => w.i >= b[0] && w.i <= b[1] && playable(w));
@@ -116,6 +116,12 @@ route('today', {
     const pct = goal ? clamp(done / goal, 0, 1) : 0;
     const due = dueCount();
     const learned = learnedCount();
+    /* One number, and it is what the session puts in front of you first: the
+       cards that are due, or, on a clear day, what is left of the goal. The
+       goal itself lives in the ring, so the two never argue. */
+    const ready = due || left || done;
+    const eyebrow = due ? 'Due today' : left ? 'New today' : 'Goal met';
+    const subline = left || due ? `${fmt(done)} of ${fmt(goal)} today` : 'cards done';
     const wk = last7();
     const top = CATS.slice(0, 4);
     return `
@@ -131,15 +137,17 @@ route('today', {
 
       <div class="hero-card">
         <div class="hero-left">
-          <div class="eyebrow">${left === 0 ? 'Goal met' : 'Left today'}</div>
-          <div class="hero-number">${left === 0 ? fmt(done) : fmt(left)}</div>
-          <div class="sub" style="margin-top:6px">${left === 0 ? 'cards done' : 'cards to go'}${due ? ' · ' + due + ' due' : ''}</div>
-          ${left === 0
-            ? `<button class="btn primary hero-cta" data-review>Review ${(n => n === 1 ? '1 card' : n + ' cards')(Math.min(S.goal, learned || 10))}</button>
+          <div class="eyebrow">${eyebrow}</div>
+          <div class="hero-number">${fmt(ready)}</div>
+          <div class="sub" style="margin-top:6px">${subline}</div>
+          ${left === 0 && due
+            ? `<button class="btn primary hero-cta" data-review>Review ${due === 1 ? '1 card' : fmt(due) + ' cards'}</button>
                <button class="hero-link" data-browse>Browse the deck<span class="chev">${I.chev}</span></button>`
+            : left === 0
+            ? `<button class="btn primary hero-cta" data-browse>Browse the deck</button>`
             : `<button class="btn primary" style="margin-top:16px" data-start>${done ? 'Continue' : 'Start session'}</button>`}
         </div>
-        <div class="hero-right">${ring(pct, 118, 11, '', '')}</div>
+        <div class="hero-right">${ring(pct, 118, 11, fmt(done), 'of ' + fmt(goal))}</div>
       </div>
 
       ${S.hintSeen ? '' : `<div class="install-hint" data-hint>
@@ -199,7 +207,7 @@ route('deck', {
     return `
       <h1 class="large-title" style="margin-bottom:14px">Deck</h1>
       <div class="searchbar" data-search>
-        ${I.search}<span style="color:var(--text-3)">Search 4,983 words</span>
+        ${I.search}<span style="color:var(--text-3)">Search ${fmt(WORD_TOTAL)} words</span>
       </div>
       <div class="chips" style="margin-top:14px">
         <button class="chip on" data-filter="all">All</button>
@@ -213,6 +221,13 @@ route('deck', {
       </div>
       <div id="rankview">
         <div class="section-label"><span class="caption" id="listlabel">Most common first</span></div>
+        <div class="chips" id="jump" style="margin:0 0 12px">
+          <button class="chip on" data-jump="0">Top 100</button>
+          <button class="chip" data-jump="500">Top 500</button>
+          <button class="chip" data-jump="1000">Top 1,000</button>
+          <button class="chip" data-jump="2000">Top 2,000</button>
+          <button class="chip" data-jump="${WORD_TOTAL - 500}">Last 500</button>
+        </div>
         <div class="list" id="wordlist"></div>
       </div>
       <div id="topicview" style="display:none">
@@ -231,6 +246,7 @@ route('deck', {
       ${tabbar('deck')}`;
   },
   mount(root) {
+    let from = S.startRank || 0;
     $('[data-search]', root).addEventListener('click', () => go('search'));
     $$('[data-cat]', root).forEach(el => el.addEventListener('click', () => go('category', { name: el.dataset.cat })));
     $$('[data-view]', root).forEach(b => b.addEventListener('click', () => {
@@ -240,14 +256,27 @@ route('deck', {
       $('#topicview', root).style.display = rank ? 'none' : '';
       haptic(6);
     }));
-    pageList($('#wordlist', root), DEAL.slice(S.startRank || 0), { bands: true });
+    pageList($('#wordlist', root), DEAL.slice(from), { bands: true });
+    /* a rank is one tap away, not 123 taps of Show more */
+    $$('[data-jump]', root).forEach(chip => chip.addEventListener('click', () => {
+      from = +chip.dataset.jump;
+      $$('[data-jump]', root).forEach(c => c.classList.toggle('on', c === chip));
+      $$('[data-filter]', root).forEach(c => c.classList.toggle('on', c.dataset.filter === 'all'));
+      const lb = $('#listlabel', root); if (lb) lb.textContent = 'Most common first';
+      pageList($('#wordlist', root), DEAL.slice(from), { bands: true });
+      const scr = $('#wordlist', root).closest('.screen');
+      if (scr) scr.scrollTop = 0;
+      const row = chip.parentElement;
+      if (row && row.scrollTo) row.scrollTo({ left: chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2, behavior: 'smooth' });
+      haptic(6);
+    }));
     const labels = { all: 'Most common', learning: 'In your deck', learned: 'Learned', fav: 'Favorites' };
     $$('[data-filter]', root).forEach(chip => chip.addEventListener('click', () => {
       $$('[data-filter]', root).forEach(c => c.classList.toggle('on', c === chip));
       const f = chip.dataset.filter;
       $('#listlabel', root).textContent = labels[f];
       let list = [];
-      if (f === 'all') list = DEAL.slice(S.startRank || 0);
+      if (f === 'all') list = DEAL.slice(from);
       if (f === 'learning') list = Object.entries(S.progress).filter(([, p]) => p.seen && !p.learned).map(([id]) => BY_ID.get(+id)).filter(w => w && playable(w));
       if (f === 'learned') list = Object.entries(S.progress).filter(([, p]) => p.learned).map(([id]) => BY_ID.get(+id)).filter(w => w && playable(w));
       if (f === 'fav') list = S.fav.map(id => BY_ID.get(id)).filter(w => w && playable(w));
@@ -355,10 +384,10 @@ function openWord(id) {
       <div class="row"><div class="grow"><div class="row-title">Status</div></div>
         <span class="pill ${st && st.learned ? 'lime' : ''}">${st && st.learned ? 'Learned' : st && st.seen ? 'Learning' : 'New'}</span></div>
       <div class="row" data-catlink><div class="grow"><div class="row-title">Category</div></div>
-        <span class="foot">${esc(w.c)}</span><span class="chev">${I.chev}</span></div>
+        <span class="foot wrap">${esc(w.c)}</span><span class="chev">${I.chev}</span></div>
     </div>
     <button class="btn primary" style="margin-top:16px" data-practice>Practise this word</button>
-    <p class="foot" style="text-align:center;margin-top:12px">Word ${w.i} of 4,983 · ${esc(w.p || '')}</p>
+    <p class="foot" style="text-align:center;margin-top:12px">Word ${w.i} of ${fmt(WORD_TOTAL)} · ${esc(w.p || '')}</p>
   `, {
     onMount(el) {
       el.querySelector('[data-fav]').addEventListener('click', (e) => {
@@ -414,6 +443,7 @@ route('progress', {
           <div class="stat-big">${fmt(learned)}</div>
           <div class="foot">words learned</div>
           <div class="stat-row">
+            <div><div class="headline">${fmt(dueTodayCount())}</div><div class="foot">due today</div></div>
             <div><div class="headline">${S.streak.count}</div><div class="foot">day streak</div></div>
             <div><div class="headline">${fmt(seen)}</div><div class="foot">seen</div></div>
             <div><div class="headline">${days}</div><div class="foot">active days</div></div>
@@ -451,7 +481,7 @@ route('progress', {
 
       <div class="section-label"><span class="caption">Milestones</span></div>
       <div class="list">
-        ${[[100, 'First hundred'], [500, 'Five hundred'], [1000, 'One thousand'], [2500, 'Halfway'], [4983, 'Every word']].map(([n, label]) => {
+        ${[[100, 'First hundred'], [500, 'Five hundred'], [1000, 'One thousand'], [2500, 'Halfway'], [WORD_TOTAL, 'Every word']].map(([n, label]) => {
           const done = learned >= n;
           return `<div class="row">
             <span class="row-icon" style="background:${done ? 'var(--accent-wash)' : 'var(--surface-2)'};color:${done ? 'var(--accent)' : 'transparent'}">${done ? I.check : ''}</span>
@@ -472,50 +502,50 @@ route('you', {
     const name = S.account ? 'Pratham' : 'Guest';
     return `
       <h1 class="large-title" style="margin-bottom:16px">You</h1>
-      <div class="card" style="display:flex;align-items:center;gap:14px" data-profile>
-        <div class="avatar">${S.account ? 'PB' : '?'}</div>
+      <button type="button" class="card" style="display:flex;align-items:center;gap:14px" data-profile>
+        <div class="avatar">${S.account ? 'PB' : I.person}</div>
         <div style="flex:1">
           <div class="headline">${name}</div>
           <div class="foot">${S.account ? 'Signed in with Apple' : 'Progress saved on this device'}</div>
         </div>
         <span class="chev">${I.chev}</span>
-      </div>
+      </button>
 
       <div class="section-label"><span class="caption">Membership</span></div>
       <div class="list">
-        <div class="row" data-plan>
+        <button type="button" class="row" data-plan>
           <span class="row-icon">${I.bolt}</span>
-          <div class="grow"><div class="row-title"><span class="wm">k-flash</span> pro</div><div class="row-sub">${S.plan === 'pro' ? 'Yearly · renews Dec 2027' : 'Not subscribed'}</div></div>
-          <span class="pill ${S.plan === 'pro' ? 'lime' : ''}">${S.plan === 'pro' ? 'Active' : 'None'}</span>
-        </div>
+          <div class="grow"><div class="row-title">Kflash Pro</div><div class="row-sub">${S.plan === 'pro' ? 'Yearly · renews Dec 2027' : 'Not subscribed'}</div></div>
+          ${S.plan === 'pro' ? '<span class="pill lime">Active</span>' : '<span class="foot">Free</span>'}<span class="chev">${I.chev}</span>
+        </button>
       </div>
 
       <div class="section-label"><span class="caption">Learning</span></div>
       <div class="list">
-        <div class="row" data-goal><span class="row-icon">${I.today}</span>
-          <div class="grow"><div class="row-title">Daily goal</div></div><span class="foot">${S.goal} cards</span><span class="chev">${I.chev}</span></div>
-        <div class="row" data-level><span class="row-icon">${I.chart}</span>
-          <div class="grow"><div class="row-title">Deck start</div></div><span class="foot">Word ${fmt((S.startRank || 0) + 1)}</span></div>
-        <div class="row" data-replay><span class="row-icon">${I.book}</span>
-          <div class="grow"><div class="row-title">Replay onboarding</div><div class="row-sub">The intro, level and goal, start to finish</div></div><span class="chev">${I.chev}</span></div>
-        <div class="row" data-reminders><span class="row-icon">${I.clock}</span>
-          <div class="grow"><div class="row-title">Reminders</div></div><span class="foot">${S.notif ? 'On · ' + fmtTime(S.remindAt) : 'Off'}</span><span class="chev">${I.chev}</span></div>
-        <div class="row" data-voice><span class="row-icon">${I.speaker}</span>
-          <div class="grow"><div class="row-title">Voice</div><div class="row-sub">Only for words without a recording</div></div><span class="foot">${esc(voiceLabel())}</span><span class="chev">${I.chev}</span></div>
+        <button type="button" class="row" data-goal><span class="row-icon">${I.today}</span>
+          <div class="grow"><div class="row-title">Daily goal</div></div><span class="foot">${S.goal} cards</span><span class="chev">${I.chev}</span></button>
+        <button type="button" class="row" data-level><span class="row-icon">${I.chart}</span>
+          <div class="grow"><div class="row-title">Deck start</div></div><span class="foot">Word ${fmt((S.startRank || 0) + 1)}</span><span class="chev">${I.chev}</span></button>
+        <button type="button" class="row" data-replay><span class="row-icon">${I.book}</span>
+          <div class="grow"><div class="row-title">Replay onboarding</div><div class="row-sub">The intro, level and goal, start to finish</div></div><span class="chev">${I.chev}</span></button>
+        <button type="button" class="row" data-reminders><span class="row-icon">${I.clock}</span>
+          <div class="grow"><div class="row-title">Reminders</div></div><span class="foot">${S.notif ? 'On · ' + fmtTime(S.remindAt) : 'Off'}</span><span class="chev">${I.chev}</span></button>
+        <button type="button" class="row" data-voice><span class="row-icon">${I.speaker}</span>
+          <div class="grow"><div class="row-title">Voice</div><div class="row-sub">Words without a recording</div></div><span class="foot">${esc(voiceLabel())}</span><span class="chev">${I.chev}</span></button>
       </div>
 
       <div class="section-label"><span class="caption">Appearance</span></div>
       <div class="list">
-        <div class="row" data-theme><span class="row-icon">${S.theme === 'light' ? I.sun : I.moon}</span>
-          <div class="grow"><div class="row-title">Theme</div></div><span class="foot">${S.theme === 'system' ? 'System' : S.theme === 'light' ? 'Light' : 'Dark'}</span><span class="chev">${I.chev}</span></div>
-        <div class="row" data-type><span class="row-icon" style="font-size:15px;font-weight:600">Aa</span>
-          <div class="grow"><div class="row-title">Text size</div></div><span class="foot">${typeLabel()}</span><span class="chev">${I.chev}</span></div>
+        <button type="button" class="row" data-theme><span class="row-icon">${S.theme === 'light' ? I.sun : I.moon}</span>
+          <div class="grow"><div class="row-title">Theme</div></div><span class="foot">${S.theme === 'system' ? 'System' : S.theme === 'light' ? 'Light' : 'Dark'}</span><span class="chev">${I.chev}</span></button>
+        <button type="button" class="row" data-type><span class="row-icon" style="font-size:15px;font-weight:600">Aa</span>
+          <div class="grow"><div class="row-title">Text size</div></div><span class="foot">${typeLabel()}</span><span class="chev">${I.chev}</span></button>
       </div>
 
       <div class="section-label"><span class="caption">Data</span></div>
       <div class="list">
-        <div class="row" data-reset><span class="row-icon">${I.x}</span><div class="grow"><div class="row-title" style="color:var(--repeat)">Reset progress</div></div></div>
-        <div class="row" data-about><span class="row-icon">ㅋ</span><div class="grow"><div class="row-title">About <span class="wm">k-flash</span></div></div><span class="foot">1.0 (prototype)</span><span class="chev">${I.chev}</span></div>
+        <button type="button" class="row" data-reset><span class="row-icon">${I.x}</span><div class="grow"><div class="row-title" style="color:var(--repeat)">Reset progress</div></div></button>
+        <button type="button" class="row" data-about><span class="row-icon">ㅋ</span><div class="grow"><div class="row-title">About Kflash</div></div><span class="foot">1.0 (prototype)</span><span class="chev">${I.chev}</span></button>
       </div>
       ${tabbar('you')}`;
   },
@@ -531,7 +561,7 @@ route('you', {
     $('[data-about]', root).addEventListener('click', () => sheet(`<div style="text-align:center;padding:10px 0 4px">
         <div class="appicon" style="margin:0 auto"><img src="assets/icon.svg" alt="k-flash icon"></div>
         <h2 class="title2 wm" style="margin-top:14px;font-size:24px">k-flash</h2>
-        <p class="foot" style="margin-top:6px">Korean vocabulary, one card at a time.<br>4,983 words, 21 categories.</p>
+        <p class="foot" style="margin-top:6px">Korean vocabulary, one card at a time.<br>${fmt(WORD_TOTAL)} words, ${CATS.length} categories.</p>
         <p class="foot" style="margin-top:14px">Interactive prototype. Payments and accounts are simulated; nothing is charged and no personal data is collected.</p>
       </div>`));
     $('[data-profile]', root).addEventListener('click', () => toast(S.account ? 'Signed in with Apple' : 'Sign-in flow is simulated'));
