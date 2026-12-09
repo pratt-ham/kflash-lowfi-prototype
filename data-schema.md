@@ -4,7 +4,7 @@
 
 Source: `KFlash Databse.xlsx` (5,000 rows, Nov 30). Fixed version delivered as
 `Kflash Dataset v2.xlsx` (original columns) + `kflash-words.json` / `.csv`
-(Orange-ready). **4,983 rows** after removing 17 exact duplicates.
+(app-ready). **4,983 rows** after removing 17 exact duplicates.
 
 ## Columns (xlsx, unchanged)
 
