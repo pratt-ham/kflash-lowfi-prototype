@@ -246,11 +246,49 @@ function playWord(w, btn) {
   } catch (err) { fail(); }
 }
 
+/* ---------- bundled sentence audio ----------
+   One recording per example sentence under assets/audio/sentence/{id}.mp3, same
+   voice and format as the word set. Ids with no file fall back to the device
+   voice, so a gap never leaves a silent button. */
+const sentenceCache = new Map();
+const sentenceMissing = new Set();
+function sentenceEl(id) {
+  const key = String(id);
+  if (sentenceMissing.has(key)) return null;
+  let a = sentenceCache.get(key);
+  if (!a) {
+    a = new Audio('assets/audio/sentence/' + key + '.mp3');
+    a.preload = 'auto';
+    a.addEventListener('error', () => { sentenceMissing.add(key); sentenceCache.delete(key); });
+    sentenceCache.set(key, a);
+  }
+  return a;
+}
+function playSentence(id, text, btn) {
+  const a = id ? sentenceEl(id) : null;
+  if (!a) { speak(text); return; }
+  const mark = on => { if (btn) btn.classList.toggle('loading', on); };
+  const done = () => { mark(false); a.removeEventListener('error', fail); };
+  const fail = () => { mark(false); a.removeEventListener('ended', done); speak(text); };
+  a.addEventListener('error', fail, { once: true });
+  a.addEventListener('ended', done, { once: true });
+  try {
+    if (currentAudio && currentAudio !== a) { currentAudio.pause(); currentAudio.currentTime = 0; }
+    currentAudio = a;
+    a.currentTime = 0;
+    const p = a.play();
+    if (p && p.catch) p.catch(fail);
+    mark(true);
+    haptic(6);
+  } catch (err) { fail(); }
+}
+
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-say]');
   if (!b) return;
   e.preventDefault(); e.stopPropagation();
   if (b.dataset.id) playWord({ i: +b.dataset.id, h: b.dataset.say }, b);
+  else if (b.dataset.sentenceId) playSentence(+b.dataset.sentenceId, b.dataset.say, b);
   else speak(b.dataset.say);
 });
 
