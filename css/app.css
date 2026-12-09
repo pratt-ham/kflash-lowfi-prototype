@@ -1773,3 +1773,14 @@ html[data-ts="largest"] .hg .n{white-space:normal;overflow-wrap:anywhere;line-he
 /* the contents sheet numbers were a fixed 22px box and clipped at the top sizes */
 html[data-ts="larger"] .gcn,
 html[data-ts="largest"] .gcn{width:auto;min-width:22px;padding-right:4px}
+
+/* ---------- the welcome grades row stays inside the card (fixes21) ----------
+   At the two big text sizes the three labels are wider than the card, so the
+   row used to run past its right edge: 5px at Larger, 52 to 62px at Largest.
+   The chips keep their text size and wrap inside the row instead, centred when
+   there are two lines. Default is untouched; Large still fits on one line and
+   only centres. */
+html[data-ts="larger"] .onb-grades{flex-wrap:wrap;justify-content:center;column-gap:14px;row-gap:2px}
+html[data-ts="larger"] .onb-grades .grade{flex:0 1 auto;min-width:0}
+html[data-ts="largest"] .onb-grades{flex-wrap:wrap;justify-content:center;column-gap:14px;row-gap:2px}
+html[data-ts="largest"] .onb-grades .grade{flex:0 1 auto;min-width:0}
