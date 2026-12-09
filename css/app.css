@@ -986,10 +986,10 @@ html,body{overflow-x:hidden;max-width:100%}
 /* the pile renders as a real card again inside the stack */
 .stack-wrap{display:flex;flex-direction:column;align-items:center;padding:52px var(--pad) 0;position:relative}
 .stack{position:relative;width:100%;max-width:340px;flex:1;min-height:0}
-.stack .deckpile{position:absolute;inset:0}
-.stack .pile-top{position:absolute;inset:0}
+.stack .deckpile{position:absolute;inset:0;touch-action:none}
+.stack .pile-top{position:absolute;inset:0;touch-action:none}
 .pcard{background:var(--surface);border-radius:var(--r-card);padding:24px 20px;box-shadow:none}
-.stack .pcard{position:absolute;inset:0}
+.stack .pcard{position:absolute;inset:0;touch-action:none}
 
 /* the swipe pill: one fixed slot above the pile, never inside the card */
 .swipe-pill{position:absolute;left:50%;top:8px;transform:translateX(-50%) !important;opacity:0;
