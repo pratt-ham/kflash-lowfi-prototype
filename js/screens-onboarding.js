@@ -331,7 +331,7 @@ route('paywall', {
         <div class="perk">${I.check}<div class="perk-txt"><b>Every word in the deck</b><span>All ${fmt(WORD_TOTAL)}, ranked by real frequency.</span></div></div>
         <div class="perk">${I.check}<div class="perk-txt"><b>Native audio</b><span>A spoken recording for every word and sentence.</span></div></div>
         <div class="perk">${I.check}<div class="perk-txt"><b>Every deck and category</b><span>Travel, food, work, grammar and more.</span></div></div>
-        <div class="perk">${I.check}<div class="perk-txt"><b>Hangul and grammar</b><span>40 letters to trace, plus grammar tips.</span></div></div>
+        <div class="perk">${I.check}<div class="perk-txt"><b>Hangul, grammar and skills</b><span>40 letters, 30 grammar lessons and 48 skill lessons.</span></div></div>
       </div>
       <div class="pw-foot">
         <button class="btn primary" data-buy id="buybtn">Subscribe · $99 a year</button>

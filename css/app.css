@@ -1649,3 +1649,13 @@ button.word-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2p
    tighten a little so the button and the legal links stay on screen */
 .paywall{padding-bottom:calc(var(--sab,0px) + 10px)}
 @media (max-height:700px){.paywall .pw-perks{padding:8px 0 0}}
+/* the perks stop short of the CTA: the last line always has clear space under it,
+   and on a short phone the room comes out of the head, the Not now row and the
+   legal row rather than out of the CTA */
+.paywall .pw-perks{margin-bottom:18px !important}
+@media (max-height:700px){
+  .paywall .pw-head{padding:0 0 12px}
+  .paywall .pw-perks{padding:6px 0 0;margin-bottom:16px !important}
+  .paywall .pw-notnow{padding:10px}
+  .paywall .pw-links{margin-top:4px}
+}
