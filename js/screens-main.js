@@ -416,7 +416,7 @@ route('you', {
         <div class="row" data-reminders><span class="row-icon">${I.clock}</span>
           <div class="grow"><div class="row-title">Reminders</div></div><span class="foot">${S.notif ? 'On · 8:00 PM' : 'Off'}</span><span class="chev">${I.chev}</span></div>
         <div class="row" data-voice><span class="row-icon">${I.speaker}</span>
-          <div class="grow"><div class="row-title">Voice</div><div class="row-sub">Fallback when a word has no recording</div></div><span class="foot">${esc(voiceLabel())}</span><span class="chev">${I.chev}</span></div>
+          <div class="grow"><div class="row-title">Voice</div><div class="row-sub">Only for words without a recording</div></div><span class="foot">${esc(voiceLabel())}</span><span class="chev">${I.chev}</span></div>
       </div>
 
       <div class="section-label"><span class="caption">Appearance</span></div>

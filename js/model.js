@@ -6,14 +6,15 @@ const BY_ID = new Map(W.map(w => [w.i, w]));
 /* entries flagged as duplicates or variants keep their detail page and stay
    searchable, but they are never dealt as new cards and do not count in a topic */
 const isVariant = w => !!(w && (w.dup || w.var || w.dupOf || w.varOf));
-const isDealable = w => !isVariant(w);
+const isHidden = w => !!(w && w.hide);            // slurs: kept for id/rank stability, never shown
+const isDealable = w => !isVariant(w) && !isHidden(w);
 const isGrammarWord = w => w.c === 'Grammar & Particles';
 const dealRank = w => (isGrammarWord(w) ? 1000000 : 0) + w.i;
 const DEAL = W.filter(isDealable).slice().sort((a, b) => dealRank(a) - dealRank(b));
 
 const CATS = (() => {
   const m = new Map();
-  W.forEach(w => { if (!isVariant(w)) m.set(w.c, (m.get(w.c) || 0) + 1); });
+  W.forEach(w => { if (!isVariant(w) && !isHidden(w)) m.set(w.c, (m.get(w.c) || 0) + 1); });
   return [...m.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
 })();
 
@@ -133,7 +134,7 @@ function bumpStreak() {
   S.streak.last = k;
 }
 function catProgress(name) {
-  const words = W.filter(w => w.c === name && !isVariant(w));
+  const words = W.filter(w => w.c === name && !isVariant(w) && !isHidden(w));
   const done = words.filter(w => (S.progress[w.i] || {}).learned).length;
   return { done, total: words.length, pct: words.length ? done / words.length : 0 };
 }

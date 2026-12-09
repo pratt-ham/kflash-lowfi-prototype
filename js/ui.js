@@ -84,7 +84,7 @@ function voiceLabel() {
   if (!koVoices.length) loadVoices();
   if (!koVoices.length) return 'No Korean voice installed';
   if (koMale) return koMale.name;
-  return 'Install a Korean voice';
+  return 'Install voice';
 }
 function setVoice(name) {
   if (typeof S !== 'undefined' && S) { S.voiceName = name; save(); }
@@ -333,6 +333,7 @@ function searchWords(q, limit = 60) {
   if (!s) return [];
   const out = [];
   for (const w of W) {
+    if (w.hide) continue;
     const h = w.h.toLowerCase(), r = (w.r || '').toLowerCase(), en = w.en.toLowerCase();
     if (h.startsWith(s) || en.startsWith(s)) out.unshift(w);
     else if (h.includes(s) || en.includes(s) || r.includes(s)) out.push(w);
