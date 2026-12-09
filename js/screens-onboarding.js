@@ -120,6 +120,7 @@ route('welcome', {
     }
     bindDemo();
     requestAnimationFrame(fitArt);
+    ONB.page = 0;                       /* a replay starts at page 1, not where the last run ended */
     const stage = $('#onbstage', root);
     function fitArt() {
       $$('.onb-art', root).forEach(art => {
@@ -188,8 +189,13 @@ route('level', {
       <button class="btn primary" data-continue disabled>Continue</button>
     </div>`,
   mount(root) {
-    let pick = null;
+    let pick = S.level || null;
     const btn = $('[data-continue]', root);
+    if (pick) {
+      const row = $(`[data-level="${pick}"]`, root);
+      if (row) { row.classList.add('picked'); btn.disabled = false; }
+      else pick = null;
+    }
     $$('[data-level]', root).forEach(row => row.addEventListener('click', () => {
       pick = row.dataset.level;
       $$('[data-level]', root).forEach(r => r.classList.toggle('picked', r === row));

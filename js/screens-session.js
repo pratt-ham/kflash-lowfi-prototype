@@ -94,7 +94,7 @@ function cardHTML(w, dir, count) {
   return `
     <div class="card-body">
     
-    <span class="rank-chip">#${fmt(w.i)}</span>
+    <span class="rank-chip">#${fmt(rankOf(w))}</span>
 
     ${isKr2En
       ? `<div class="hangul" ${hangulStyle(w.h)}>${esc(w.h)}</div>
