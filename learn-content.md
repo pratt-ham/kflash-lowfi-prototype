@@ -1,6 +1,6 @@
 # Kflash Learn content (Hangul guide + grammar tips)
 
-Complete content for Orange to build from. The Hangul guide's end state is a
+Complete content for the build. The Hangul guide's end state is a
 "Write It! Korean"-style tracing interface (see H5 in the prototype): animated
 stroke guide, touch tracing, per-stroke grading. Tables below are its content.
 
