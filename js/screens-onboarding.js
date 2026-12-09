@@ -5,10 +5,7 @@ const ONB = { page: 0 };
 route('splash', {
   cls: 'no-pad',
   html: () => `<div class="splash" id="splash">
-      <div class="logo-mark">
-        <img class="mark" src="assets/icon.svg" alt="k-flash">
-        <div class="word">k-flash</div>
-      </div>
+      ${brandLockup(34)}
     </div>`,
   mount: () => {
     setTimeout(() => {
@@ -74,7 +71,7 @@ const WELCOME = [
 route('welcome', {
   cls: 'no-pad',
   html: () => `<div class="onb">
-      <div class="onb-top"><span class="brandmark"><span class="kk">ㅋ</span> <span class="wm">k-flash</span></span>
+      <div class="onb-top">${brandLockup(28)}
         <button class="btn ghost" style="width:auto;height:36px;font-size:15px" data-skip>Skip</button></div>
       <div class="onb-pages">
         ${WELCOME.map((p, i) => `<div class="onb-page ${i === 0 ? 'on' : ''}" data-page="${i}">

@@ -46,6 +46,12 @@ function emojiCode(e) {
   if (![...first].some(c => c.codePointAt(0) > 0x2000)) return '';   /* plain text, not an emoji */
   return [...first].map(c => c.codePointAt(0).toString(16).padStart(4, '0')).join('-');
 }
+/* the brand: the ㅋ speech bubble and the wordmark are one lockup, everywhere */
+function brandLockup(size) {
+  const px = size || 30;
+  return `<span class="lockup"><img class="lockup-mark" src="assets/icon.svg" alt="" style="width:${px}px;height:${px}px"><span class="lockup-word wm">k-flash</span></span>`;
+}
+
 /* the only way an emoji reaches a screen: one component, five sizes */
 const EMOJI_SIZES = [64, 56, 24, 20, 16];
 function emojiHTML(w, size) {

@@ -1140,3 +1140,12 @@ body{background:#000102}
 #bootshell{position:absolute;inset:0;display:grid;place-items:center;gap:10px;background:var(--bg);z-index:5}
 #bootshell .mark{width:76px;height:76px;border-radius:20px;display:block}
 #bootshell .word{font-family:var(--font-brand);font-size:26px;color:var(--accent);letter-spacing:-.4px;text-align:center}
+
+/* one brand lockup: mark and wordmark, 8pt apart, baseline aligned */
+.lockup{display:inline-flex;align-items:center;gap:8px}
+.lockup-mark{display:block;border-radius:9px;flex:none}
+.lockup-word{font-family:var(--font-brand);font-weight:600;color:var(--accent);font-size:20px;line-height:1;
+  letter-spacing:-.4px;position:relative;top:1px}
+#bootshell .lockup{flex-direction:column;gap:10px}
+#bootshell .lockup-word{font-size:26px}
+.onb-top{align-items:center}
