@@ -236,9 +236,7 @@ function submitAnswer(root) {
 function revealCard(root, correct) {
   SESSION.phase = 'reveal';
   const w = currentCard(), dir = cardDir(SESSION.idx);
-  /* first sight is passive: look, flip, then Learned. Only a card seen before asks for typing. */
-  const seenBefore = !!(S.progress[w.i] && S.progress[w.i].seen);
-  const passive = !seenBefore;
+  const passive = !(S.progress[w.i] && S.progress[w.i].seen);
   const card = $('#topcard', root);
   const field = $('.answer-field', card);
   if (field) field.remove();

@@ -34,17 +34,18 @@ function toast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('on'), 1900);
 }
 
-/* Emoji are bundled as Apple-style PNGs so the render, the screenshot and the
-   device agree. A missing file falls back to nothing rather than a blank tile. */
-function emojiCode(e) {
-  const str = String(e || '').trim();
+/* Emoji render as native glyphs. The device's own emoji font draws them, so the
+   card, the screenshot and the phone agree and no word can come up blank. */
+function emojiGlyph(w) {
+  const isObj = w && typeof w === 'object';
+  const str = String((isObj ? (w.e || '') : (w || '')) || '').trim();
   if (!str) return '';
   /* one emoji per word: take the first grapheme cluster */
   const first = (typeof Intl !== 'undefined' && Intl.Segmenter)
     ? ([...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(str)][0]?.segment || str)
     : str;
   if (![...first].some(c => c.codePointAt(0) > 0x2000)) return '';   /* plain text, not an emoji */
-  return [...first].map(c => c.codePointAt(0).toString(16).padStart(4, '0')).join('-');
+  return first;
 }
 /* the brand: the ㅋ speech bubble and the wordmark are one lockup, everywhere */
 function brandLockup(size) {
@@ -55,26 +56,10 @@ function brandLockup(size) {
 /* the only way an emoji reaches a screen: one component, five sizes */
 const EMOJI_SIZES = [64, 56, 24, 20, 16];
 function emojiHTML(w, size) {
-  const img = emojiImg(w);
-  if (!img) return '';                     /* no emoji: no space reserved */
+  const glyph = emojiGlyph(w);
+  if (!glyph) return '';                   /* no emoji: no space reserved */
   if (!EMOJI_SIZES.includes(size)) console.warn('emoji size not on the scale:', size);
-  return `<span class="emoji emoji-${size}" aria-hidden="true">${img}</span>`;
-}
-
-function emojiImg(w) {
-  const isObj = w && typeof w === 'object';
-  const e = isObj ? (w.e || '') : (w || '');
-  const c = isObj ? (w.c || '') : '';
-  const en = isObj ? (w.en || '') : '';
-  /* no honest picture exists for function words or abstract glosses: hide, never
-     substitute a wrong one */
-  if (/grammar/i.test(c) || /^abstract/i.test(c) || /^pronouns/i.test(c)) return '';
-  if (en && en === en.toUpperCase() && /[A-Z]{2}/.test(en)) return '';
-  const code = emojiCode(e);
-  if (!code) return '';
-  const bare = code.replace(/-fe0f/g, '');
-  return `<img class="emoji-img" src="assets/emoji/${code}.png" data-f="assets/emoji/${bare}.png" alt="" draggable="false"
-    onerror="if(this.dataset.f&&this.src.indexOf(this.dataset.f)<0){this.src=this.dataset.f}else{this.classList.add('missing')}">`;
+  return `<span class="emoji emoji-${size}" aria-hidden="true">${glyph}</span>`;
 }
 
 /* ---------- Korean audio ----------
