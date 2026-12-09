@@ -165,7 +165,12 @@ route('today', {
         </div>
         <div class="row" data-grammar>
           <span class="row-icon">§</span>
-          <div class="grow"><div class="row-title">Grammar tips</div><div class="row-sub">Particles, politeness, word order</div></div>
+          <div class="grow"><div class="row-title">Grammar, step by step</div><div class="row-sub">${((window.KFLASH_GUIDES || {}).grammar || { lessons: [] }).lessons.length} lessons · ${(S.guideRead && S.guideRead.grammar ? S.guideRead.grammar.length : 0)} done</div></div>
+          <span class="chev">${I.chev}</span>
+        </div>
+        <div class="row" data-skills>
+          <span class="row-icon">◍</span>
+          <div class="grow"><div class="row-title">Skills, situation by situation</div><div class="row-sub">${((window.KFLASH_GUIDES || {}).skills || { lessons: [] }).lessons.length} skills · ${(S.guideRead && S.guideRead.skills ? S.guideRead.skills.length : 0)} done</div></div>
           <span class="chev">${I.chev}</span>
         </div>
       </div>
@@ -182,6 +187,8 @@ route('today', {
     $$('[data-rank]', root).forEach(el => el.addEventListener('click', () => go('deck')));
     $('[data-hangul]', root).addEventListener('click', () => go('hangul'));
     $('[data-grammar]', root).addEventListener('click', () => go('grammar'));
+    const sk = $('[data-skills]', root);
+    if (sk) sk.addEventListener('click', () => go('skills'));
   },
 });
 

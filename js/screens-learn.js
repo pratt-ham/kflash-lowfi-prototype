@@ -15,70 +15,70 @@ const VOWELS = [
 const BATCHIM = [['ㄱ', 'k'], ['ㄴ', 'n'], ['ㄷ', 't'], ['ㄹ', 'l'], ['ㅁ', 'm'], ['ㅂ', 'p'], ['ㅇ', 'ng']];
 const FINALS = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
 
-const GRAMMAR = [
-  { t: '은/는 vs 이/가', tag: '은/는', sub: 'Topic and subject markers',
-    body: 'Both attach to nouns, but they do different jobs. 은/는 marks the topic, what the sentence is about. 이/가 marks the subject, who or what does the action. "저는 학생이에요" means as for me, I am a student. "제가 할게요" means I will do it, with the emphasis on me. Use 은/는 after a consonant and 는 after a vowel; 이 after a consonant and 가 after a vowel.' },
-  { t: '을/를', tag: '을/를', sub: 'Object marker',
-    body: 'Marks the thing the verb acts on. "밥을 먹어요" is I eat rice. Use 을 after a consonant and 를 after a vowel. In casual speech it is often dropped, so you will hear "밥 먹어" a lot.' },
-  { t: 'Word order: SOV', tag: 'SOV', sub: 'Verb last',
-    body: 'Korean puts the verb at the end. Subject, object, verb: "저는 커피를 마셔요" is I drink coffee. Anything you want to stress moves earlier. Modifiers sit before the noun they describe, which is why long noun phrases build up before the verb.' },
-  { t: 'Politeness levels', tag: '존댓말', sub: '해요 vs 해요체 vs 합니다',
-    body: 'Korean encodes respect in the verb ending. 해요체 (-아요/어요) is polite and neutral, safe almost everywhere. 합니다체 (-습니다/ㅂ니다) is formal, used in presentations, news and to seniors. 반말 (dropping the 요) is casual and only for close friends or people clearly younger than you.' },
-  { t: 'Past tense', tag: '았/었', sub: 'Adding the past',
-    body: 'Add 았어요 or 었어요 to the stem: 가다 becomes 갔어요 (went), 먹다 becomes 먹었어요 (ate). The choice depends on the last vowel of the stem: ㅏ or ㅗ take 았, everything else takes 었. 하다 verbs become 했어요.' },
-  { t: 'Future and intention', tag: 'ㄹ게요', sub: '(으)ㄹ 거예요',
-    body: 'ㄹ 거예요 is a plan or prediction: "내일 갈 거예요" means I will go tomorrow. ㄹ게요 is a promise made to the listener: "제가 할게요" means I will do it. Use 겠어요 for intention or guessing.' },
-  { t: 'Negation', tag: '안', sub: '안 vs 지 않다',
-    body: 'Put 안 before the verb for short negation: 안 가요 (I am not going). The longer form attaches 지 않다 to the stem: 가지 않아요, which sounds softer and more formal. For nouns, use 이/가 아니에요.' },
-  { t: 'Counters', tag: '개', sub: 'Counting things',
-    body: 'Numbers need a counter after them. 개 for things, 명 for people, 마리 for animals, 잔 for cups, 번 for times. Native Korean numbers go with most counters: 한 개, 두 명, 세 마리. Above 100, Sino-Korean numbers take over.' },
-  { t: 'Connecting clauses', tag: '고', sub: '고, 서, 면',
-    body: '고 links two actions: "먹고 자요" means I eat and sleep. 서 shows sequence or cause: "비가 와서 안 갔어요" means I did not go because it rained. 면 is if: "가면 알 거예요" means if you go, you will know.' },
-  { t: 'Honorifics', tag: '시', sub: '시 and 드리다',
-    body: 'When the subject deserves respect, add 시 to the verb stem: 가시다, 하시다. Some verbs have their own honorific form: 먹다 becomes 드시다, 있다 becomes 계시다. When you give something to a senior, use 드리다 instead of 주다.' },
-];
+/* the two courses: grammar step by step, skills situation by situation */
+function courseCard(key, s, icon, title, sub) {
+  const ser = (window.KFLASH_GUIDES || {})[s] || { lessons: [] };
+  const done = (S.guideRead && S.guideRead[s] ? S.guideRead[s].length : 0);
+  const pct = ser.lessons.length ? done / ser.lessons.length : 0;
+  return `<div class="card" data-${key} style="cursor:pointer;margin-top:12px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="row-icon" style="width:44px;height:44px;font-size:17px;background:var(--surface-3)">${icon}</span>
+      <div style="flex:1"><div class="headline">${title}</div><div class="foot">${sub}</div></div>
+      <span class="chev">${I.chev}</span>
+    </div>
+    <div class="bar-track" style="margin-top:14px"><i style="width:${Math.round(pct * 100)}%"></i></div>
+  </div>`;
+}
 
 route('learn', {
   cls: 'with-tabs',
   html() {
-    const seen = S.letters.length;
-    const read = S.grammarRead || [];
+    const seen = lettersLearnedCount();
+    const G = (window.KFLASH_GUIDES || {}).grammar || { lessons: [] };
+    const K = (window.KFLASH_GUIDES || {}).skills || { lessons: [] };
+    const gDone = (S.guideRead && S.guideRead.grammar ? S.guideRead.grammar.length : 0);
+    const kDone = (S.guideRead && S.guideRead.skills ? S.guideRead.skills.length : 0);
+    const gNext = G.lessons.find(l => !(S.guideRead && S.guideRead.grammar || []).includes(l.n)) || G.lessons[0];
+    const kNext = K.lessons.find(l => !(S.guideRead && S.guideRead.skills || []).includes(l.n)) || K.lessons[0];
     return `
       <h1 class="large-title" style="margin-bottom:16px">Learn</h1>
       <div class="card" data-hangul style="cursor:pointer">
         <div style="display:flex;align-items:center;gap:14px">
           <span class="row-icon" style="width:44px;height:44px;font-family:var(--font-kr);font-size:22px;background:var(--accent-wash);color:var(--accent)">ㄱ</span>
-          <div style="flex:1"><div class="headline">Hangul guide</div><div class="foot">Read, write and sound out the alphabet</div></div>
+          <div style="flex:1"><div class="headline">Hangul guide</div><div class="foot">Read, trace and hear the 40 letters</div></div>
           <span class="chev">${I.chev}</span>
         </div>
-        <div class="bar-track" style="margin-top:14px"><i style="width:${Math.round(seen / 40 * 100)}%"></i></div>
-        <div class="foot" style="margin-top:8px">${lettersLearnedCount()} of ${LETTER_TOTAL} letters learned</div>
+        <div class="bar-track" style="margin-top:14px"><i style="width:${Math.round(seen / LETTER_TOTAL * 100)}%"></i></div>
+        <div class="foot" style="margin-top:8px">${seen} of ${LETTER_TOTAL} letters learned</div>
       </div>
-      <div class="card" data-grammar style="cursor:pointer;margin-top:12px">
-        <div style="display:flex;align-items:center;gap:14px">
-          <span class="row-icon" style="width:44px;height:44px;font-size:18px">§</span>
-          <div style="flex:1"><div class="headline">Grammar tips</div><div class="foot">Particles, politeness, word order</div></div>
-          <span class="chev">${I.chev}</span>
-        </div>
-        <div class="bar-track" style="margin-top:14px"><i style="width:${Math.round(read.length / GRAMMAR.length * 100)}%"></i></div>
-        <div class="foot" style="margin-top:8px">${read.length} of ${GRAMMAR.length} topics read</div>
-      </div>
+      ${courseCard('grammar', 'grammar', '§', 'Grammar, step by step', `${G.lessons.length} lessons · ${gDone} done`)}
+      ${courseCard('skills', 'skills', '◍', 'Skills, situation by situation', `${K.lessons.length} skills · ${kDone} done`)}
       <div class="section-label"><span class="caption">Read next</span></div>
       <div class="list">
-        ${GRAMMAR.slice(0, 3).map((g, i) => `<div class="grammar-item" data-g="${i}">
-            <span class="g-tag">${esc(g.tag)}</span>
-            <div style="flex:1"><div class="row-title">${esc(g.t)}</div><div class="row-sub">${esc(g.sub)}</div></div>
-            <span class="chev">${I.chev}</span>
-          </div>`).join('')}
+        ${gNext ? `<div class="row" data-gl="${gNext.n}">
+          <span class="gnum">${gNext.n}</span>
+          <div class="grow"><div class="row-title">${esc(gNext.title)}</div><div class="row-sub">Grammar · ${esc(gNext.tag)}</div></div>
+          <span class="chev">${I.chev}</span>
+        </div>` : ''}
+        ${kNext ? `<div class="row" data-kl="${kNext.n}">
+          <span class="gnum">${kNext.n}</span>
+          <div class="grow"><div class="row-title">${esc(kNext.title)}</div><div class="row-sub">Skills · ${esc(kNext.tag)}</div></div>
+          <span class="chev">${I.chev}</span>
+        </div>` : ''}
       </div>
       ${tabbar('learn')}`;
   },
   mount(root) {
     $('[data-hangul]', root).addEventListener('click', () => go('hangul'));
     $('[data-grammar]', root).addEventListener('click', () => go('grammar'));
-    $$('[data-g]', root).forEach(el => el.addEventListener('click', () => go('grammarDetail', { i: +el.dataset.g })));
+    $('[data-skills]', root).addEventListener('click', () => go('skills'));
+    const gl = $('[data-gl]', root);
+    if (gl) gl.addEventListener('click', () => go('lesson', { s: 'grammar', n: +gl.dataset.gl }));
+    const kl = $('[data-kl]', root);
+    if (kl) kl.addEventListener('click', () => go('lesson', { s: 'skills', n: +kl.dataset.kl }));
   },
 });
+
 
 route('hangul', {
   html() {
@@ -189,10 +189,9 @@ route('builder', {
   },
   mount(root) {
     const state = { init: 0, med: 0, fin: 0 };
-    /* CONSONANTS is in dictionary order, but a Hangul syllable block is composed
-       with the Unicode initial index, which puts the doubled letters right after
-       their base letter. Without this map every initial from ㅅ onward composed
-       the wrong block. */
+    /* CONSONANTS is in dictionary order, but a Hangul block is composed with the
+       Unicode initial index, which puts doubled letters after their base letter.
+       Without this map every initial from ㅅ onward composed the wrong block. */
     const INIT_INDEX = { 'ㄱ':0,'ㄲ':1,'ㄴ':2,'ㄷ':3,'ㄸ':4,'ㄹ':5,'ㅁ':6,'ㅂ':7,'ㅃ':8,'ㅅ':9,'ㅆ':10,'ㅇ':11,'ㅈ':12,'ㅉ':13,'ㅊ':14,'ㅋ':15,'ㅌ':16,'ㅍ':17,'ㅎ':18 };
     const INIT_ROM = { 'ㄱ':'g','ㄲ':'kk','ㄴ':'n','ㄷ':'d','ㄸ':'tt','ㄹ':'r','ㅁ':'m','ㅂ':'b','ㅃ':'pp','ㅅ':'s','ㅆ':'ss','ㅇ':'','ㅈ':'j','ㅉ':'jj','ㅊ':'ch','ㅋ':'k','ㅌ':'t','ㅍ':'p','ㅎ':'h' };
     const FIN_ROM = { '':'','ㄱ':'k','ㄲ':'k','ㄴ':'n','ㄷ':'t','ㄹ':'l','ㅁ':'m','ㅂ':'p','ㅅ':'t','ㅆ':'t','ㅇ':'ng','ㅈ':'t','ㅊ':'t','ㅋ':'k','ㅌ':'t','ㅍ':'p','ㅎ':'t' };
@@ -216,40 +215,5 @@ route('builder', {
     $$('[data-slot]', root).forEach(el => el.addEventListener('click', () => cycle(el.dataset.slot)));
     $('#say-out', root).addEventListener('click', () => speak($('#out', root).textContent));
     draw();
-  },
-});
-
-route('grammar', {
-  html: () => `${navBar({ backTo: true })}
-    <h1 class="large-title" style="font-size:28px;line-height:34px;margin-bottom:4px">Grammar</h1>
-    <p class="sub" style="margin-bottom:16px">Ten things that explain most of what you will hear.</p>
-    <div class="list">
-      ${GRAMMAR.map((g, i) => `<div class="grammar-item" data-g="${i}">
-        <span class="g-tag">${esc(g.tag)}</span>
-        <div style="flex:1"><div class="row-title">${esc(g.t)}</div><div class="row-sub">${esc(g.sub)}</div></div>
-        <span class="chev">${I.chev}</span>
-      </div>`).join('')}
-    </div>`,
-  mount(root) { $$('[data-g]', root).forEach(el => el.addEventListener('click', () => go('grammarDetail', { i: +el.dataset.g }))); },
-});
-
-route('grammarDetail', {
-  html({ i }) {
-    const g = GRAMMAR[i | 0] || GRAMMAR[0];
-    return `${navBar({ backTo: true })}
-      <div class="caption">${esc(g.sub)}</div>
-      <h1 class="large-title" style="font-size:30px;line-height:36px;margin:6px 0 14px">${esc(g.t)}</h1>
-      <div class="card" style="background:var(--accent-wash);text-align:center;padding:26px">
-        <span style="font-family:var(--font-kr);font-size:40px;font-weight:650;color:var(--accent)">${esc(g.tag)}</span>
-      </div>
-      <p class="body" style="margin-top:18px;color:var(--text-2)">${esc(g.body)}</p>
-      <div style="height:20px"></div>
-      <button class="btn" data-practise>Practise this pattern</button>
-      <div style="height:16px"></div>`;
-  },
-  mount(root, { i }) {
-    if (!S.grammarRead) S.grammarRead = [];
-    if (!S.grammarRead.includes(i)) { S.grammarRead.push(i); save(); }
-    $('[data-practise]', root).addEventListener('click', () => go('session', { mode: 'daily' }));
   },
 });

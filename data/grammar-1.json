@@ -1,0 +1,264 @@
+{"lessons":[
+{"title":"Blocks and vowels","tag":"한글 1","lead":"Korean is written in blocks. One block is one syllable: a consonant, then a vowel. Read the block as a whole, not the letters one by one.",
+ "blocks":[
+  {"p":"Every block starts with a consonant shape and holds a vowel to its right or under it. Learn six vowels first and you can already read a hundred blocks."},
+  {"table":{"head":["Vowel","Sounds like","Block"],"rows":[["ㅏ","a in father","아 a"],["ㅓ","eo, like the o in done","어 eo"],["ㅗ","o in more","오 o"],["ㅜ","oo in moon","우 u"],["ㅡ","eu, lips flat, say oo","으 eu"],["ㅣ","ee in see","이 i"]]}},
+  {"p":"Now ten consonants. The shape tells you nothing about the sound, so say each one out loud with a vowel after it."},
+  {"table":{"head":["Consonant","Sounds like","With ㅏ"],"rows":[["ㄱ","g","가 ga"],["ㄴ","n","나 na"],["ㄷ","d","다 da"],["ㄹ","r or l","라 ra"],["ㅁ","m","마 ma"],["ㅂ","b","바 ba"],["ㅅ","s","사 sa"],["ㅇ","silent at the start","아 a"],["ㅈ","j","자 ja"],["ㅎ","h","하 ha"]]}},
+  {"ex":{"label":"Read these out loud","items":[
+    {"ko":"나","ro":"na","en":"I, me"},
+    {"ko":"아이","ro":"ai","en":"child"},
+    {"ko":"오이","ro":"oi","en":"cucumber"},
+    {"ko":"어머니","ro":"eomeoni","en":"mother"},
+    {"ko":"아버지","ro":"abeoji","en":"father"},
+    {"ko":"이야기","ro":"iyagi","en":"story"}]}},
+  {"hear":"이 is the most common letter in Korean. You will see it in almost every word."},
+  {"tip":"ㅇ at the start of a block is silent. It is only there because every block needs a consonant shape to hang the vowel on."},
+  {"try":[{"q":"Read 오이 and say what it means.","ko":"오이","ro":"oi","en":"cucumber"}]}
+ ]},
+
+{"title":"Final consonants","tag":"한글 2","lead":"A block can end in a consonant too, written at the bottom. That final consonant is called 받침 (batchim), the support.",
+ "blocks":[
+  {"p":"Seven sounds cover every final consonant. When a letter you know ends a block, it is said as one of these seven."},
+  {"table":{"head":["Written","Said as","Word"],"rows":[["ㄱ ㅋ ㄲ","k","국 guk, soup"],["ㄴ","n","눈 nun, eye"],["ㄷ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ","t","옷 ot, clothes"],["ㄹ","l","물 mul, water"],["ㅁ","m","밥 bap, rice"],["ㅂ ㅍ","p","집 jip, house"],["ㅇ","ng","강 gang, river"]]}},
+  {"p":"When the next block starts with a vowel, the final consonant slides across and sounds there: 밥이 is said 바비 (ba-bi). Korean keeps its spelling, so you have to listen for the move."},
+  {"table":{"head":["Letter","Sounds like","With ㅏ"],"rows":[["ㅋ","k, with air","카 ka"],["ㅌ","t, with air","타 ta"],["ㅍ","p, with air","파 pa"],["ㅊ","ch","차 cha"],["ㄲ","kk, tight","까 kka"],["ㄸ","tt, tight","따 tta"],["ㅃ","pp, tight","빠 ppa"],["ㅆ","ss, tight","싸 ssa"],["ㅉ","jj, tight","짜 jja"]]}},
+  {"ex":{"label":"Read these out loud","items":[
+    {"ko":"밥","ro":"bap","en":"rice, a meal"},
+    {"ko":"사람","ro":"saram","en":"person"},
+    {"ko":"한국","ro":"hanguk","en":"Korea"},
+    {"ko":"김치","ro":"gimchi","en":"kimchi"},
+    {"ko":"물","ro":"mul","en":"water"},
+    {"ko":"강","ro":"gang","en":"river"}]}},
+  {"hear":"A final ㅅ sounds like t. 옷 is ot, not os."},
+  {"tip":"The tight letters ㄲ ㄸ ㅃ ㅆ ㅉ are not louder, they are tighter. Say them with a tense throat and no puff of air."},
+  {"try":[{"q":"Which sound does 옷 end with, and what does it mean?","ko":"옷","ro":"ot","en":"clothes. It ends with a t sound."}]}
+ ]},
+
+{"title":"X is Y","tag":"이에요/예요","lead":"The polite way to say that something is something is 이에요 after a consonant and 예요 after a vowel. There is no word for a or the.",
+ "blocks":[
+  {"p":"The ending attaches straight to the noun, with no space. If the noun ends in a final consonant, use 이에요. If it ends in a vowel, use 예요."},
+  {"table":{"head":["Noun","Ends in","Say"],"rows":[["학생 haksaeng, student","consonant","학생이에요 haksaeng-ieyo"],["물 mul, water","consonant","물이에요 mur-ieyo"],["의사 uisa, doctor","vowel","의사예요 uisa-yeyo"],["커피 keopi, coffee","vowel","커피예요 keopi-yeyo"]]}},
+  {"p":"The subject is usually left out when everyone can see what you mean. 학생이에요 on its own means I am a student, he is a student, or she is a student."},
+  {"ex":{"items":[
+    {"ko":"학생이에요.","ro":"haksaeng-ieyo.","en":"I'm a student."},
+    {"ko":"물이에요.","ro":"mur-ieyo.","en":"It's water."},
+    {"ko":"커피예요.","ro":"keopi-yeyo.","en":"It's coffee."},
+    {"ko":"학생이에요?","ro":"haksaeng-ieyo?","en":"Are you a student?"}]}},
+  {"dlg":[{"who":"A","ko":"학생이에요?","ro":"haksaeng-ieyo?","en":"Are you a student?"},
+    {"who":"B","ko":"네, 학생이에요.","ro":"ne, haksaeng-ieyo.","en":"Yes, I am."},
+    {"who":"A","ko":"커피예요?","ro":"keopi-yeyo?","en":"Is it coffee?"},
+    {"who":"B","ko":"아니요, 물이에요.","ro":"aniyo, mur-ieyo.","en":"No, it's water."}]},
+  {"hear":"In fast speech 이에요 loses its 이: 물이에요 sounds like 무리에요."},
+  {"tip":"A question and a statement use the same words. Only the rise in your voice tells them apart."},
+  {"try":[{"q":"Say \"It's water.\"","ko":"물이에요.","ro":"mur-ieyo.","en":"It's water."}]}
+ ]},
+
+{"title":"은/는: what the sentence is about","tag":"은/는","lead":"은 and 는 put a word at the front of the sentence as its subject matter: as for this, here is what I am saying.",
+ "blocks":[
+  {"p":"Use 은 after a final consonant and 는 after a vowel. It replaces nothing: it attaches to the noun and adds one syllable."},
+  {"table":{"head":["Noun","With the marker"],"rows":[["저 jeo, I","저는 jeo-neun"],["학생 haksaeng, student","학생은 haksaeng-eun"],["커피 keopi, coffee","커피는 keopi-neun"],["물 mul, water","물은 mul-eun"]]}},
+  {"p":"저 means I, politely. With 는 it becomes 저는, said and often written 전 in speech. It sets the frame: as for me."},
+  {"ex":{"items":[
+    {"ko":"저는 학생이에요.","ro":"jeo-neun haksaeng-ieyo.","en":"I'm a student."},
+    {"ko":"저는 의사예요.","ro":"jeo-neun uisa-yeyo.","en":"I'm a doctor."},
+    {"ko":"저는 커피예요.","ro":"jeo-neun keopi-yeyo.","en":"I'll have coffee. (as for me, it's coffee)"}]}},
+  {"dlg":[{"who":"A","ko":"저는 학생이에요.","ro":"jeo-neun haksaeng-ieyo.","en":"I'm a student."},
+    {"who":"B","ko":"저는 의사예요.","ro":"jeo-neun uisa-yeyo.","en":"I'm a doctor."},
+    {"who":"A","ko":"아, 그래요?","ro":"a, geuraeyo?","en":"Oh, really?"}]},
+  {"hear":"저는 is said 전 (jeon) more often than it is written that way."},
+  {"tip":"은/는 also contrasts two things. 저는 커피예요, 그 사람은 물이에요 means I'm coffee, that person is water."},
+  {"try":[{"q":"Say \"As for me, coffee.\"","ko":"저는 커피예요.","ro":"jeo-neun keopi-yeyo.","en":"I'll have coffee."}]}
+ ]},
+
+{"title":"이/가, and saying what is not","tag":"이/가","lead":"이 and 가 mark who or what does the thing. 아니에요 is the polite way to say is not.",
+ "blocks":[
+  {"p":"Use 이 after a final consonant and 가 after a vowel. Where 은/는 says as for this, 이/가 says this is the one: the answer to who? or what?"},
+  {"table":{"head":["Noun","With the marker"],"rows":[["학생 haksaeng","학생이 haksaeng-i"],["커피 keopi","커피가 keopi-ga"],["물 mul","물이 mur-i"],["의사 uisa","의사가 uisa-ga"]]}},
+  {"p":"아니에요 is is not. The noun before it takes 이/가: 물이 아니에요, it is not water."},
+  {"ex":{"items":[
+    {"ko":"제가 학생이에요.","ro":"je-ga haksaeng-ieyo.","en":"I'm the student. (it's me)"},
+    {"ko":"저는 학생이 아니에요.","ro":"jeo-neun haksaeng-i anieyo.","en":"I'm not a student."},
+    {"ko":"물이 아니에요.","ro":"mur-i anieyo.","en":"It's not water."},
+    {"ko":"누가 학생이에요?","ro":"nuga haksaeng-ieyo?","en":"Who is the student?"}]}},
+  {"dlg":[{"who":"A","ko":"물이에요?","ro":"mur-ieyo?","en":"Is it water?"},
+    {"who":"B","ko":"아니요, 물이 아니에요. 주스예요.","ro":"aniyo, mur-i anieyo. juseu-yeyo.","en":"No, it's not water. It's juice."},
+    {"who":"A","ko":"아, 주스예요.","ro":"a, juseu-yeyo.","en":"Ah, it's juice."}]},
+  {"hear":"저 + 가 becomes 제가, and 나 + 가 becomes 내가. You will hear these far more than the rule."},
+  {"tip":"은/는 is about; 이/가 is who. 저는 학생이에요 answers what do you do. 제가 학생이에요 answers who is the student."},
+  {"try":[{"q":"Say \"It's not coffee.\"","ko":"커피가 아니에요.","ro":"keopi-ga anieyo.","en":"It's not coffee."}]}
+ ]},
+
+{"title":"Have, there is, there is not","tag":"있어요/없어요","lead":"있어요 covers there is and I have. 없어요 covers there is not and I don't have.",
+ "blocks":[
+  {"p":"The thing that exists or is missing takes 이/가. The person who has it takes 은/는."},
+  {"ex":{"items":[
+    {"ko":"물이 있어요.","ro":"mur-i isseoyo.","en":"There's water. / I have water."},
+    {"ko":"저는 시간이 없어요.","ro":"jeo-neun sigan-i eopseoyo.","en":"I don't have time."},
+    {"ko":"저는 돈이 없어요.","ro":"jeo-neun don-i eopseoyo.","en":"I don't have money."},
+    {"ko":"화장실이 있어요?","ro":"hwajangsir-i isseoyo?","en":"Is there a toilet?"}]}},
+  {"dlg":[{"who":"A","ko":"시간이 있어요?","ro":"sigan-i isseoyo?","en":"Do you have time?"},
+    {"who":"B","ko":"네, 있어요.","ro":"ne, isseoyo.","en":"Yes, I do."},
+    {"who":"A","ko":"물도 있어요?","ro":"muldo isseoyo?","en":"Is there water too?"},
+    {"who":"B","ko":"아니요, 없어요.","ro":"aniyo, eopseoyo.","en":"No, there isn't."}]},
+  {"hear":"있어요 is said 이써요 (isseoyo) and 없어요 is 업써요 (eopseoyo). The ㅆ is a hard s."},
+  {"tip":"있어요 also means to be at a place, once you have the place marker in lesson 11. For now keep it to there is and I have."},
+  {"try":[{"q":"Say \"I don't have time.\"","ko":"시간이 없어요.","ro":"sigan-i eopseoyo.","en":"I don't have time."}]}
+ ]},
+
+{"title":"The present tense","tag":"-아요/어요","lead":"Verbs come to you in the dictionary as a stem plus 다. Drop the 다 and add 아요 or 어요, and you have the polite present tense.",
+ "blocks":[
+  {"p":"Look at the last vowel of the stem. If it is ㅏ or ㅗ, add 아요. For every other vowel, add 어요. Verbs ending in 하다 become 해요."},
+  {"table":{"head":["Dictionary","Present","Means"],"rows":[["가다 gada","가요 gayo","go"],["오다 oda","와요 wayo","come"],["먹다 meokda","먹어요 meogeoyo","eat"],["마시다 masida","마셔요 masyeoyo","drink"],["보다 boda","봐요 bwayo","see, look"],["하다 hada","해요 haeyo","do"],["공부하다 gongbuhada","공부해요 gongbuhaeyo","study"],["좋다 jota","좋아요 joayo","be good"]]}},
+  {"p":"Two vowels often squeeze into one. 오 + 아 becomes 와 (오다 → 와요). 이 + 어 becomes 여 (마시다 → 마셔요). 보 + 아 becomes 봐 (보다 → 봐요)."},
+  {"p":"Adjectives take the same endings. 좋아요 is it is good, 맛있어요 is it is tasty. Korean has no separate word for am, is or are with them."},
+  {"ex":{"items":[
+    {"ko":"저는 커피 마셔요.","ro":"jeo-neun keopi masyeoyo.","en":"I drink coffee."},
+    {"ko":"저는 학교 가요.","ro":"jeo-neun hakgyo gayo.","en":"I go to school."},
+    {"ko":"저는 한국어 공부해요.","ro":"jeo-neun hangugeo gongbuhaeyo.","en":"I study Korean."},
+    {"ko":"이 커피가 좋아요.","ro":"i keopi-ga joayo.","en":"This coffee is good."}]}},
+  {"dlg":[{"who":"A","ko":"뭐 해요?","ro":"mwo haeyo?","en":"What are you doing?"},
+    {"who":"B","ko":"한국어 공부해요.","ro":"hangugeo gongbuhaeyo.","en":"I'm studying Korean."},
+    {"who":"A","ko":"재미있어요?","ro":"jaemiisseoyo?","en":"Is it fun?"},
+    {"who":"B","ko":"네, 아주 재미있어요.","ro":"ne, aju jaemiisseoyo.","en":"Yes, very fun."}]},
+  {"hear":"해요 is the most common ending in the language. You will hear it in every conversation."},
+  {"tip":"The subject is usually dropped. 가요 on its own means I go, you go, he goes, depending on who you are talking to."},
+  {"try":[{"q":"Say \"I eat.\"","ko":"먹어요.","ro":"meogeoyo.","en":"I eat."},{"q":"Say \"I study.\"","ko":"공부해요.","ro":"gongbuhaeyo.","en":"I study."}]}
+ ]},
+
+{"title":"을/를: the thing the verb acts on","tag":"을/를","lead":"을 and 를 mark the object, the thing the verb is done to. Use 을 after a final consonant, 를 after a vowel.",
+ "blocks":[
+  {"p":"Korean puts the object before the verb, so the marker is what tells you which noun is being eaten and which one is doing the eating."},
+  {"table":{"head":["Noun","With the marker"],"rows":[["밥 bap, rice","밥을 babeul"],["커피 keopi","커피를 keopireul"],["김치 gimchi","김치를 gimchireul"],["물 mul","물을 mureul"]]}},
+  {"p":"In speech the marker is very often left out: 밥 먹어요 is as normal as 밥을 먹어요. This course writes it in for the first lessons, then drops it where a Korean would. Leaving it out is never wrong, and putting it in is never wrong either."},
+  {"ex":{"items":[
+    {"ko":"저는 밥을 먹어요.","ro":"jeo-neun bab-eul meogeoyo.","en":"I eat a meal."},
+    {"ko":"저는 커피를 마셔요.","ro":"jeo-neun keopi-reul masyeoyo.","en":"I drink coffee."},
+    {"ko":"저는 한국어를 공부해요.","ro":"jeo-neun hangugeo-reul gongbuhaeyo.","en":"I study Korean."}]}},
+  {"dlg":[{"who":"A","ko":"뭐를 먹어요?","ro":"mworeul meogeoyo?","en":"What are you eating?"},
+    {"who":"B","ko":"김치를 먹어요.","ro":"gimchi-reul meogeoyo.","en":"I'm eating kimchi."},
+    {"who":"A","ko":"저도 김치를 좋아해요.","ro":"jeodo gimchi-reul joahaeyo.","en":"I like kimchi too."}]},
+  {"hear":"를 softens to a plain l in fast speech: 커피를 sounds like 커피를, almost 커필."},
+  {"tip":"Only the object takes 을/를. The person doing the action takes 이/가 or 은/는."},
+  {"try":[{"q":"Say \"I drink water.\"","ko":"물을 마셔요.","ro":"mureul masyeoyo.","en":"I drink water."}]}
+ ]},
+
+{"title":"안: saying no","tag":"안","lead":"Put 안 right before the verb and the sentence turns negative.",
+ "blocks":[
+  {"p":"안 goes immediately in front of the verb, never in front of the object. 저는 커피를 안 마셔요 is right. 저는 안 커피를 마셔요 is not."},
+  {"ex":{"items":[
+    {"ko":"저는 커피를 안 마셔요.","ro":"jeo-neun keopi-reul an masyeoyo.","en":"I don't drink coffee."},
+    {"ko":"저는 고기를 안 먹어요.","ro":"jeo-neun gogi-reul an meogeoyo.","en":"I don't eat meat."},
+    {"ko":"오늘은 안 가요.","ro":"oneureun an gayo.","en":"I'm not going today."}]}},
+  {"dlg":[{"who":"A","ko":"커피 마셔요?","ro":"keopi masyeoyo?","en":"Do you drink coffee?"},
+    {"who":"B","ko":"아니요, 안 마셔요. 물 마셔요.","ro":"aniyo, an masyeoyo. mul masyeoyo.","en":"No, I don't. I drink water."},
+    {"who":"A","ko":"저는 커피를 마셔요.","ro":"jeo-neun keopi-reul masyeoyo.","en":"I drink coffee."}]},
+  {"hear":"The longer form -지 않아요 means the same thing and sounds more formal: 마시지 않아요."},
+  {"tip":"For 하다 verbs, 안 can go before the whole verb (안 공부해요) or before 해요 (공부 안 해요). Both are correct."},
+  {"try":[{"q":"Say \"I don't eat meat.\"","ko":"고기를 안 먹어요.","ro":"gogi-reul an meogeoyo.","en":"I don't eat meat."}]}
+ ]},
+
+{"title":"The past","tag":"-았어요/었어요","lead":"The past tense uses the same vowel rule as the present: ㅏ or ㅗ takes 았어요, everything else takes 었어요, and 하다 becomes 했어요.",
+ "blocks":[
+  {"table":{"head":["Dictionary","Past","Means"],"rows":[["가다 gada","갔어요 gasseoyo","went"],["오다 oda","왔어요 wasseoyo","came"],["먹다 meokda","먹었어요 meogeosseoyo","ate"],["마시다 masida","마셨어요 masyeosseoyo","drank"],["보다 boda","봤어요 bwasseoyo","saw"],["하다 hada","했어요 haesseoyo","did"],["공부하다","공부했어요 gongbuhaesseoyo","studied"]]}},
+  {"p":"The squeezed vowels work exactly as in the present: 오 + 았 becomes 왔, 보 + 았 becomes 봤, 하 + 였 becomes 했."},
+  {"ex":{"items":[
+    {"ko":"저는 어제 한국어를 공부했어요.","ro":"jeo-neun eoje hangugeo-reul gongbuhaesseoyo.","en":"I studied Korean yesterday."},
+    {"ko":"저는 김치를 먹었어요.","ro":"jeo-neun gimchi-reul meogeosseoyo.","en":"I ate kimchi."},
+    {"ko":"저는 학교 갔어요.","ro":"jeo-neun hakgyo gasseoyo.","en":"I went to school."}]}},
+  {"dlg":[{"who":"A","ko":"어제 뭐 했어요?","ro":"eoje mwo haesseoyo?","en":"What did you do yesterday?"},
+    {"who":"B","ko":"한국어를 공부했어요.","ro":"hangugeo-reul gongbuhaesseoyo.","en":"I studied Korean."},
+    {"who":"A","ko":"재미있었어요?","ro":"jaemiisseosseoyo?","en":"Was it fun?"},
+    {"who":"B","ko":"네, 아주 재미있었어요.","ro":"ne, aju jaemiisseosseoyo.","en":"Yes, it was very fun."}]},
+  {"hear":"했어요 is two syllables, not three: hae-sseo-yo."},
+  {"tip":"The verb never changes for he or she. 갔어요 is I went, you went, she went."},
+  {"try":[{"q":"Say \"I ate kimchi.\"","ko":"김치를 먹었어요.","ro":"gimchi-reul meogeosseoyo.","en":"I ate kimchi."}]}
+ ]},
+
+{"title":"Places and times: 에, 에서","tag":"에/에서","lead":"에 marks where something is, where something goes, and when it happens. 에서 marks where an action takes place, and where something comes from.",
+ "blocks":[
+  {"p":"Both attach to the noun with no space. Movement verbs like 가다 and 오다 take 에. Action verbs like 공부하다 and 먹다 take 에서."},
+  {"table":{"head":["Sentence","Sound","Means"],"rows":[["학교에 가요","hakgyo-e gayo","I go to school"],["집에 있어요","jib-e isseoyo","I'm at home"],["학교에서 공부해요","hakgyo-eseo gongbuhaeyo","I study at school"],["한국에서 왔어요","hanguk-eseo wasseoyo","I came from Korea"],["세 시에 만나요","se si-e mannayo","See you at three"]]}},
+  {"ex":{"items":[
+    {"ko":"저는 집에 있어요.","ro":"jeo-neun jib-e isseoyo.","en":"I'm at home."},
+    {"ko":"저는 학교에서 공부해요.","ro":"jeo-neun hakgyo-eseo gongbuhaeyo.","en":"I study at school."},
+    {"ko":"저는 한국에 가요.","ro":"jeo-neun hanguk-e gayo.","en":"I'm going to Korea."}]}},
+  {"dlg":[{"who":"A","ko":"집에 있어요?","ro":"jib-e isseoyo?","en":"Are you at home?"},
+    {"who":"B","ko":"아니요, 학교에 있어요.","ro":"aniyo, hakgyo-e isseoyo.","en":"No, I'm at school."},
+    {"who":"A","ko":"학교에서 뭐 해요?","ro":"hakgyo-eseo mwo haeyo?","en":"What are you doing at school?"},
+    {"who":"B","ko":"한국어를 공부해요.","ro":"hangugeo-reul gongbuhaeyo.","en":"I'm studying Korean."}]},
+  {"hear":"에 and 에서 are unstressed and run into the noun: 집에 sounds like 지베."},
+  {"tip":"Times also take 에: 아침에 in the morning, 세 시에 at three. But 오늘, 어제 and 내일 take nothing."},
+  {"try":[{"q":"Say \"I study at school.\"","ko":"학교에서 공부해요.","ro":"hakgyo-eseo gongbuhaeyo.","en":"I study at school."}]}
+ ]},
+
+{"title":"And, but, also, only","tag":"-고/지만/도/만","lead":"-고 joins two verbs, -지만 turns the sentence around, 도 adds too, and 만 cuts everything else away.",
+ "blocks":[
+  {"p":"-고 attaches to a verb stem and means and then, or simply and. The tense goes on the last verb only: 먹고 마셨어요 is ate and drank."},
+  {"p":"도 and 만 replace 은/는 and 이/가. Say 저도, never 저는도."},
+  {"table":{"head":["Form","Example","Means"],"rows":[["-고","먹고 마셔요","eat and drink"],["-지만","비싸지만 좋아요","it's expensive but good"],["도","저도 학생이에요","I'm a student too"],["만","물만 마셔요","I only drink water"]]}},
+  {"ex":{"items":[
+    {"ko":"저는 밥을 먹고 커피를 마셔요.","ro":"jeo-neun babeul meokgo keopi-reul masyeoyo.","en":"I eat and then drink coffee."},
+    {"ko":"한국어는 재미있지만 어려워요.","ro":"hangugeoneun jaemiitjiman eoryeowoyo.","en":"Korean is interesting but difficult."},
+    {"ko":"저도 학생이에요.","ro":"jeodo haksaeng-ieyo.","en":"I'm a student too."},
+    {"ko":"저는 물만 마셔요.","ro":"jeo-neun mulman masyeoyo.","en":"I only drink water."}]}},
+  {"dlg":[{"who":"A","ko":"저는 커피를 마셔요.","ro":"jeo-neun keopi-reul masyeoyo.","en":"I drink coffee."},
+    {"who":"B","ko":"저도 커피를 마셔요.","ro":"jeodo keopi-reul masyeoyo.","en":"I drink coffee too."},
+    {"who":"A","ko":"저는 물만 마셔요.","ro":"jeo-neun mulman masyeoyo.","en":"I only drink water."}]},
+  {"hear":"-고 is said quickly and joins onto the stem: 먹고 is meok-go, two beats."},
+  {"tip":"Use -고 for a list of actions, not for a contrast. For but, use -지만."},
+  {"try":[{"q":"Say \"I eat and drink.\"","ko":"먹고 마셔요.","ro":"meokgo masyeoyo.","en":"I eat and drink."}]}
+ ]},
+
+{"title":"Native numbers and counters","tag":"하나 둘 셋","lead":"Korean has two number systems. Native numbers count things, people, hours and age.",
+ "blocks":[
+  {"p":"One to ten: 하나, 둘, 셋, 넷, 다섯, 여섯, 일곱, 여덟, 아홉, 열. Before a counter, the first four change shape: 한, 두, 세, 네."},
+  {"table":{"head":["Number","With a counter","Means"],"rows":[["하나","한 개 han gae","one thing"],["둘","두 명 du myeong","two people"],["셋","세 시 se si","three o'clock"],["넷","네 잔 ne jan","four cups"],["다섯","다섯 살 daseot sal","five years old"],["열","열 명 yeol myeong","ten people"]]}},
+  {"p":"A counter goes after the number and the noun comes before both: 커피 두 잔, two cups of coffee."},
+  {"ex":{"items":[
+    {"ko":"저는 커피 두 잔 마셔요.","ro":"jeo-neun keopi du jan masyeoyo.","en":"I drink two cups of coffee."},
+    {"ko":"학생이 세 명 있어요.","ro":"haksaeng-i se myeong isseoyo.","en":"There are three students."},
+    {"ko":"지금 두 시예요.","ro":"jigeum du siyeyo.","en":"It's two o'clock now."}]}},
+  {"dlg":[{"who":"A","ko":"커피 몇 잔 마셔요?","ro":"keopi myeot jan masyeoyo?","en":"How many cups of coffee do you drink?"},
+    {"who":"B","ko":"두 잔 마셔요.","ro":"du jan masyeoyo.","en":"I drink two."},
+    {"who":"A","ko":"저는 한 잔만 마셔요.","ro":"jeo-neun han janman masyeoyo.","en":"I only drink one."}]},
+  {"hear":"몇 (myeot) means how many. 몇 명, 몇 개, 몇 시 are the questions you will ask most."},
+  {"tip":"Common counters: 개 for things, 명 for people, 마리 for animals, 잔 for cups, 번 for times, 살 for age."},
+  {"try":[{"q":"Say \"two people.\"","ko":"두 명","ro":"du myeong","en":"two people"}]}
+ ]},
+
+{"title":"Sino numbers: money, dates, minutes","tag":"일 이 삼","lead":"The second system came from Chinese. It carries money, phone numbers, dates and minutes.",
+ "blocks":[
+  {"p":"One to ten: 일, 이, 삼, 사, 오, 육, 칠, 팔, 구, 십. Then 백 hundred, 천 thousand, 만 ten thousand."},
+  {"table":{"head":["Number","Sound","Means"],"rows":[["삼천 원","samcheon won","3,000 won"],["만 원","man won","10,000 won"],["십 분","sip bun","10 minutes"],["사 층","sa cheung","fourth floor"],["이 번","i beon","number two"],["공일공","gong-il-gong","010, the start of every mobile number"]]}},
+  {"p":"Zero is 영 in maths but 공 on the phone. Prices are read in 만 units: 25,000 is 이만 오천 원."},
+  {"ex":{"items":[
+    {"ko":"얼마예요?","ro":"eolmayeyo?","en":"How much is it?"},
+    {"ko":"삼천 원이에요.","ro":"samcheon won-ieyo.","en":"It's 3,000 won."},
+    {"ko":"십오 분 걸려요.","ro":"sibo bun geollyeoyo.","en":"It takes fifteen minutes."}]}},
+  {"dlg":[{"who":"A","ko":"얼마예요?","ro":"eolmayeyo?","en":"How much is it?"},
+    {"who":"B","ko":"팔천 원이에요.","ro":"palcheon won-ieyo.","en":"It's 8,000 won."},
+    {"who":"A","ko":"네, 여기 있어요.","ro":"ne, yeogi isseoyo.","en":"Okay, here you are."}]},
+  {"hear":"10,000 is 만 원, never 십천 원. Once you hear 만, you are in ten-thousands."},
+  {"tip":"Minutes and prices use Sino numbers. Hours and age use native numbers. A clock time uses both: 세 시 삼십 분."},
+  {"try":[{"q":"Ask \"How much is it?\"","ko":"얼마예요?","ro":"eolmayeyo?","en":"How much is it?"}]}
+ ]},
+
+{"title":"This, that, that over there","tag":"이/그/저","lead":"Three distances: 이 near me, 그 near you, 저 over there away from both of us.",
+ "blocks":[
+  {"p":"Before a noun they are just 이, 그, 저: 이 책 this book, 그 사람 that person, 저 집 that house over there. Alone, they take 것 (thing): 이것, 그것, 저것."},
+  {"p":"For places: 여기 here, 거기 there, 저기 over there."},
+  {"table":{"head":["","Thing","Place","With a noun"],"rows":[["near me","이것 igeot","여기 yeogi","이 커피 i keopi"],["near you","그것 geugeot","거기 geogi","그 커피 geu keopi"],["over there","저것 jeogeot","저기 jeogi","저 커피 jeo keopi"]]}},
+  {"ex":{"items":[
+    {"ko":"이것은 뭐예요?","ro":"igeoseun mwoyeyo?","en":"What is this?"},
+    {"ko":"저것은 커피예요.","ro":"jeogeoseun keopi-yeyo.","en":"That over there is coffee."},
+    {"ko":"여기 있어요.","ro":"yeogi isseoyo.","en":"Here it is."}]}},
+  {"dlg":[{"who":"A","ko":"이것은 뭐예요?","ro":"igeoseun mwoyeyo?","en":"What is this?"},
+    {"who":"B","ko":"그것은 김치예요.","ro":"geugeoseun gimchi-yeyo.","en":"That is kimchi."},
+    {"who":"A","ko":"맛있어요?","ro":"masisseoyo?","en":"Is it good?"},
+    {"who":"B","ko":"네, 아주 맛있어요.","ro":"ne, aju masisseoyo.","en":"Yes, very good."}]},
+  {"hear":"이것은 is said 이거는, and often just 이건. 저것은 becomes 저건."},
+  {"tip":"이, 그 and 저 cannot stand alone as a subject. Add 것 for a thing or a place word for a place."},
+  {"try":[{"q":"Ask \"What is that over there?\"","ko":"저것은 뭐예요?","ro":"jeogeoseun mwoyeyo?","en":"What is that over there?"}]}
+ ]}
+]}

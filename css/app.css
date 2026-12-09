@@ -1347,6 +1347,100 @@ body{background:#000102}
   html,body{overflow:hidden}
 }
 
+/* ---------- guides: the grammar course and the skills course ----------
+   Hairlines, white titles, one lime accent. A lesson reads like a page, not a
+   card stack: paragraphs, one form table, examples, a dialogue, notes, try-it. */
+.gbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.gnum{width:26px;height:26px;flex:none;border-radius:13px;display:grid;place-items:center;
+  font-size:calc(12px * var(--dt));font-weight:600;color:var(--text-3);background:var(--surface-3)}
+.gnum.on{background:var(--accent-wash);color:var(--accent-text)}
+.gnum svg{width:13px;height:13px}
+
+.gpara{font-size:calc(16px * var(--dt));line-height:calc(24px * var(--dt));color:var(--text-2);
+  margin:0 0 14px;letter-spacing:-.1px}
+.gpara + .gpara{margin-top:-2px}
+.gpara .kr,.gnote-b .kr,.sub .kr{font-family:var(--font-kr)}
+
+.gtab{margin:0 0 18px;border-top:.5px solid var(--sep)}
+.gthead{display:flex;gap:10px;padding:9px 0 6px;border-bottom:.5px solid var(--sep)}
+.gthead span{font-size:calc(10.5px * var(--dt));letter-spacing:.7px;text-transform:uppercase;
+  color:var(--text-3);font-weight:600}
+.gthead span + span{display:none}
+.gtrow{display:flex;gap:14px;padding:11px 0;border-bottom:.5px solid var(--sep);align-items:baseline}
+.gt1{flex:0 0 40%;min-width:0;display:flex;align-items:center;gap:7px}
+.gtko{font-family:var(--font-kr);font-size:calc(16px * var(--dt));line-height:calc(22px * var(--dt));
+  color:var(--text);overflow-wrap:anywhere}
+.gtrest{flex:1;min-width:0;font-size:calc(13px * var(--dt));line-height:calc(19px * var(--dt));
+  color:var(--text-2)}
+.gtrest .kr{font-family:var(--font-kr)}
+.gtdot{color:var(--text-3)}
+.gt1 .say{width:26px;height:26px;flex:none}
+.gt1 .say svg{width:14px;height:14px}
+
+.gex,.gdlg{display:flex;flex-direction:column;gap:14px;margin-bottom:4px}
+.gline{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gline-top{display:flex;align-items:center;gap:8px;min-width:0}
+.gko{font-family:var(--font-kr);font-size:calc(17px * var(--dt));line-height:calc(24px * var(--dt));
+  color:var(--text);letter-spacing:-.2px;min-width:0;overflow-wrap:anywhere}
+.grom{font-size:calc(12.5px * var(--dt));line-height:calc(17px * var(--dt));color:var(--text-3);
+  padding-left:36px}
+.gen{font-size:calc(14px * var(--dt));line-height:calc(19px * var(--dt));color:var(--text-2);
+  padding-left:36px}
+.gdline{display:flex;gap:10px;align-items:flex-start}
+.gwho{width:22px;flex:none;font-size:calc(12px * var(--dt));font-weight:600;color:var(--text-3);
+  padding-top:5px}
+.gdline .gline{flex:1}
+.gdline .grom,.gdline .gen{padding-left:36px}
+
+.gnote{background:var(--surface);border-radius:var(--r-card);padding:14px 16px;margin:14px 0}
+.gnote-h{font-size:calc(11px * var(--dt));letter-spacing:.8px;text-transform:uppercase;
+  color:var(--text-3);font-weight:600;margin-bottom:6px}
+.gnote-b{font-size:calc(14px * var(--dt));line-height:calc(20px * var(--dt));color:var(--text-2)}
+
+.gtry{display:flex;flex-direction:column;gap:18px}
+.gtry-item{border-top:.5px solid var(--sep);padding-top:14px}
+.gtry-q{font-size:calc(15px * var(--dt));line-height:calc(21px * var(--dt));color:var(--text);
+  margin-bottom:10px}
+.gtry-btn{background:none;border:none;padding:0;font-family:var(--font);cursor:pointer;
+  font-size:calc(14px * var(--dt));font-weight:600;color:var(--accent-text)}
+.gtry-a{margin-top:12px}
+
+.gfoot{margin:26px 0 0}
+.gnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.gnav .btn{flex:1;height:46px}
+
+.gcontents{display:flex;flex-direction:column;max-height:52vh;overflow-y:auto;margin-top:4px}
+.gcrow{display:flex;align-items:center;gap:12px;background:none;border:none;border-top:.5px solid var(--sep);
+  padding:12px 2px;font-family:var(--font);text-align:left;cursor:pointer;color:var(--text)}
+.gcn{width:22px;flex:none;font-size:calc(12px * var(--dt));color:var(--text-3);font-weight:600}
+.gct{flex:1;font-size:calc(15px * var(--dt));line-height:calc(20px * var(--dt));min-width:0}
+
+/* the drill: the lesson's own sentences, one at a time */
+.drill{position:absolute;inset:0;display:flex;flex-direction:column;
+  padding:var(--safe-top) var(--pad) calc(var(--safe-bottom) + 12px)}
+.drill-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.drill-head .session-progress{flex:1}
+.drill-card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:6px;padding-bottom:40px}
+#dcard{flex:1;display:flex;min-height:0}
+.drill-ko{font-family:var(--font-kr);font-size:calc(26px * var(--dt));line-height:calc(34px * var(--dt));
+  letter-spacing:-.4px;color:var(--text);overflow-wrap:anywhere;padding:0 4px}
+.drill-rom{font-size:calc(13px * var(--dt));color:var(--text-3);margin-top:2px}
+.drill-say{margin-top:10px}
+.drill-ans{margin-top:22px;border-top:.5px solid var(--sep);padding-top:18px;width:100%;max-width:320px}
+.drill-en{font-size:calc(18px * var(--dt));line-height:calc(25px * var(--dt));color:var(--text)}
+.drill-actions{display:flex;gap:10px;width:100%;max-width:320px;margin-top:26px}
+.drill-actions .btn{flex:1;height:48px}
+.drill-done{justify-content:center}
+.section-label.gsec{padding:16px 4px 6px;margin:10px 0 0}
+
+/* Korean never breaks inside a word in a table cell */
+.gtko{word-break:keep-all;overflow-wrap:normal}
+.gt1{flex:0 0 44%}
+.gdlg .say{width:34px;height:34px}
+.gdlg .say svg{width:16px;height:16px}
+.gdline .grom,.gdline .gen{padding-left:42px}
+
 /* content fades out behind the floating tab bar instead of reading through the
    gutters beside the capsule on narrow phones */
 .tabbar-fade{position:fixed;left:0;right:0;bottom:0;height:calc(var(--sab,0px) + 92px);z-index:79;
