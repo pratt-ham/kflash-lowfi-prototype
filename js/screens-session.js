@@ -102,7 +102,7 @@ function cardHTML(w, dir, count) {
     </div>
     <div class="card-foot">
     ${passive
-      ? `<button class="btn primary" data-reveal-card>Show the meaning</button>`
+      ? `<button class="reveal-link" data-reveal-card>Show the meaning</button>`
       : `<div class="answer-field">
       <input id="ans" placeholder="Type the meaning" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button class="send" data-submit aria-label="Check answer">${I.arrow}</button>

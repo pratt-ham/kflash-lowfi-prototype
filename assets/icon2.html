@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8">
+<style>
+ html,body{margin:0;width:1024px;height:1024px;overflow:hidden;background:#89FF00}
+ #c{position:relative;width:1024px;height:1024px;overflow:hidden}
+ .bg{position:absolute;inset:0}
+ .lime{background:#89FF00}.ink{background:#0A0A0A}
+ svg{position:absolute;inset:0;width:1024px;height:1024px}
+ .tile{position:absolute;left:50%;top:50%;width:604px;height:604px;margin:-302px 0 0 -302px;border-radius:152px;background:#0A0A0A}
+ .half{position:absolute;inset:0;overflow:hidden}
+</style>
+<div id="c"></div>
+<script>
+const V = new URLSearchParams(location.search).get('v') || 'a';
+const GLYPH = (color, extra='') => `<svg viewBox="0 0 1024 1024" fill="none" stroke="${color}" stroke-width="124"
+  stroke-linecap="butt" stroke-linejoin="miter" ${extra}><path d="M260 269H812"/><path d="M750 269V755"/><path d="M216 512H812"/></svg>`;
+const GLYPH_TILE = (color) => `<svg viewBox="0 0 1024 1024" fill="none" stroke="${color}" stroke-width="150"
+  stroke-linecap="butt" stroke-linejoin="miter" style="transform:scale(.54)"><path d="M260 269H812"/><path d="M750 269V755"/><path d="M216 512H812"/></svg>`;
+const c = document.getElementById('c');
+if (V === 'a') c.innerHTML = `<div class="bg lime"></div>${GLYPH('#0A0A0A')}`;
+if (V === 'b') c.innerHTML = `<div class="bg ink"></div>${GLYPH('#89FF00')}`;
+if (V === 'c') c.innerHTML = `<div class="bg lime"></div><div class="tile"></div>${GLYPH_TILE('#89FF00')}`;
+if (V === 'd') c.innerHTML = `<div class="bg lime"></div>
+  <div class="half" style="opacity:.13;transform:translateX(-190px)">${GLYPH('#0A0A0A')}</div>
+  <div class="half" style="opacity:.26;transform:translateX(-95px)">${GLYPH('#0A0A0A')}</div>
+  ${GLYPH('#0A0A0A')}`;
+</script>

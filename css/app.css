@@ -1128,3 +1128,10 @@ body{background:#000102}
   background:rgba(245,248,255,.05);font-size:var(--t-caption);line-height:calc(18px * var(--dt));color:var(--text-2)}
 .install-hint span{flex:1;min-width:0}
 .install-hint button{flex:none;width:32px;height:32px;border:none;background:none;color:var(--text-3);font-size:13px}
+
+/* the drawn status bar is gone for good */
+.statusbar,#statusbar,.sb-time,.sb-right{display:none !important}
+/* flipping the card is a quiet text control, not a filled button */
+.reveal-link{display:block;margin:8px auto 0;background:none;border:none;box-shadow:none;
+  color:var(--text-2);font-size:var(--t-row);font-weight:600;letter-spacing:.44px;padding:10px 12px}
+.reveal-link:active{color:var(--accent-text)}
