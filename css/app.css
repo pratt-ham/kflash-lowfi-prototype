@@ -1784,3 +1784,35 @@ html[data-ts="larger"] .onb-grades{flex-wrap:wrap;justify-content:center;column-
 html[data-ts="larger"] .onb-grades .grade{flex:0 1 auto;min-width:0}
 html[data-ts="largest"] .onb-grades{flex-wrap:wrap;justify-content:center;column-gap:14px;row-gap:2px}
 html[data-ts="largest"] .onb-grades .grade{flex:0 1 auto;min-width:0}
+
+/* ---------- the onboarding steps scroll instead of hiding their options (fixes22) ----------
+   At Large and Larger the four level rows need more height than the step has,
+   and the list was the flex item that shrank: with overflow:hidden on .list the
+   rows were cut, and at Larger three of the four sat behind Continue. The same
+   overflow hits goal, reminders and account once the text grows, so every step
+   after the welcome now scrolls and nothing inside it may shrink: each option
+   keeps its full height and the button follows the last row instead of
+   covering it. The welcome screen is left exactly as it is. */
+html[data-ts="larger"] .screen[data-screen="level"] .onb,
+html[data-ts="larger"] .screen[data-screen="goal"] .onb,
+html[data-ts="larger"] .screen[data-screen="reminders"] .onb,
+html[data-ts="larger"] .screen[data-screen="account"] .onb,
+html[data-ts="largest"] .screen[data-screen="level"] .onb,
+html[data-ts="largest"] .screen[data-screen="goal"] .onb,
+html[data-ts="largest"] .screen[data-screen="reminders"] .onb,
+html[data-ts="largest"] .screen[data-screen="account"] .onb{overflow-y:auto;overscroll-behavior:contain}
+html[data-ts="larger"] .screen[data-screen="level"] .onb > *,
+html[data-ts="larger"] .screen[data-screen="goal"] .onb > *,
+html[data-ts="larger"] .screen[data-screen="reminders"] .onb > *,
+html[data-ts="larger"] .screen[data-screen="account"] .onb > *,
+html[data-ts="largest"] .screen[data-screen="level"] .onb > *,
+html[data-ts="largest"] .screen[data-screen="goal"] .onb > *,
+html[data-ts="largest"] .screen[data-screen="reminders"] .onb > *,
+html[data-ts="largest"] .screen[data-screen="account"] .onb > *{flex-shrink:0}
+
+/* ---------- the answer placeholder fits its field at the top text sizes (fixes22) ----------
+   "Type the meaning" needs 230px at Larger and 297px at Largest against 214px of
+   field, so it was cut to "Type the me". The placeholder alone steps down to fit;
+   typed text keeps its size, and Default, Large and the fresh card are untouched. */
+html[data-ts="larger"] .answer-field input::placeholder{font-size:.92em}
+html[data-ts="largest"] .answer-field input::placeholder{font-size:.70em}
