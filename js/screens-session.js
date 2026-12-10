@@ -95,6 +95,7 @@ function cardHTML(w, dir, count) {
   if (isGrammarCard(w)) {
     return `
     <div class="card-body">
+      ${emojiHTML(w, 64)}
       <div class="eyebrow" style="margin-bottom:14px">Grammar</div>
       <div class="hangul" ${hangulStyle(w.h)}>${esc(w.h)}</div>
       <div class="rom-line"><span class="rom">${esc(w.r || '')}</span><button class="say-lime" data-say="${esc(w.h)}" data-id="${w.i}" aria-label="Play pronunciation">${I.speaker}</button></div>
@@ -111,7 +112,7 @@ function cardHTML(w, dir, count) {
   const passive = !seenBefore;
   return `
     <div class="card-body">
-    
+    ${emojiHTML(w, 64)}
     <span class="rank-chip">#${fmt(rankOf(w))}</span>
 
     ${isKr2En
@@ -212,9 +213,23 @@ function undo(root) {
   if (btn) btn.disabled = true;
 }
 
+/* the swipe pill is a state of the card under the finger. When the card changes
+   it goes with it: a "Learned" pill left over from the last swipe must never sit
+   over a fresh card, or the reveal reads as if it had already been graded. */
+function clearSwipePill() {
+  const pill = $('#swipepill', document);
+  if (!pill) return;
+  const label = $('span', pill);
+  if (label) label.textContent = '';
+  pill.style.opacity = '0';
+  pill.style.color = '';
+  pill.style.borderColor = '';
+}
+
 function renderStack(root) {
   const stack = $('#stack', root || document);
   if (!stack) return;
+  clearSwipePill();
   const w = currentCard();
   const dir = cardDir(SESSION.idx);
   const count = `${SESSION.idx + 1}/${SESSION.queue.length}`;
@@ -288,6 +303,7 @@ function submitAnswer(root) {
 
 function revealCard(root, correct) {
   SESSION.phase = 'reveal';
+  clearSwipePill();
   const w = currentCard(), dir = cardDir(SESSION.idx);
   const passive = !(S.progress[w.i] && S.progress[w.i].seen);
   const card = $('#topcard', root);
@@ -341,6 +357,7 @@ function grade(kind, root) {
   save();
   haptic(kind === 'learned' ? 18 : 10);
 
+  clearSwipePill();
   const card = $('#topcard', root);
   const stamp = $('.stamp.' + (kind === 'learned' ? 'l' : kind === 'review' ? 'r' : 'p'), card);
   if (stamp) stamp.style.opacity = 1;

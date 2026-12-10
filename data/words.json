@@ -18,8 +18,7 @@
    "ero": "jeoneun sagwareul meogeoyo.",
    "een": "I eat an apple.",
    "e": "🎯",
-   "c": "Grammar & Particles",
-   "nosay": 1
+   "c": "Grammar & Particles"
   },
   {
    "i": 2,
@@ -32,8 +31,7 @@
    "ero": "chinguga hakgyoe gayo.",
    "een": "My friend goes to school.",
    "e": "👉",
-   "c": "Grammar & Particles",
-   "nosay": 1
+   "c": "Grammar & Particles"
   },
   {
    "i": 3,
@@ -46,8 +44,7 @@
    "ero": "jeoneun haksaengieyo.",
    "een": "I am a student.",
    "e": "🔖",
-   "c": "Grammar & Particles",
-   "nosay": 1
+   "c": "Grammar & Particles"
   },
   {
    "i": 4,
@@ -60,8 +57,7 @@
    "ero": "jeoneun keun jibe sarayo.",
    "een": "I live in a big house.",
    "e": "🧩",
-   "c": "Grammar & Particles",
-   "nosay": 1
+   "c": "Grammar & Particles"
   },
   {
    "i": 5,
@@ -74,8 +70,7 @@
    "ero": "jeoneun babeul meogeoyo.",
    "een": "I eat a meal.",
    "e": "🔗",
-   "c": "Grammar & Particles",
-   "nosay": 1
+   "c": "Grammar & Particles"
   },
   {
    "i": 6,
@@ -88,8 +83,7 @@
    "ero": "jeoneun eoje hakgyoe gasseoyo.",
    "een": "I went to school yesterday.",
    "e": "⏪",
-   "c": "Grammar & Particles",
-   "nosay": 1
+   "c": "Grammar & Particles"
   },
   {
    "i": 7,
@@ -102,8 +96,7 @@
    "ero": "igeoseun chaegieyo.",
    "een": "This is a book.",
    "e": "🟰",
-   "c": "Grammar & Particles",
-   "nosay": 1
+   "c": "Grammar & Particles"
   },
   {
    "i": 8,
@@ -116,8 +109,7 @@
    "ero": "chinguga seoure isseoyo.",
    "een": "My friend is in Seoul.",
    "e": "📍",
-   "c": "Grammar & Particles",
-   "nosay": 1
+   "c": "Grammar & Particles"
   },
   {
    "i": 9,
@@ -130,8 +122,7 @@
    "ero": "jeoneun babeul meokgo hakgyoe gayo.",
    "een": "I eat and then go to school.",
    "e": "🔗",
-   "c": "Grammar & Particles",
-   "nosay": 1
+   "c": "Grammar & Particles"
   },
   {
    "i": 10,
@@ -144,8 +135,7 @@
    "ero": "igeoseun je chinguui chaegieyo.",
    "een": "This is my friend's book.",
    "e": "🔗",
-   "c": "Grammar & Particles",
-   "nosay": 1
+   "c": "Grammar & Particles"
   },
   {
    "i": 11,
@@ -158,8 +148,7 @@
    "ero": "madange kkochi manta.",
    "een": "There are many flowers in the garden.",
    "e": "💬",
-   "c": "Grammar & Particles",
-   "nosay": 1
+   "c": "Grammar & Particles"
   },
   {
    "i": 12,
@@ -172,8 +161,7 @@
    "ero": "jeogiseo babeul meongneun sarameun je chinguyeyo.",
    "een": "The person eating over there is my friend.",
    "e": "🧩",
-   "c": "Grammar & Particles",
-   "nosay": 1
+   "c": "Grammar & Particles"
   },
   {
    "i": 13,
@@ -186,8 +174,7 @@
    "ero": "jega joahaneun geoseun eumagieyo.",
    "een": "What I like is music.",
    "e": "📦",
-   "c": "Grammar & Particles",
-   "nosay": 1
+   "c": "Grammar & Particles"
   },
   {
    "i": 14,
@@ -200,8 +187,7 @@
    "ero": "jeoneun sukjereul haeyo.",
    "een": "I do my homework.",
    "e": "🔨",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 15,
@@ -214,8 +200,7 @@
    "ero": "jeoneun beoseuro hakgyoe gayo.",
    "een": "I go to school by bus.",
    "e": "🔗",
-   "c": "Grammar & Particles",
-   "nosay": 1
+   "c": "Grammar & Particles"
   },
   {
    "i": 16,
@@ -286,8 +271,7 @@
    "ero": "geu sarameun seonsaengnimieyo.",
    "een": "That person is a teacher.",
    "e": "👉",
-   "c": "Pronouns & Question Words",
-   "nosay": 1
+   "c": "Pronouns & Question Words"
   },
   {
    "i": 21,
@@ -300,8 +284,7 @@
    "ero": "jeoneun chaegi isseoyo.",
    "een": "I have a book.",
    "e": "🟰",
-   "c": "Descriptions",
-   "nosay": 1
+   "c": "Descriptions"
   },
   {
    "i": 22,
@@ -387,8 +370,7 @@
    "ero": "muri eoreumi dwaeyo.",
    "een": "Water turns into ice.",
    "e": "🔄",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 28,
@@ -440,8 +422,7 @@
    "ero": "jeoneun hakgyoe gayo.",
    "een": "I go to school.",
    "e": "➡️",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 32,
@@ -480,8 +461,7 @@
    "ero": "naneun maeil hakgyoe gayo.",
    "een": "I go to school every day.",
    "e": "🙋",
-   "c": "Pronouns & Question Words",
-   "nosay": 1
+   "c": "Pronouns & Question Words"
   },
   {
    "i": 35,
@@ -494,8 +474,7 @@
    "ero": "i sarameun je chinguyeyo.",
    "een": "This person is my friend.",
    "e": "👈",
-   "c": "Pronouns & Question Words",
-   "nosay": 1
+   "c": "Pronouns & Question Words"
   },
   {
    "i": 36,
@@ -508,8 +487,7 @@
    "ero": "jeoneun doni eopseoyo.",
    "een": "I don't have money.",
    "e": "🚫",
-   "c": "Descriptions",
-   "nosay": 1
+   "c": "Descriptions"
   },
   {
    "i": 37,
@@ -535,8 +513,7 @@
    "ero": "jeoneun yeonghwareul bwayo.",
    "een": "I watch movies.",
    "e": "👀",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 39,
@@ -562,8 +539,7 @@
    "ero": "geu sarameun mari manayo.",
    "een": "That person talks a lot.",
    "e": "🔤",
-   "c": "School & Learning",
-   "nosay": 1
+   "c": "School & Learning"
   },
   {
    "i": 41,
@@ -576,8 +552,7 @@
    "ero": "geu sarameun joeun saramieyo.",
    "een": "That person is a good person.",
    "e": "🧍",
-   "c": "People & Family",
-   "nosay": 1
+   "c": "People & Family"
   },
   {
    "i": 42,
@@ -644,8 +619,7 @@
    "ero": "han sarami wayo.",
    "een": "One person is coming.",
    "e": "1️⃣",
-   "c": "Time & Numbers",
-   "nosay": 1
+   "c": "Time & Numbers"
   },
   {
    "i": 47,
@@ -684,8 +658,7 @@
    "ero": "chinguga uri jibe wayo.",
    "een": "My friend comes to our house.",
    "e": "⬅️",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 50,
@@ -711,8 +684,7 @@
    "ero": "uri jibeun keoyo.",
    "een": "Our house is big.",
    "e": "👥",
-   "c": "Pronouns & Question Words",
-   "nosay": 1
+   "c": "Pronouns & Question Words"
   },
   {
    "i": 52,
@@ -766,8 +738,7 @@
    "ero": "geu ttae jeoneun hakgyoe isseoyo.",
    "een": "At that time I'm at school.",
    "e": "⏳",
-   "c": "Time & Numbers",
-   "nosay": 1
+   "c": "Time & Numbers"
   },
   {
    "i": 56,
@@ -793,8 +764,7 @@
    "ero": "geuneun je chinguyeyo.",
    "een": "He is my friend.",
    "e": "👉",
-   "c": "Pronouns & Question Words",
-   "nosay": 1
+   "c": "Pronouns & Question Words"
   },
   {
    "i": 58,
@@ -807,8 +777,7 @@
    "ero": "ne, geuraeyo.",
    "een": "Yes, that's right.",
    "e": "👍",
-   "c": "Emotions & Feelings",
-   "nosay": 1
+   "c": "Emotions & Feelings"
   },
   {
    "i": 59,
@@ -847,8 +816,7 @@
    "ero": "jeowa chinguneun kiga gatayo.",
    "een": "My friend and I are the same height.",
    "e": "👍",
-   "c": "Descriptions",
-   "nosay": 1
+   "c": "Descriptions"
   },
   {
    "i": 62,
@@ -861,8 +829,7 @@
    "ero": "jeoneun chinguege chaegeul jwoyo.",
    "een": "I give a book to my friend.",
    "e": "🎁",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 63,
@@ -888,8 +855,7 @@
    "ero": "ne, geureolgeyo.",
    "een": "OK, I'll do that.",
    "e": "💬",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 65,
@@ -930,8 +896,7 @@
    "ero": "jeoneun an gayo.",
    "een": "I'm not going.",
    "e": "🚫",
-   "c": "Adverbs & Connectors",
-   "nosay": 1
+   "c": "Adverbs & Connectors"
   },
   {
    "i": 68,
@@ -944,8 +909,7 @@
    "ero": "a, ige je chaegieyo.",
    "een": "Oh, this is my book.",
    "e": "😮",
-   "c": "Expressions & Honorifics",
-   "nosay": 1
+   "c": "Expressions & Honorifics"
   },
   {
    "i": 69,
@@ -971,8 +935,7 @@
    "ero": "geugeoseun je chaegieyo.",
    "een": "That is my book.",
    "e": "👉",
-   "c": "Pronouns & Question Words",
-   "nosay": 1
+   "c": "Pronouns & Question Words"
   },
   {
    "i": 71,
@@ -1033,8 +996,7 @@
    "ero": "jeoneun geureon sarami anieyo.",
    "een": "I'm not that kind of person.",
    "e": "🔷",
-   "c": "Descriptions",
-   "nosay": 1
+   "c": "Descriptions"
   },
   {
    "i": 75,
@@ -1047,8 +1009,7 @@
    "ero": "jeoneun tto wayo.",
    "een": "I'll come again.",
    "e": "🔄",
-   "c": "Adverbs & Connectors",
-   "nosay": 1
+   "c": "Adverbs & Connectors"
   },
   {
    "i": 76,
@@ -1061,8 +1022,7 @@
    "ero": "jeoneun iri manayo.",
    "een": "I have a lot of work.",
    "e": "💼",
-   "c": "Work & Money",
-   "nosay": 1
+   "c": "Work & Money"
   },
   {
    "i": 77,
@@ -1101,8 +1061,7 @@
    "ero": "il nyeoneun yeoldu darieyo.",
    "een": "A year is twelve months.",
    "e": "📅",
-   "c": "Time & Numbers",
-   "nosay": 1
+   "c": "Time & Numbers"
   },
   {
    "i": 80,
@@ -1115,8 +1074,7 @@
    "ero": "jeoneun geu sarameul arayo.",
    "een": "I know that person.",
    "e": "🧠",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 81,
@@ -1142,8 +1100,7 @@
    "ero": "geurae, joayo.",
    "een": "Sure, that's fine.",
    "e": "✅",
-   "c": "Expressions & Honorifics",
-   "nosay": 1
+   "c": "Expressions & Honorifics"
   },
   {
    "i": 83,
@@ -1156,8 +1113,7 @@
    "ero": "nae chinguneun uisayeyo.",
    "een": "My friend is a doctor.",
    "e": "🙋",
-   "c": "Pronouns & Question Words",
-   "nosay": 1
+   "c": "Pronouns & Question Words"
   },
   {
    "i": 84,
@@ -1196,8 +1152,7 @@
    "ero": "jeoneun da arayo.",
    "een": "I know everything.",
    "e": "🧩",
-   "c": "Adverbs & Connectors",
-   "nosay": 1
+   "c": "Adverbs & Connectors"
   },
   {
    "i": 87,
@@ -1223,8 +1178,7 @@
    "ero": "uri jibeun hakgyo geuncheoe isseoyo.",
    "een": "Our house is near the school.",
    "e": "🏠",
-   "c": "Home & Daily Life",
-   "nosay": 1
+   "c": "Home & Daily Life"
   },
   {
    "i": 89,
@@ -1237,8 +1191,7 @@
    "ero": "jeoneun geu sarameul chinguro daehaeyo.",
    "een": "I treat that person as a friend.",
    "e": "😐",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 90,
@@ -1251,8 +1204,7 @@
    "ero": "oneul nalssiga iraeyo.",
    "een": "The weather is like this today.",
    "e": "👍",
-   "c": "Emotions & Feelings",
-   "nosay": 1
+   "c": "Emotions & Feelings"
   },
   {
    "i": 91,
@@ -1278,8 +1230,7 @@
    "ero": "jeoneun gabangeul gajigo isseoyo.",
    "een": "I have a bag.",
    "e": "🤲",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 93,
@@ -1292,8 +1243,7 @@
    "ero": "chinguga jibeseo nawayo.",
    "een": "My friend comes out of the house.",
    "e": "🚪",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 94,
@@ -1306,8 +1256,7 @@
    "ero": "jeoneun seoure sarayo.",
    "een": "I live in Seoul.",
    "e": "🏠",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 95,
@@ -1333,8 +1282,7 @@
    "ero": "i chaegeun joayo.",
    "een": "This book is good.",
    "e": "👍",
-   "c": "Descriptions",
-   "nosay": 1
+   "c": "Descriptions"
   },
   {
    "i": 97,
@@ -1373,8 +1321,7 @@
    "ero": "eo, ige mwoyeyo?",
    "een": "Oh, what is this?",
    "e": "😮",
-   "c": "Expressions & Honorifics",
-   "nosay": 1
+   "c": "Expressions & Honorifics"
   },
   {
    "i": 100,
@@ -1400,8 +1347,7 @@
    "ero": "jeoneun du sarameul arayo.",
    "een": "I know two people.",
    "e": "2️⃣",
-   "c": "Time & Numbers",
-   "nosay": 1
+   "c": "Time & Numbers"
   },
   {
    "i": 102,
@@ -1433,8 +1379,7 @@
    "ero": "jeoneun seonmureul badayo.",
    "een": "I receive a gift.",
    "e": "🤲",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 104,
@@ -1447,8 +1392,7 @@
    "ero": "jeoneun achime ppangeul meogeoyo.",
    "een": "I eat bread in the morning.",
    "e": "🍽️",
-   "c": "Food & Drink",
-   "nosay": 1
+   "c": "Food & Drink"
   },
   {
    "i": 105,
@@ -1461,8 +1405,7 @@
    "ero": "jeoneun hangugeoro maraeyo.",
    "een": "I speak in Korean.",
    "e": "🗣️",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 106,
@@ -1475,8 +1418,7 @@
    "ero": "ige mwoyeyo?",
    "een": "What is this?",
    "e": "❓",
-   "c": "Pronouns & Question Words",
-   "nosay": 1
+   "c": "Pronouns & Question Words"
   },
   {
    "i": 107,
@@ -1502,8 +1444,7 @@
    "ero": "jeoneun hangugeoreul jaraeyo.",
    "een": "I'm good at Korean.",
    "e": "👍",
-   "c": "Adverbs & Connectors",
-   "nosay": 1
+   "c": "Adverbs & Connectors"
   },
   {
    "i": 109,
@@ -1542,8 +1483,7 @@
    "ero": "biga wayo. geuraeseo jeoneun jibe isseoyo.",
    "een": "It's raining, so I'm staying home.",
    "e": "➡️",
-   "c": "Adverbs & Connectors",
-   "nosay": 1
+   "c": "Adverbs & Connectors"
   },
   {
    "i": 112,
@@ -1569,8 +1509,7 @@
    "ero": "jeoneun geu sarameul mollayo.",
    "een": "I don't know that person.",
    "e": "🧠",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 114,
@@ -1596,8 +1535,7 @@
    "ero": "i chaegi deo joayo.",
    "een": "This book is better.",
    "e": "⬆️",
-   "c": "Adverbs & Connectors",
-   "nosay": 1
+   "c": "Adverbs & Connectors"
   },
   {
    "i": 116,
@@ -1610,8 +1548,7 @@
    "ero": "i bangeun aju keoyo.",
    "een": "This room is very big.",
    "e": "🐘",
-   "c": "Descriptions",
-   "nosay": 1
+   "c": "Descriptions"
   },
   {
    "i": 117,
@@ -1624,8 +1561,7 @@
    "ero": "jeoneun jom pigonhaeyo.",
    "een": "I'm a little tired.",
    "e": "🤏",
-   "c": "Adverbs & Connectors",
-   "nosay": 1
+   "c": "Adverbs & Connectors"
   },
   {
    "i": 118,
@@ -1638,8 +1574,7 @@
    "ero": "jeoneun ireon chaegeul joahaeyo.",
    "een": "I like this kind of book.",
    "e": "🔷",
-   "c": "Descriptions",
-   "nosay": 1
+   "c": "Descriptions"
   },
   {
    "i": 119,
@@ -1652,8 +1587,7 @@
    "ero": "jeoneun gajogeul wihaeseo iraeyo.",
    "een": "I work for my family.",
    "e": "🎯",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 120,
@@ -1666,8 +1600,7 @@
    "ero": "bakkeseo isanghan soriga nayo.",
    "een": "There's a strange sound outside.",
    "e": "🔊",
-   "c": "Abstract & Ideas",
-   "nosay": 1
+   "c": "Abstract & Ideas"
   },
   {
    "i": 121,
@@ -1680,8 +1613,7 @@
    "ero": "jeoneun maeil achime undonghaeyo.",
    "een": "I exercise every morning.",
    "e": "📅",
-   "c": "Time & Numbers",
-   "nosay": 1
+   "c": "Time & Numbers"
   },
   {
    "i": 122,
@@ -1707,8 +1639,7 @@
    "ero": "jeoneun harue du beon hakgyoe gayo.",
    "een": "I go to school twice a day.",
    "e": "⏳",
-   "c": "Time & Numbers",
-   "nosay": 1
+   "c": "Time & Numbers"
   },
   {
    "i": 124,
@@ -1721,8 +1652,7 @@
    "ero": "yeogieseo soriga nayo.",
    "een": "A sound comes from here.",
    "e": "⚡",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 125,
@@ -1748,8 +1678,7 @@
    "ero": "neoneun haksaengieyo?",
    "een": "Are you a student?",
    "e": "👉",
-   "c": "Pronouns & Question Words",
-   "nosay": 1
+   "c": "Pronouns & Question Words"
   },
   {
    "i": 127,
@@ -1762,8 +1691,7 @@
    "ero": "igeoseun je gabangieyo.",
    "een": "This is my bag.",
    "e": "👈",
-   "c": "Pronouns & Question Words",
-   "nosay": 1
+   "c": "Pronouns & Question Words"
   },
   {
    "i": 128,
@@ -1776,8 +1704,7 @@
    "ero": "jeoneun chinguga manayo.",
    "een": "I have many friends.",
    "e": "📈",
-   "c": "Descriptions",
-   "nosay": 1
+   "c": "Descriptions"
   },
   {
    "i": 129,
@@ -1811,8 +1738,7 @@
    ],
    "alsoIds": [
     207
-   ],
-   "nosay": 1
+   ]
   },
   {
    "i": 131,
@@ -1825,8 +1751,7 @@
    "ero": "biga wayo. geureona jeoneun gayo.",
    "een": "It's raining. However, I'm going.",
    "e": "↩️",
-   "c": "Adverbs & Connectors",
-   "nosay": 1
+   "c": "Adverbs & Connectors"
   },
   {
    "i": 132,
@@ -1839,8 +1764,7 @@
    "ero": "i chaegeun eottaeyo?",
    "een": "How is this book?",
    "e": "❓",
-   "c": "Descriptions",
-   "nosay": 1
+   "c": "Descriptions"
   },
   {
    "i": 133,
@@ -1853,8 +1777,7 @@
    "ero": "jeoneun busan saramieyo.",
    "een": "I'm from Busan.",
    "e": "🙋",
-   "c": "Pronouns & Question Words",
-   "nosay": 1
+   "c": "Pronouns & Question Words"
   },
   {
    "i": 134,
@@ -1867,8 +1790,7 @@
    "ero": "jeoneun maeil gajogeul saenggakaeyo.",
    "een": "I think of my family every day.",
    "e": "🤔",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 135,
@@ -1881,8 +1803,7 @@
    "ero": "uri gangajiga eoje jugeosseoyo.",
    "een": "Our puppy died yesterday.",
    "e": "⚰️",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 136,
@@ -1895,8 +1816,7 @@
    "ero": "jeoneun yeogi isseoyo.",
    "een": "I'm here.",
    "e": "📍",
-   "c": "Pronouns & Question Words",
-   "nosay": 1
+   "c": "Pronouns & Question Words"
   },
   {
    "i": 137,
@@ -1909,8 +1829,7 @@
    "ero": "jeoneun maeun eumsigeul mot meogeoyo.",
    "een": "I can't eat spicy food.",
    "e": "🚫",
-   "c": "Adverbs & Connectors",
-   "nosay": 1
+   "c": "Adverbs & Connectors"
   },
   {
    "i": 138,
@@ -1923,8 +1842,7 @@
    "ero": "jeoneun joeun saenggagi isseoyo.",
    "een": "I have a good idea.",
    "e": "💭",
-   "c": "Abstract & Ideas",
-   "nosay": 1
+   "c": "Abstract & Ideas"
   },
   {
    "i": 139,
@@ -1937,8 +1855,7 @@
    "ero": "i munjeneun eoryeowoyo.",
    "een": "This problem is hard.",
    "e": "❓",
-   "c": "School & Learning",
-   "nosay": 1
+   "c": "School & Learning"
   },
   {
    "i": 140,
@@ -1996,8 +1913,7 @@
    "ero": "jeoneun eumageul deureoyo.",
    "een": "I listen to music.",
    "e": "👂",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 144,
@@ -2010,8 +1926,7 @@
    "ero": "hakgyo ape gagega isseoyo.",
    "een": "There's a shop in front of the school.",
    "e": "⬅️",
-   "c": "Descriptions",
-   "nosay": 1
+   "c": "Descriptions"
   },
   {
    "i": 145,
@@ -2024,8 +1939,7 @@
    "ero": "jeoneun jagi ireul seuseuro haeyo.",
    "een": "I do my own work myself.",
    "e": "🪞",
-   "c": "Pronouns & Question Words",
-   "nosay": 1
+   "c": "Pronouns & Question Words"
   },
   {
    "i": 146,
@@ -2051,8 +1965,7 @@
    "ero": "jeoneun chinguwa yaegireul haeyo.",
    "een": "I talk with my friend.",
    "e": "📖",
-   "c": "Leisure & Media",
-   "nosay": 1
+   "c": "Leisure & Media"
   },
   {
    "i": 148,
@@ -2065,8 +1978,7 @@
    "ero": "gabang soge chaegi isseoyo.",
    "een": "There's a book inside the bag.",
    "e": "📥",
-   "c": "Descriptions",
-   "nosay": 1
+   "c": "Descriptions"
   },
   {
    "i": 149,
@@ -2146,8 +2058,7 @@
    "ero": "eotteon chaegeul joahaeyo?",
    "een": "What kind of book do you like?",
    "e": "❓",
-   "c": "Descriptions",
-   "nosay": 1
+   "c": "Descriptions"
   },
   {
    "i": 155,
@@ -2160,8 +2071,7 @@
    "ero": "jeo sarameun je seonsaengnimieyo.",
    "een": "That person is my teacher.",
    "e": "👉",
-   "c": "Pronouns & Question Words",
-   "nosay": 1
+   "c": "Pronouns & Question Words"
   },
   {
    "i": 156,
@@ -2187,8 +2097,7 @@
    "ero": "jeoneun mureul mani masyeoyo.",
    "een": "I drink a lot of water.",
    "e": "📈",
-   "c": "Adverbs & Connectors",
-   "nosay": 1
+   "c": "Adverbs & Connectors"
   },
   {
    "i": 158,
@@ -2214,8 +2123,7 @@
    "ero": "wae an gayo?",
    "een": "Why aren't you going?",
    "e": "❓",
-   "c": "Adverbs & Connectors",
-   "nosay": 1
+   "c": "Adverbs & Connectors"
   },
   {
    "i": 160,
@@ -2228,8 +2136,7 @@
    "ero": "jeoneun doneul mani sseoyo.",
    "een": "I spend a lot of money.",
    "e": "💰",
-   "c": "Work & Money",
-   "nosay": 1
+   "c": "Work & Money"
   },
   {
    "i": 161,
@@ -2255,8 +2162,7 @@
    "ero": "jeo yeojaneun je chinguyeyo.",
    "een": "That woman is my friend.",
    "e": "👩",
-   "c": "People & Family",
-   "nosay": 1
+   "c": "People & Family"
   },
   {
    "i": 163,
@@ -2269,8 +2175,7 @@
    "ero": "jeoneun jigeum hakgyoe isseoyo.",
    "een": "I'm at school now.",
    "e": "⏱️",
-   "c": "Adverbs & Connectors",
-   "nosay": 1
+   "c": "Adverbs & Connectors"
   },
   {
    "i": 164,
@@ -2283,8 +2188,7 @@
    "ero": "hwajangsiri eodie isseoyo?",
    "een": "Where is the bathroom?",
    "e": "🗺️",
-   "c": "Pronouns & Question Words",
-   "nosay": 1
+   "c": "Pronouns & Question Words"
   },
   {
    "i": 165,
@@ -2297,8 +2201,7 @@
    "ero": "jeoneun gimchireul mandeureoyo.",
    "een": "I make kimchi.",
    "e": "🔨",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 166,
@@ -2311,8 +2214,7 @@
    "ero": "ije jeoneun jibe gayo.",
    "een": "I'm going home now.",
    "e": "⏱️",
-   "c": "Adverbs & Connectors",
-   "nosay": 1
+   "c": "Adverbs & Connectors"
   },
   {
    "i": 167,
@@ -2325,8 +2227,7 @@
    "ero": "hakgyo dwie gongwoni isseoyo.",
    "een": "There's a park behind the school.",
    "e": "🔙",
-   "c": "Descriptions",
-   "nosay": 1
+   "c": "Descriptions"
   },
   {
    "i": 168,
@@ -2339,8 +2240,7 @@
    "ero": "jeoneun jibe deureogayo.",
    "een": "I go into the house.",
    "e": "🚪",
-   "c": "Actions & Movement",
-   "nosay": 1
+   "c": "Actions & Movement"
   },
   {
    "i": 169,
@@ -7273,8 +7173,7 @@
    "ero": "biga got wayo.",
    "een": "It's going to rain soon.",
    "e": "⏱️",
-   "c": "Adverbs & Connectors",
-   "nosay": 1
+   "c": "Adverbs & Connectors"
   },
   {
    "i": 543,
@@ -17783,8 +17682,7 @@
    "ero": "jeoneun eonjena achime keopireul masyeoyo.",
    "een": "I always drink coffee in the morning.",
    "e": "♾️",
-   "c": "Adverbs & Connectors",
-   "nosay": 1
+   "c": "Adverbs & Connectors"
   },
   {
    "i": 1342,
@@ -47888,8 +47786,7 @@
    "ero": "mulgogiga gangeseo heeomchigo isseoyo.",
    "een": "The fish is swimming in the river.",
    "e": "🐟",
-   "c": "Animals & Plants",
-   "nosay": 1
+   "c": "Animals & Plants"
   },
   {
    "i": 3640,
@@ -53482,8 +53379,7 @@
    "ero": "inguga jeomjeom manajigo itjiyo.",
    "een": "The population is gradually increasing.",
    "e": "📈",
-   "c": "Abstract & Ideas",
-   "nosay": 1
+   "c": "Abstract & Ideas"
   },
   {
    "i": 4068,

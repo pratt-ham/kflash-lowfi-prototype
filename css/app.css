@@ -657,12 +657,11 @@ body{background:#000}
 .reveal .ans{font-size:calc(26px * var(--dt));line-height:calc(32px * var(--dt));font-weight:600;letter-spacing:-.4px;max-height:64px;overflow:hidden}
 .reveal .ex .kr{font-size:calc(16px * var(--dt));line-height:calc(22px * var(--dt))}
 
-/* play control: loading state instead of a dead button */
+/* play control: the glyph never leaves the button; a quiet pulse while the
+   clip plays, and every path out of playback clears it (see playState in ui.js) */
 .say,.say-lime{position:relative}
-.say.loading svg,.say-lime.loading svg{opacity:0}
-.say.loading::after,.say-lime.loading::after{content:"";position:absolute;inset:0;margin:auto;width:15px;height:15px;
-  border-radius:50%;border:2px solid rgba(255,255,255,.22);border-top-color:var(--accent-text);animation:kf-spin .7s linear infinite}
-@keyframes kf-spin{to{transform:rotate(360deg)}}
+.say.loading svg,.say-lime.loading svg,.say.playing svg,.say-lime.playing svg{opacity:.55;animation:kf-pulse 1.2s ease-in-out infinite}
+@keyframes kf-pulse{0%,100%{opacity:.55}50%{opacity:1}}
 
 /* reveal: the answer replaces the answer field, the card keeps its size */
 .reveal .ex div{min-width:0}
@@ -1986,7 +1985,7 @@ html[data-ts="largest"] .hero-card .btn{grid-column:1/-1;grid-row:4;width:100%;
    the speaker sits in a fixed 40px column at the right, the same weight as the
    row's other icons. Tapping anywhere else still opens the sheet. */
 .word-row{display:flex;align-items:center;gap:10px;padding:12px 14px 12px 18px;cursor:pointer}
-.word-row .word-emoji{flex:none;width:22px;display:grid;place-items:center;font-size:19px;line-height:1}
+.word-row .word-emoji{flex:none;width:auto;min-width:22px;display:grid;place-items:center;font-size:19px;line-height:1}
 .word-row .word-main{flex:1 1 auto;min-width:0}
 .word-row .word-en{flex:0 1 40%;min-width:0;margin-left:0;text-align:right}
 .word-row .row-say{flex:none}
@@ -1997,7 +1996,7 @@ html[data-ts="largest"] .hero-card .btn{grid-column:1/-1;grid-row:4;width:100%;
 .word-row .row-say:active{transform:scale(.92);color:var(--text)}
 @media (max-width:380px){
   .word-row{gap:8px;padding-right:10px}
-  .word-row .word-emoji{width:19px}
+  .word-row .word-emoji{width:auto;min-width:19px}
   .word-row .row-say{width:36px;height:36px;min-width:36px}
 }
 

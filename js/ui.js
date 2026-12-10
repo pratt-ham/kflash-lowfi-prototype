@@ -51,7 +51,7 @@ function emojiGlyph(w) {
 /* the brand: the ㅋ speech bubble and the wordmark are one lockup, everywhere */
 function brandLockup(size) {
   const px = size || 30;
-  return `<span class="lockup"><img class="lockup-mark" src="assets/icon.svg" alt="" style="width:${px}px;height:${px}px"><span class="lockup-word wm">Kflash</span></span>`;
+  return `<span class="lockup"><img class="lockup-mark" src="assets/icon.svg" alt="" style="width:${px}px;height:${px}px"><span class="lockup-word wm">k-flash</span></span>`;
 }
 
 /* the only way an emoji reaches a screen: one component, five sizes */
@@ -177,7 +177,7 @@ function voiceSheet() {
   if (!koVoices.length) loadVoices();
   if (!koVoices.length) {
     sheet(`<h2 class="title2">No Korean voice yet</h2>
-      <p class="sub" style="margin:8px 0 16px">Kflash speaks with the voice built into your device, so audio is free and works offline. This device has no Korean voice installed.</p>
+      <p class="sub" style="margin:8px 0 16px">k-flash speaks with the voice built into your device, so audio is free and works offline. This device has no Korean voice installed.</p>
       <div class="list">
         <div class="row"><div class="grow"><div class="row-title">On iPhone or iPad</div><div class="row-sub wrap">Settings → Accessibility → Spoken Content → Voices → Korean → download a voice</div></div></div>
         <div class="row"><div class="grow"><div class="row-title">On a Mac</div><div class="row-sub wrap">System Settings → Accessibility → Spoken Content → System Voice → Manage Voices → Korean → download a voice</div></div></div>
@@ -287,18 +287,42 @@ function audioEl(id) {
 }
 
 /* play a word: bundled recording first, device voice only when we have none */
+/* the play control's state, in one place: the glyph is always visible, the
+   pulse is quiet, and the class comes off on 'playing', on the end of the clip,
+   on a pause, on an error, and on a timeout, so it can never sit spinning */
+function playState(btn, a) {
+  if (!btn) return { start() {}, stop() {} };
+  let timer = 0;
+  const onPlaying = () => { btn.classList.remove('loading'); btn.classList.add('playing'); };
+  const stop = () => {
+    clearTimeout(timer);
+    btn.classList.remove('loading', 'playing');
+    a.removeEventListener('playing', onPlaying);
+    a.removeEventListener('pause', stop);
+  };
+  return {
+    start() {
+      btn.classList.add('loading');
+      a.addEventListener('playing', onPlaying, { once: true });
+      a.addEventListener('pause', stop);
+      const secs = isFinite(a.duration) && a.duration > 0 ? a.duration : 10;
+      timer = setTimeout(stop, Math.min(20000, Math.round(secs * 1000) + 2000));
+    },
+    stop,
+  };
+}
 function playWord(w, btn) {
   const id = w && typeof w === 'object' ? w.i : null;
   const text = w && typeof w === 'object' ? w.h : w;
   if (!id) { speak(text); return; }
   const a = audioEl(id);
   if (!a) { speak(text); return; }
-  const mark = on => { if (btn) btn.classList.toggle('loading', on); };
-  const done = () => { mark(false); a.removeEventListener('error', fail); };
+  const state = playState(btn, a);
+  const done = () => { state.stop(); a.removeEventListener('error', fail); };
   /* no file for this id: the button goes away rather than inviting a second silent tap */
   /* a clip that will not load must not take the button with it: the control stays,
      and the device voice reads the sentence instead */
-  const fail = () => { mark(false); a.removeEventListener('ended', done); speak(text); };
+  const fail = () => { state.stop(); a.removeEventListener('ended', done); speak(text); };
   a.addEventListener('error', fail, { once: true });
   a.addEventListener('ended', done, { once: true });
   try {
@@ -307,7 +331,7 @@ function playWord(w, btn) {
     a.currentTime = 0;
     const p = a.play();
     if (p && p.catch) p.catch(fail);
-    mark(true);
+    state.start();
     haptic(6);
   } catch (err) { fail(); }
 }
@@ -333,11 +357,11 @@ function sentenceEl(id) {
 function playSentence(id, text, btn) {
   const a = id ? sentenceEl(id) : null;
   if (!a) { speak(text); return; }
-  const mark = on => { if (btn) btn.classList.toggle('loading', on); };
-  const done = () => { mark(false); a.removeEventListener('error', fail); };
+  const state = playState(btn, a);
+  const done = () => { state.stop(); a.removeEventListener('error', fail); };
   /* a clip that will not load must not take the button with it: the control stays,
      and the device voice reads the sentence instead */
-  const fail = () => { mark(false); a.removeEventListener('ended', done); speak(text); };
+  const fail = () => { state.stop(); a.removeEventListener('ended', done); speak(text); };
   a.addEventListener('error', fail, { once: true });
   a.addEventListener('ended', done, { once: true });
   try {
@@ -346,7 +370,7 @@ function playSentence(id, text, btn) {
     a.currentTime = 0;
     const p = a.play();
     if (p && p.catch) p.catch(fail);
-    mark(true);
+    state.start();
     haptic(6);
   } catch (err) { fail(); }
 }

@@ -16,7 +16,6 @@ function wordRow(w) {
   const mark = st && st.learned ? '<span class="dot" style="margin-left:6px"></span>' : '';
   return `<div class="word-row" role="button" tabindex="0" data-word="${w.i}">
     <span class="word-emoji" aria-hidden="true">${emojiHTML(w, 20)}</span>
-    ${posGlyph(w)}
     <span class="word-main"><span class="word-h">${esc(w.h)}${mark}</span><span class="word-r">${esc(w.r || w.ipa || '')}</span></span>
     <span class="word-en">${esc(w.en)}</span>
     <button type="button" class="say row-say" data-say="${esc(w.h)}" data-id="${w.i}" aria-label="Play word">${I.speaker}</button>
@@ -387,6 +386,7 @@ function openWord(id) {
   const fav = S.fav.includes(id);
   sheet(`
     <div class="wd-hero">
+      ${emojiHTML(w, 56)}
       <span class="hangul">${esc(w.h)}</span>
       <span class="rom">${esc(w.r || '')} ${w.ipa ? '· ' + esc(w.ipa) : ''}</span>
       <span class="en">${esc(w.en)}</span>
@@ -551,7 +551,7 @@ route('you', {
       <div class="list">
         <button type="button" class="row" data-plan>
           <span class="row-icon">${I.bolt}</span>
-          <div class="grow"><div class="row-title">Kflash Pro</div><div class="row-sub">${planRowText()}</div></div>
+          <div class="grow"><div class="row-title">k-flash pro</div><div class="row-sub">${planRowText()}</div></div>
           ${S.plan === 'pro' ? '<span class="pill lime">Active</span>' : '<span class="foot">Free</span>'}<span class="chev">${I.chev}</span>
         </button>
       </div>
@@ -579,7 +579,7 @@ route('you', {
       <div class="section-label"><span class="caption">Data</span></div>
       <div class="list">
         <button type="button" class="row" data-reset><span class="row-icon">${I.x}</span><div class="grow"><div class="row-title" style="color:var(--repeat)">Reset progress</div></div></button>
-        <button type="button" class="row" data-about><span class="row-icon">ㅋ</span><div class="grow"><div class="row-title">About Kflash</div></div><span class="foot">1.0 (prototype)</span><span class="chev">${I.chev}</span></button>
+        <button type="button" class="row" data-about><span class="row-icon">ㅋ</span><div class="grow"><div class="row-title">About k-flash</div></div><span class="foot">1.0 (prototype)</span><span class="chev">${I.chev}</span></button>
       </div>
       ${tabbar('you')}`;
   },
@@ -593,8 +593,8 @@ route('you', {
     $('[data-replay]', root).addEventListener('click', () => { S.onboarded = false; save(); HISTORY.length = 0; go('welcome', {}, { push: false }); });
     $('[data-reminders]', root).addEventListener('click', () => reminderSheet());
     $('[data-about]', root).addEventListener('click', () => sheet(`<div style="text-align:center;padding:10px 0 4px">
-        <div class="appicon" style="margin:0 auto"><img src="assets/icon.svg" alt="Kflash icon"></div>
-        <h2 class="title2 wm" style="margin-top:14px;font-size:24px">Kflash</h2>
+        <div class="appicon" style="margin:0 auto"><img src="assets/icon.svg" alt="k-flash icon"></div>
+        <h2 class="title2 wm" style="margin-top:14px;font-size:24px">k-flash</h2>
         <p class="foot" style="margin-top:6px">Korean vocabulary, one card at a time.<br>${fmt(WORD_TOTAL)} words, ${CATS.length} categories.</p>
         <p class="foot" style="margin-top:14px">Interactive prototype. Payments and accounts are simulated; nothing is charged and no personal data is collected.</p>
       </div>`));

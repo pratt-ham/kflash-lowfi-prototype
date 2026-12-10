@@ -78,7 +78,7 @@ const WELCOME = [
   },
   {
     title: 'One deck,<br>twenty-one topics.',
-    sub: 'Frequency order by default, topics when you want them. Kflash keeps the queue, you keep the streak.',
+    sub: 'Frequency order by default, topics when you want them. k-flash keeps the queue, you keep the streak.',
     art: onbPileArt,
   },
 ];
@@ -297,7 +297,7 @@ route('reminders', {
     $('[data-on]', root).addEventListener('click', () => {
       // iOS system permission sheet
       sheet(`<div class="sysalert">
-          <div class="sysalert-body"><h3>“Kflash” Would Like to Send You Notifications</h3>
+          <div class="sysalert-body"><h3>“k-flash” Would Like to Send You Notifications</h3>
           <p>Notifications may include alerts, sounds and icon badges. These can be configured in Settings.</p></div>
           <div class="sysalert-actions">
             <button class="sa" data-dont>Don’t Allow</button>
@@ -324,7 +324,7 @@ route('account', {
   html: () => `<div class="onb">
       <div class="onb-top"><button class="icon-btn plain" data-back>${I.back}</button></div>
       <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
-        <div class="appicon" style="margin-bottom:6px"><img src="assets/icon.svg" alt="Kflash icon"></div>
+        <div class="appicon" style="margin-bottom:6px"><img src="assets/icon.svg" alt="k-flash icon"></div>
         <h1 class="large-title" style="font-size:29px;line-height:35px">Keep your progress<br>on every device</h1>
         <p class="sub">Your deck, streak and audio live with your account. No account, no sync.</p>
       </div>
@@ -351,8 +351,8 @@ route('paywall', {
       </div>
       <div class="pw-body">
       <div class="pw-head">
-        <div class="pw-icon"><img src="assets/icon.svg" alt="Kflash"></div>
-        <h1 class="pw-title">Kflash Pro</h1>
+        <div class="pw-icon"><img src="assets/icon.svg" alt="k-flash"></div>
+        <h1 class="pw-title">k-flash pro</h1>
         <p class="pw-sub">All ${fmt(WORD_TOTAL)} words, every deck, native audio and the full Hangul course.</p>
         <p class="pw-buys">Hangul, grammar and skills · 40 letters, 30 grammar lessons and 48 skill lessons</p>
       </div>
